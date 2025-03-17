@@ -31,18 +31,18 @@ export default function Header(props) {
 
     window.addEventListener("scroll",()=>{
         var header = document.querySelector("#headerID");
-        if(smallerDeviceCheck){
-            if(window.scrollY>104){
+        // if(smallerDeviceCheck){
+        //     if(window.scrollY>104){
 
-                header.classList.remove("HeaderFixed");
-                header.classList.add("HeaderSticky");
-            }
-            else if(window.scrollY===0){
-                header.classList.remove("HeaderSticky");
-                header.classList.add("HeaderFixed");
-            }
+        //         header.classList.remove("HeaderFixed");
+        //         header.classList.add("HeaderSticky");
+        //     }
+        //     else if(window.scrollY===0){
+        //         header.classList.remove("HeaderSticky");
+        //         header.classList.add("HeaderFixed");
+        //     }
 
-        }
+        // }
         
     })
    
@@ -58,7 +58,7 @@ export default function Header(props) {
 
     return (
         <>
-        <div id="headerID" className='HeaderFixed'>
+        <div id="headerID" className='HeaderFixed position-sticky' style={{backgroundColor:props.bgColor}}>
                          <Link className='back' to={props.backTo}>
                              <button style={{margin:"0rem",padding:"0.5rem 0.8rem",borderRadius:"2rem",top:"1rem",left:"1rem",zIndex:"1000"}} className='fillBtn'> <TiArrowBack className='backIcon' style={{color:'var( --text-color0)'}}/>Back</button>
                         </Link>

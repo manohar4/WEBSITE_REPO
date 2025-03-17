@@ -342,7 +342,7 @@ else{
         </div>
 
         <nav className={'nav-menu'}>
-            <div style={{maxWidth:"min(864px,100vw)",width:"864px"}}>
+            <div style={{maxWidth:"min(900px,100vw)",width:"864px"}}>
                 <div className='logo'>
                     <Link to="/">
                     <a style={{display:"grid"}}                 ><img style={{width:"1.5rem",height:"1.5rem",borderRadius:"4px"}} src={LogoAvatar} alt="My Notion Avatar"></img></a>

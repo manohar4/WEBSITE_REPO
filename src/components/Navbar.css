@@ -96,8 +96,8 @@
     flex: 1;
     display: flex;
     color: var(--text-color0) ;
-    padding: 4px 8px;
-    margin-left: 1rem;
+    padding: 4px 0px;
+
 }
 
 /* ------------Mobile CSS Starts -------------------- */

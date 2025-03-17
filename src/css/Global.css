@@ -11,7 +11,7 @@
 }
 
 .col{
-    max-width: min(864px, 100vw);
+    max-width: min(900px, 100vw);
     display: flex;
     justify-content: flex-start;
     margin: 3rem 1rem 8rem 1rem;

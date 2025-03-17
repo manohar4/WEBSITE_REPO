@@ -1,5 +1,52 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@font-face {
+  font-family: 'Recoleta';
+  src: url('../public/fonts/Recoleta-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Recoleta';
+  src: url('../public/fonts/Recoleta-Bold.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Recoleta';
+  src: url('../public/fonts/Recoleta-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Recoleta';
+  src: url('../public/fonts/Recoleta-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Recoleta';
+  src: url('../public/fonts/Recoleta-SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Recoleta';
+  src: url('../public/fonts/Recoleta-Thin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+}
 
 
 :root{
@@ -86,14 +133,28 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'space Grotesk',sans-serif;
+  font-family: 'Recoleta', 'Space Grotesk', sans-serif;
   --plyr-color-main: #ff7744f0;
  cursor: url(../src//assets/customCursor.png),auto !important;
  list-style: none;
+ letter-spacing: 1px; 
 }
 
 body{
   overflow-y: scroll;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll var(--speed) linear infinite;
 }
 
 button:hover,a:hover, .closeIcon:hover, .closeIcon path:hover,.musicIcon:hover,.musicIcon path:hover,.cardLib:hover,.cardLib *:hover,.backButton *:hover{
@@ -107,11 +168,11 @@ figure .plyr{
   border-radius: 0.5rem ;
 }
 
-.home, .works, .writings, .otherActivities,.projectDetails,.writingDetails,.PageNotFound,.DesignLibrary{
+ .works, .writings, .otherActivities,.projectDetails,.writingDetails,.PageNotFound,.DesignLibrary{
   display: flex;
   height: auto;
   justify-content: center;
-  max-width: min(864px, 100vw);
+  max-width: min(900px, 100vw);
   margin: auto;
 
 }
@@ -304,7 +365,8 @@ body .spline-watermark{
 
 /* Scrollbar */
 body::-webkit-scrollbar {
-  width: 0.6rem;            /* width of the entire scrollbar */
+  width: 0rem; 
+  display: none;           /* width of the entire scrollbar */
 }
 
 body::-webkit-scrollbar-track {
@@ -319,4 +381,9 @@ height:0.6rem;
 }
 body::-webkit-scrollbar-button{
 scrollbar-width:0.6rem; 
+}
+
+
+.scrollHide::-webkit-scrollbar {
+  display: none !important;        /* width of the entire scrollbar */
 }
