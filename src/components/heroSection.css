@@ -1,0 +1,40 @@
+.hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-background-dark {
+  background-image: url("../assets/heroBG2.jpg");
+}
+
+.hero-background-light {
+  background-image: url("../assets/homeBGLight.png");
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.hero-background-overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 1;
+  transition: opacity 0.8s ease-in-out;
+}
+
+[data-theme="light"] .hero-background-light {
+  opacity: 1;
+}
+
+[data-theme="light"] .hero-background-overlay {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-background-light,
+  .hero-background-overlay {
+    transition: none;
+  }
+}
