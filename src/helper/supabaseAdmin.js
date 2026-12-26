@@ -35,6 +35,37 @@ export async function signInAdmin(email, password) {
   localStorage.setItem(sessionKey, JSON.stringify(result));
   return result;
 }
+function base64Url(bytes) {
+  return btoa(String.fromCharCode(...new Uint8Array(bytes)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+export async function startGoogleOAuth(popup) {
+  if (!supabaseAdminConfigured) throw new Error('Supabase is not configured for this build.');
+  const settings = await request('/auth/v1/settings');
+  if (!settings.external?.google) {
+    throw new Error(`Google sign-in is not enabled in Supabase yet. Enable Google under Authentication → Sign In / Providers, then add this redirect URL: ${window.location.origin}${window.location.pathname}?oauth_popup=1`);
+  }
+  const verifierBytes = crypto.getRandomValues(new Uint8Array(48));
+  const verifier = base64Url(verifierBytes);
+  const challenge = base64Url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+  localStorage.setItem(`${sessionKey}-pkce`, verifier);
+  const redirect = `${window.location.origin}${window.location.pathname}?oauth_popup=1`;
+  const params = new URLSearchParams({ provider: 'google', redirect_to: redirect,
+    code_challenge: challenge, code_challenge_method: 's256' });
+  popup.location.href = `${url}/auth/v1/authorize?${params}`;
+}
+export async function finishGoogleOAuth(code) {
+  const verifier = localStorage.getItem(`${sessionKey}-pkce`);
+  if (!verifier) throw new Error('Google sign-in expired. Please try again.');
+  try {
+    const result = await request('/auth/v1/token?grant_type=pkce', {
+      method: 'POST', body: JSON.stringify({ auth_code: code, code_verifier: verifier }),
+    });
+    if (result.user?.email?.toLowerCase() !== ownerEmail) throw new Error('This Google account is not allowed to edit the portfolio.');
+    localStorage.setItem(sessionKey, JSON.stringify(result));
+    return result;
+  } finally { localStorage.removeItem(`${sessionKey}-pkce`); }
+}
 export function signOutAdmin() { localStorage.removeItem(sessionKey); }
 
 export async function checkPublishingSetup() {

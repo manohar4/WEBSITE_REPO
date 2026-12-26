@@ -59,6 +59,8 @@
   background: var(--bg-color2, rgba(128,128,128,.08));
 }
 .admin-auth form { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; width: 100%; }
+.admin-oauth { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.admin-oauth span { opacity: .72; font-size: .9rem; }
 .admin-auth label { display: grid; flex: 1 1 220px; gap: .3rem; font-size: .85rem; }
 .content-admin .admin-publish { background: #ff7040; border-color: #ff7040; color: #161616; font-weight: 700; }
 .content-admin .admin-publish:disabled { opacity: .5; cursor: not-allowed; }
