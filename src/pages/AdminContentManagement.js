@@ -82,27 +82,40 @@ function ImageEditor({ value = [], onChange, single = false }) {
     onChange(next);
   };
   function upload(event, index) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => replace(index, reader.result, file.name);
-    reader.readAsDataURL(file);
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    Promise.all(files.map(file => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ url: reader.result, filename: file.name });
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    }))).then(uploaded => {
+      if (index < images.length) replace(index, uploaded[0].url, uploaded[0].filename);
+      else onChange(single ? uploaded.slice(0, 1) : [...images, ...uploaded]);
+    });
     event.target.value = '';
   }
   return <div className="admin-images">
-    {images.map((image, index) => <div className="admin-image-item" key={index}>
-      {image?.url && <img src={image.url} alt={image.filename || 'Content image'} />}
-      <div><input aria-label="Image URL" placeholder="Image URL" value={image?.url?.startsWith('data:') ? '' : image?.url || ''}
+    {images.map((image, index) => <article className="admin-media-tile" key={index}>
+      <div className="admin-media-preview">{image?.url ? <img src={image.url} alt={image.filename || `Content image ${index + 1}`} /> : <span>No preview</span>}
+        <button type="button" className="admin-media-delete" aria-label={`Delete image ${index + 1}`}
+          onClick={() => onChange(images.filter((_, i) => i !== index))}>×</button>
+      </div>
+      <input aria-label={`Image ${index + 1} URL`} placeholder="Paste image URL" value={image?.url?.startsWith('data:') ? '' : image?.url || ''}
         onChange={event => replace(index, event.target.value)} />
-      <label className="admin-upload">Replace image<input type="file" accept="image/*" onChange={event => upload(event, index)} /></label>
-      <button type="button" disabled={index === 0} onClick={() => {
-        const next = [...images]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChange(next);
-      }}>Move up</button>
-      <button type="button" onClick={() => onChange(images.filter((_, i) => i !== index))}>Remove</button></div>
-    </div>)}
-    {(!single || !images.length) && <div>
-      <label className="admin-upload">Add image<input type="file" accept="image/*" onChange={event => upload(event, images.length)} /></label>
-      <button type="button" onClick={() => replace(images.length, '')}>Add URL</button>
+      <div className="admin-media-tools">
+        <label className="admin-upload">Replace<input type="file" accept="image/*" onChange={event => upload(event, index)} /></label>
+        {!single && <div className="admin-media-order"><button type="button" aria-label="Move image left" disabled={index === 0} onClick={() => {
+          const next = [...images]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChange(next);
+        }}>←</button><button type="button" aria-label="Move image right" disabled={index === images.length - 1} onClick={() => {
+          const next = [...images]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; onChange(next);
+        }}>→</button></div>}
+      </div>
+    </article>)}
+    {(!single || !images.length) && <div className="admin-media-add">
+      <label className="admin-upload admin-media-add-upload"><span aria-hidden="true">＋</span><strong>Add image</strong><small>Upload from device</small>
+        <input type="file" accept="image/*" multiple={!single} onChange={event => upload(event, images.length)} /></label>
+      <button type="button" className="admin-media-url-add" onClick={() => replace(images.length, '')}>Add image URL</button>
     </div>}
   </div>;
 }
@@ -116,11 +129,14 @@ function PageImage({ value, onChange }) {
     event.target.value = '';
   }
   return <div className="admin-page-image">
-    {value && <img src={value} alt="Content preview" />}
-    <input aria-label="Image URL" placeholder="Image URL" value={value?.startsWith('data:') ? '' : value || ''}
-      onChange={event => onChange(event.target.value)} />
-    <label className="admin-upload">Upload image<input type="file" accept="image/*" onChange={upload} /></label>
-    {value && <button onClick={() => onChange('')}>Reset image</button>}
+    <div className="admin-media-tile admin-media-single">
+      <div className="admin-media-preview">{value ? <img src={value} alt="Content preview" /> : <span>No image selected</span>}
+        {value && <button type="button" className="admin-media-delete" aria-label="Delete image" onClick={() => onChange('')}>×</button>}
+      </div>
+      <input aria-label="Image URL" placeholder="Paste image URL" value={value?.startsWith('data:') ? '' : value || ''}
+        onChange={event => onChange(event.target.value)} />
+      <label className="admin-upload">{value ? 'Replace image' : 'Upload image'}<input type="file" accept="image/*" onChange={upload} /></label>
+    </div>
   </div>;
 }
 
@@ -340,14 +356,14 @@ export default function AdminContentManagement() {
           !publishingSetup.hasRecords ? 'No portfolio records are in Supabase yet. Import your existing content before switching the live site to Supabase.' :
           'The portfolio-media bucket is missing. Run the Supabase setup SQL before uploading images.'}
       </p>}
-    <div className="admin-layout">
-      <aside className="admin-sidebar" aria-label="Content sections">{sections.map((item, index) => {
+    <nav className="admin-section-tabs" role="tablist" aria-label="Content sections">{sections.map((item, index) => {
         const Icon = sectionIcons[item.name];
-        return <button key={item.name} title={item.name} aria-current={index === sectionIndex ? 'page' : undefined}
+        return <button key={item.name} type="button" role="tab" title={item.name} aria-selected={index === sectionIndex}
           className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}>
           <Icon aria-hidden="true" /><span>{item.name}</span>
         </button>;
-      })}</aside>
+      })}</nav>
+    <div className="admin-layout">
       <section className="admin-editor">
         <h2>{section.name}</h2>
         {section.table && <>

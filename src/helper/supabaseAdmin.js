@@ -89,9 +89,20 @@ export async function checkPublishingSetup() {
 }
 
 export async function savePortfolioRecord(tableName, recordId, fields, token) {
-  return request('/rest/v1/portfolio_records?on_conflict=table_name,record_id', {
-    method: 'POST',
-    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+  // Older portfolio tables may not have the composite unique constraint required
+  // by PostgREST's on_conflict upsert. Read first, then update or insert directly.
+  const lookup = new URLSearchParams({
+    select: 'record_id', table_name: `eq.${tableName}`, record_id: `eq.${recordId}`, limit: '1',
+  });
+  const existing = await request(`/rest/v1/portfolio_records?${lookup}`, {}, token);
+  if (existing.length) {
+    const filters = new URLSearchParams({ table_name: `eq.${tableName}`, record_id: `eq.${recordId}` });
+    return request(`/rest/v1/portfolio_records?${filters}`, {
+      method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ fields }),
+    }, token);
+  }
+  return request('/rest/v1/portfolio_records', {
+    method: 'POST', headers: { Prefer: 'return=minimal' },
     body: JSON.stringify({ table_name: tableName, record_id: recordId, fields }),
   }, token);
 }
