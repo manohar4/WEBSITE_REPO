@@ -128,6 +128,11 @@
 .admin-login-card { align-self: center; justify-self: center; width: min(100%, 390px); box-sizing: border-box; margin: 0; gap: 1rem; padding: 1.5rem; }
 .admin-login-card h1 { font-size: 1.65rem; letter-spacing: -.04em; }
 .admin-login-card button { width: 100%; min-height: 44px; }
+.admin-login-divider { display: flex; align-items: center; gap: .75rem; width: 100%; color: var(--text-color1, #777); font-size: .78rem; }
+.admin-login-divider::before, .admin-login-divider::after { content: ''; height: 1px; flex: 1; background: rgba(128,128,128,.25); }
+.admin-login-form { display: grid; gap: .8rem; width: 100%; }
+.admin-login-form label { display: grid; gap: .35rem; font-size: .83rem; font-weight: 550; }
+.admin-login-form input { min-height: 42px; }
 .admin-auth-message { margin: .2rem 0 0; font-size: .9rem; }
 @media (max-width: 760px) {
   .content-admin { padding: 0 1rem 2rem; }

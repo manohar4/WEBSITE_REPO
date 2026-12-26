@@ -7,7 +7,7 @@ import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
 import { readPageContent, savePageContent } from '../helper/pageContent';
 import {
   checkPublishingSetup, getAdminSession, removePortfolioRecord, savePortfolioRecord, saveSitePage,
-  finishGitHubOAuth, signOutAdmin, startGitHubOAuth, supabaseAdminConfigured, publishAssets,
+  finishGitHubOAuth, signInAdmin, signOutAdmin, startGitHubOAuth, supabaseAdminConfigured, publishAssets,
 } from '../helper/supabaseAdmin';
 import './AdminContentManagement.css';
 
@@ -134,6 +134,8 @@ export default function AdminContentManagement() {
   const [blocksChanged, setBlocksChanged] = useState(false);
   const [message, setMessage] = useState('');
   const [session, setSession] = useState(() => getAdminSession());
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
   const [publishBusy, setPublishBusy] = useState(false);
   const [publishingSetup, setPublishingSetup] = useState(null);
@@ -264,6 +266,15 @@ export default function AdminContentManagement() {
       setAuthBusy(false);
     } finally { setAuthBusy(false); }
   }
+  async function handleEmailSignIn(event) {
+    event.preventDefault();
+    setAuthBusy(true); setMessage('');
+    try {
+      const next = await signInAdmin(email.trim(), password);
+      setSession(next); setPassword(''); setMessage('Signed in.');
+    } catch (error) { setMessage(error.message || 'Email sign-in failed.'); }
+    finally { setAuthBusy(false); }
+  }
   function handleSignOut() {
     signOutAdmin(); setSession(null); setMessage('Signed out.');
   }
@@ -305,6 +316,12 @@ export default function AdminContentManagement() {
         <Button type="button" variant="primary" disabled={authBusy} onClick={handleGitHubSignIn}>
           {authBusy ? 'Connecting…' : 'Continue with GitHub'}
         </Button>
+        <div className="admin-login-divider"><span>or</span></div>
+        <form className="admin-login-form" onSubmit={handleEmailSignIn}>
+          <label>Email<input type="email" autoComplete="username" value={email} onChange={event => setEmail(event.target.value)} required /></label>
+          <label>Password<input type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required /></label>
+          <Button type="submit" variant="secondary" disabled={authBusy}>{authBusy ? 'Signing in…' : 'Sign in with email'}</Button>
+        </form>
         {message && <p role="status" className="admin-auth-message">{message}</p>}
       </>}
     </Card>
