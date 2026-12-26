@@ -1,0 +1,277 @@
+import React, { useEffect, useState } from 'react';
+import snapshot from '../data/portfolio-snapshot.json';
+import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
+import { readPageContent, savePageContent } from '../helper/pageContent';
+import './AdminContentManagement.css';
+
+const draftKey = 'portfolio-content-draft-v1';
+const sections = [
+  { name: 'Home', page: 'home' },
+  { name: 'Projects', table: 'Projects List' },
+  { name: 'Writings', table: 'Writing List' },
+  { name: 'About Me', page: 'about' },
+  { name: 'Sketches', table: 'All-Attachments', category: 'sketches' },
+  { name: 'Endorsements', table: 'All-Attachments', category: 'Testimonials' },
+  { name: 'Design Library', table: 'DesignLibraryData' },
+  { name: 'Tools', table: 'Tools' },
+  { name: 'Little Things', table: 'Little Details' },
+];
+const pageFields = {
+  home: [
+    ['eyebrow', 'Designer label'], ['heading', 'Hero headline'],
+    ['contactLabel', 'Contact button'], ['sayHiLabel', 'Say Hi button'],
+    ['darkBackground', 'Dark background', 'image'], ['lightBackground', 'Light background', 'image'],
+  ],
+  about: [
+    ['intro', 'Introduction'], ['bio', 'Experience paragraph'],
+    ['avatar', 'Profile image', 'image'], ['location', 'Location label'], ['map', 'Map image', 'image'],
+  ],
+};
+const recordFields = {
+  'Projects List': [
+    ['project_Name', 'Project title'], ['projectGroupName', 'Project category'],
+    ['Project_Duraction', 'Duration'], ['Project_Tags', 'Tags'],
+    ['selectedWork', 'Selected work', 'check'], ['Project_Image', 'Card image', 'images'],
+    ['CoverPic', 'Cover image', 'images'], ['mediaFiles', 'Project media', 'images'],
+  ],
+  'Writing List': [
+    ['WritingTitle', 'Title'], ['writingGroupName', 'Category'], ['emoji', 'Emoji'],
+    ['writerName', 'Author'], ['writerDesignation', 'Author role'], ['writerHandle', 'Author handle'],
+    ['date', 'Date'], ['readTime', 'Reading time'], ['writerAvatar', 'Author image', 'images'],
+    ['mediaFiles', 'Article media', 'images'],
+  ],
+  DesignLibraryData: [['ItemName', 'Name'], ['Category', 'Category'], ['Description', 'Description'],
+    ['Link', 'Website'], ['Favourite', 'Badge'], ['Attachments', 'Image', 'images']],
+  Tools: [['ToolName', 'Tool name'], ['Level', 'Level'], ['ToolLogo', 'Logo', 'images']],
+  'Little Details': [['Name', 'Title'], ['Description', 'Description'], ['Courtesy', 'Credit'],
+    ['CreatedDate', 'Date'], ['Attachments', 'Media', 'images']],
+  'All-Attachments': [['Attachments', 'Images', 'images']],
+};
+const defaults = {
+  home: { eyebrow: 'A Digital Designer', heading: 'Crafting Meaningful Experiences & Creating Seamless Interactions',
+    contactLabel: 'Get In Touch', sayHiLabel: 'Say Hi' },
+  about: { intro: "Hey, I'm Manohar. I'm a UX and Interface designer based out of Bangalore, India.",
+    bio: "With six years of experience in the field, I've honed my skills in designing enterprise products, leading design teams, and building B2B applications on SAP. My expertise extends to a variety of industries, including manufacturing, ecommerce, and more.",
+    location: 'Visakhapatnam, India' },
+};
+const titleOf = row => row.fields.project_Name || row.fields.WritingTitle || row.fields.ItemName ||
+  row.fields.ToolName || row.fields.Name || row.fields.Category || 'Untitled';
+function readRows() {
+  try {
+    const data = JSON.parse(localStorage.getItem(draftKey));
+    if (Array.isArray(data) && data.every(row => row && row.id && row.table_name && row.fields)) return data;
+  } catch (_) { /* Use the bundled content. */ }
+  return null;
+}
+function ImageEditor({ value = [], onChange, single = false }) {
+  const images = Array.isArray(value) ? value : [];
+  const replace = (index, url, filename) => {
+    const next = [...images];
+    next[index] = { ...next[index], url, filename: filename || next[index]?.filename || 'Image' };
+    onChange(next);
+  };
+  function upload(event, index) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => replace(index, reader.result, file.name);
+    reader.readAsDataURL(file);
+    event.target.value = '';
+  }
+  return <div className="admin-images">
+    {images.map((image, index) => <div className="admin-image-item" key={index}>
+      {image?.url && <img src={image.url} alt={image.filename || 'Content image'} />}
+      <div><input aria-label="Image URL" placeholder="Image URL" value={image?.url?.startsWith('data:') ? '' : image?.url || ''}
+        onChange={event => replace(index, event.target.value)} />
+      <label className="admin-upload">Replace image<input type="file" accept="image/*" onChange={event => upload(event, index)} /></label>
+      <button type="button" disabled={index === 0} onClick={() => {
+        const next = [...images]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChange(next);
+      }}>Move up</button>
+      <button type="button" onClick={() => onChange(images.filter((_, i) => i !== index))}>Remove</button></div>
+    </div>)}
+    {(!single || !images.length) && <div>
+      <label className="admin-upload">Add image<input type="file" accept="image/*" onChange={event => upload(event, images.length)} /></label>
+      <button type="button" onClick={() => replace(images.length, '')}>Add URL</button>
+    </div>}
+  </div>;
+}
+function PageImage({ value, onChange }) {
+  function upload(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => onChange(reader.result);
+    reader.readAsDataURL(file);
+    event.target.value = '';
+  }
+  return <div className="admin-page-image">
+    {value && <img src={value} alt="Content preview" />}
+    <input aria-label="Image URL" placeholder="Image URL" value={value?.startsWith('data:') ? '' : value || ''}
+      onChange={event => onChange(event.target.value)} />
+    <label className="admin-upload">Upload image<input type="file" accept="image/*" onChange={upload} /></label>
+    {value && <button onClick={() => onChange('')}>Reset image</button>}
+  </div>;
+}
+
+export default function AdminContentManagement() {
+  const [rows, setRows] = useState(() => readRows() || snapshot);
+  const [pageContent, setPageContent] = useState(readPageContent);
+  const [sectionIndex, setSectionIndex] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [fields, setFields] = useState({});
+  const [blocks, setBlocks] = useState(null);
+  const [blocksChanged, setBlocksChanged] = useState(false);
+  const [message, setMessage] = useState('');
+  const [query, setQuery] = useState('');
+  const section = sections[sectionIndex];
+  const records = rows.filter(row => row.table_name === section.table &&
+    (!section.category || row.fields.Category === section.category));
+  const shown = records.filter(row => String(titleOf(row)).toLowerCase().includes(query.toLowerCase()));
+
+  useEffect(() => {
+    if (!usesSupabase || readRows()) return;
+    let active = true;
+    const source = createSupabaseSource();
+    const tables = [...new Set(sections.map(item => item.table).filter(Boolean))];
+    Promise.all(tables.map(async table => (await source(table).select().firstPage())
+      .map(row => ({ table_name: table, ...row })))).then(groups => {
+      if (active) setRows(groups.flat());
+    }).catch(() => { if (active) setMessage('Live content could not be loaded. Showing the bundled content.'); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    setBlocks(null); setBlocksChanged(false);
+    const row = rows.find(item => item.id === selected);
+    if ((section.table === 'Projects List' || section.table === 'Writing List') && row) {
+      const url = row.fields.jsonAttachement?.[0]?.url;
+      if (!url) setBlocks([]);
+      else fetch(url).then(response => {
+        if (!response.ok) throw new Error();
+        return response.json();
+      }).then(data => { if (active && Array.isArray(data)) setBlocks(data); })
+        .catch(() => { if (active) setMessage('Case study could not be loaded. Existing content will be kept.'); });
+    }
+    return () => { active = false; };
+  // Reload blocks when selecting a record, including after changing sections.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, sectionIndex]);
+
+  function choose(row) { setSelected(row.id); setFields({ ...row.fields }); setMessage(''); }
+  function changeSection(index) {
+    setSectionIndex(index); setSelected(null); setFields({}); setQuery(''); setMessage('');
+  }
+  function changeField(key, value) { setFields(previous => ({ ...previous, [key]: value })); }
+  function addRecord() {
+    const template = records[0];
+    const fresh = Object.fromEntries(Object.entries(template?.fields || {}).map(([key, value]) =>
+      [key, Array.isArray(value) ? [] : typeof value === 'boolean' ? false : '']));
+    if (section.category) fresh.Category = section.category;
+    if (section.table === 'Projects List') {
+      fresh.project_Id = String(Math.max(0, ...records.map(row => Number(row.fields.project_Id) || 0)) + 1);
+      fresh.projectGroupName = 'PROJECTS';
+    }
+    if (section.table === 'Writing List') {
+      fresh.writing_ID = String(Math.max(0, ...records.map(row => Number(row.fields.writing_ID) || 0)) + 1);
+      fresh.writingGroupName = 'WRITINGS';
+    }
+    const row = { table_name: section.table, id: 'draft-' + Date.now() + '-' + Math.random().toString(36).slice(2), fields: fresh };
+    setRows(previous => [...previous, row]); choose(row); setQuery('');
+    setMessage('New draft. Add content and save.');
+  }
+  function persist(next) {
+    try { localStorage.setItem(draftKey, JSON.stringify(next)); setRows(next); return true; }
+    catch (_) { setMessage('Could not save. Browser storage may be full.'); return false; }
+  }
+  function save() {
+    if (section.page) {
+      const next = { ...pageContent, [section.page]: { ...pageContent[section.page], ...fields } };
+      try { savePageContent(next); setPageContent(next); setMessage('Saved in this browser. Open the website to preview.'); }
+      catch (_) { setMessage('Could not save. Browser storage may be full.'); }
+      return;
+    }
+    const updated = { ...fields };
+    if (blocksChanged && blocks) updated.jsonAttachement = [{ filename: 'case-study.json',
+      url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)) }];
+    const next = rows.map(row => row.id === selected ? { ...row, fields: updated } : row);
+    if (persist(next)) { setFields(updated); setMessage('Saved in this browser. Open the website to preview.'); }
+  }
+  function remove() {
+    if (!window.confirm('Remove this record from the local draft?')) return;
+    if (persist(rows.filter(row => row.id !== selected))) { setSelected(null); setMessage('Removed from draft.'); }
+  }
+  function updateBlock(index, key, value) {
+    setBlocks(previous => previous.map((block, i) => i === index ? { ...block, [key]: value } : block));
+    setBlocksChanged(true);
+  }
+  const specs = section.page ? pageFields[section.page] : recordFields[section.table] || [];
+  const values = section.page ? { ...defaults[section.page], ...pageContent[section.page], ...fields } : fields;
+  return <main className="content-admin">
+    <header><div><p className="admin-eyebrow">Portfolio workspace</p><h1>Content management</h1>
+      <p>Choose a page and edit the content visitors see.</p></div>
+      <a href="/" target="_blank" rel="noreferrer">Open website ↗</a></header>
+    <p className="admin-notice">Changes are saved in this browser for preview. Live publishing is not connected.</p>
+    <div className="admin-layout">
+      <aside><h2>Pages</h2>{sections.map((item, index) =>
+        <button key={item.name} className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}>{item.name}</button>)}</aside>
+      <section className="admin-editor">
+        <h2>{section.name}</h2>
+        {section.table && <>
+          <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
+            {!section.category && <button onClick={addRecord}>+ Add new</button>}</div>
+          <div className="admin-records">{shown.map(row => <button key={row.id} className={selected === row.id ? 'active' : ''}
+            onClick={() => choose(row)}>{titleOf(row)}</button>)}</div>
+        </>}
+        {(section.page || selected) ? <>
+          <div className="admin-fields">{specs.map(([key, label, type]) => {
+            const value = values[key] ?? '';
+            const change = next => {
+              if (section.page) setFields(previous => ({ ...previous, [key]: next }));
+              else changeField(key, next);
+            };
+            return <div className="admin-field" key={key}><div className="admin-label">{label}</div>
+              {type === 'images' ? <ImageEditor value={value} onChange={change} single={['Project_Image', 'CoverPic', 'ToolLogo', 'writerAvatar'].includes(key)} />
+              : type === 'image' ? <PageImage value={value} onChange={change} />
+              : type === 'check' ? <input type="checkbox" checked={value === true || value === 'checked'} onChange={event => change(event.target.checked ? 'checked' : '')} />
+              : <textarea aria-label={label} rows={String(value).length > 90 ? 4 : 1} value={String(value)} onChange={event => change(event.target.value)} />}
+            </div>;
+          })}</div>
+          {(section.table === 'Projects List' || section.table === 'Writing List') && blocks && <div className="admin-blocks">
+            <h3>Page content</h3>
+            {blocks.map((block, index) => <details key={index}><summary>{index + 1}. {block.elementTitle || block.elementType || 'Section'}</summary>
+              {['elementTitle', 'elementBrief', 'elementCaptions'].map(key => <label key={key}>
+                {{ elementTitle: 'Heading', elementBrief: 'Description', elementCaptions: 'Caption' }[key]}
+                <textarea value={typeof block[key] === 'string' ? block[key] : ''} onChange={event => updateBlock(index, key, event.target.value)} />
+              </label>)}
+              {['img', 'coverImg', 'video'].includes(block.elementType) ?
+                <div className="admin-field"><div className="admin-label">Media URL</div>
+                  {block.elementType === 'video' ? <input value={block.elementData || ''} onChange={event => updateBlock(index, 'elementData', event.target.value)} />
+                    : <PageImage value={block.elementData} onChange={value => updateBlock(index, 'elementData', value)} />}</div>
+                : typeof block.elementData === 'string' && !['spacer_small', 'spacer_medium', 'spacer_large', 'divider'].includes(block.elementType) &&
+                  <label>Content<textarea rows={4} value={block.elementData} onChange={event => updateBlock(index, 'elementData', event.target.value)} /></label>}
+              {Array.isArray(block.elementData) && ['bulletList', 'numberList', 'overview'].includes(block.elementType) &&
+                <div className="admin-block-list">{block.elementData.map((item, itemIndex) =>
+                  <label key={itemIndex}>{typeof item === 'object' ? Object.keys(item).join(', ') : 'Item ' + (itemIndex + 1)}
+                    <textarea value={typeof item === 'object' ? Object.values(item).join('\n') : item}
+                      onChange={event => {
+                        const next = [...block.elementData];
+                        next[itemIndex] = typeof item === 'object' ? { ...item, [Object.keys(item)[0]]: event.target.value } : event.target.value;
+                        updateBlock(index, 'elementData', next);
+                      }} />
+                  </label>)}
+                  {block.elementType !== 'overview' && <button onClick={() => updateBlock(index, 'elementData', [...block.elementData, ''])}>Add item</button>}
+                </div>}
+              <button onClick={() => { setBlocks(blocks.filter((_, i) => i !== index)); setBlocksChanged(true); }}>Remove section</button>
+            </details>)}
+            <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'p', elementData: '' }]); setBlocksChanged(true); }}>+ Add text section</button>
+            <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'img', elementData: '' }]); setBlocksChanged(true); }}>+ Add image section</button>
+          </div>}
+          <div className="admin-actions"><button className="admin-save" onClick={save}>Save changes</button>
+            {selected && !section.category && <button onClick={remove}>Remove record</button>}</div>
+        </> : <p>Select a record to edit its content.</p>}
+      </section>
+    </div>
+    {message && <p role="status" className="admin-notice">{message}</p>}
+  </main>;
+}

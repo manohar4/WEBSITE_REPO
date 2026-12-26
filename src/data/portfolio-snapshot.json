@@ -1,0 +1,2088 @@
+[
+  {
+    "table_name": "All-Attachments",
+    "id": "All-Attachments:csv-1",
+    "fields": {
+      "project_Id": "0",
+      "Category": "Other Activities",
+      "Attachments": [
+        {
+          "filename": "Avatar2 (1).png",
+          "url": "/portfolio-media/123c1b8712afeb0897c042162efcbb2ffaab0fba51d0cb333c0bd29142424385.png"
+        },
+        {
+          "filename": "Avatar.png",
+          "url": "/portfolio-media/baa80981df3efb09e22dcfdd58149581779479d7d3473a4ad2b59bfd87107776.png"
+        },
+        {
+          "filename": "2.png",
+          "url": "/portfolio-media/d0f3e1dfad6b16ccfa9bbb0fb33ccb39bf9c9de19a0b3aee786c7852835083da.png"
+        },
+        {
+          "filename": "Twitter Card.png",
+          "url": "/portfolio-media/95d766edd784e3c7e9283c900a7e393fc5f32cd7892653a37e2b35ad7b9675ae.png"
+        },
+        {
+          "filename": "Blog Archives - Nexus FrontierTech.jpg",
+          "url": "/portfolio-media/7d365ac14bfad3bd602b830d45910306a54f8efb44435653251404189f6e2efa.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "table_name": "All-Attachments",
+    "id": "All-Attachments:csv-2",
+    "fields": {
+      "project_Id": "1",
+      "Category": "sketches",
+      "Attachments": [
+        {
+          "filename": "2.png",
+          "url": "/portfolio-media/d0f3e1dfad6b16ccfa9bbb0fb33ccb39bf9c9de19a0b3aee786c7852835083da.png"
+        },
+        {
+          "filename": "1.png",
+          "url": "/portfolio-media/22242689b9a6fad19bec4e516d8cc361a6643dd7558438dc30a06470be53ce97.png"
+        },
+        {
+          "filename": "3.png",
+          "url": "/portfolio-media/6cdf0aa36f34f0ee40547123afea587919946e6e767e8e2625c300b892c1f328.png"
+        },
+        {
+          "filename": "4.png",
+          "url": "/portfolio-media/0013f760632182508eabe2343ad9d84d0cab3cf1f44e899280dffef7531702b2.png"
+        },
+        {
+          "filename": "5.png",
+          "url": "/portfolio-media/5ea3984cb3cddf6d35e8ba21b94956f922b2d1a795e265b2890eb14c1bc6e863.png"
+        },
+        {
+          "filename": "6",
+          "url": "/portfolio-media/b6d94ee42f9acefff56d202f5f7c6cd76cdfb6da22415d529e2208d07261dbdf.png"
+        },
+        {
+          "filename": "7.png",
+          "url": "/portfolio-media/6f132189e3c1b63947077ea67c50eb4f848efb7396f664e59273f2384e0fe557.png"
+        }
+      ]
+    }
+  },
+  {
+    "table_name": "All-Attachments",
+    "id": "All-Attachments:csv-3",
+    "fields": {
+      "project_Id": "2",
+      "Category": "Testimonials",
+      "Attachments": [
+        {
+          "filename": "Testimoninal-2.png",
+          "url": "/portfolio-media/2b65ed69163e00e5d995088d104bb969a7854cfd61c80ba4f84778941881705f.png"
+        },
+        {
+          "filename": "Testimoninal-1.png",
+          "url": "/portfolio-media/7523b101f63306225cfbf73fee263c73cb199c03d1a9055bb1bbb217283d1f48.png"
+        },
+        {
+          "filename": "Testimoninal-3.png",
+          "url": "/portfolio-media/e4bec96685888c70d26a3a5c1efe825d49e3ad05afc16f5bc331af95dc79842e.png"
+        },
+        {
+          "filename": "Testimoninal-1.png",
+          "url": "/portfolio-media/7523b101f63306225cfbf73fee263c73cb199c03d1a9055bb1bbb217283d1f48.png"
+        },
+        {
+          "filename": "Testimoninal-1.png",
+          "url": "/portfolio-media/7523b101f63306225cfbf73fee263c73cb199c03d1a9055bb1bbb217283d1f48.png"
+        }
+      ]
+    }
+  },
+  {
+    "table_name": "All-Attachments",
+    "id": "All-Attachments:csv-4",
+    "fields": {
+      "project_Id": "3",
+      "Category": "shots",
+      "Attachments": [
+        {
+          "filename": "Dashboard.png",
+          "url": "/portfolio-media/9d264c3da27a5a709cb97bf4e3422f4af657f1099640e51527e361d228858ea0.png"
+        },
+        {
+          "filename": "Banking.png",
+          "url": "/portfolio-media/6a652713c5b424b268ae773f662d6f83792fd757aacf6724fb357bdde40ce5a7.png"
+        },
+        {
+          "filename": "For website.png",
+          "url": "/portfolio-media/55f89d7d7cce69e4cab62b9bde4265720b548972602916bc8ae3d643344436c9.png"
+        },
+        {
+          "filename": "cricStat.gif",
+          "url": "/portfolio-media/8fdcd4d940ac1133b2d86d06e9b1da6c00278013c10130ff7efe4fa96648d57e.gif"
+        },
+        {
+          "filename": "Dribbble Shot HD.png",
+          "url": "/portfolio-media/7caa26fe0cfed7bd07c09f4ecef0f2b964493ed83fe35662a72908340d6f1896.png"
+        },
+        {
+          "filename": "website.gif",
+          "url": "/portfolio-media/6db0f1c65ecef488c2c122717c4eda1b700cbed3b37ac416016c44610c93cd9d.gif"
+        },
+        {
+          "filename": "Dribbble Shot HD - 1.png",
+          "url": "/portfolio-media/c6fc1fadabc6c276eb8c8d98790ed1e0fe3237731c783586895fc0d7e567861c.png"
+        },
+        {
+          "filename": "Dribbble shot HD - 2 (1).png",
+          "url": "/portfolio-media/7842ee172e5bbb0cb3947d2fbfb0bc7f660d3446f607fa4c129259f154ee85a3.png"
+        },
+        {
+          "filename": "Form -2.png",
+          "url": "/portfolio-media/ea1450b3773cac983d82d5c9415cd7388977cc56349738866927820a1b7e1dac.png"
+        },
+        {
+          "filename": "image_processing20200325-20545-1iauw4y.png",
+          "url": "/portfolio-media/e86141f34a2e4d48ca31625fa76e239b4db49e1fb7acde1e01777ee006561b64.png"
+        },
+        {
+          "filename": "Dribbble.png",
+          "url": "/portfolio-media/c68257c884bf0749f7077b50c4e96c3287ef0febc7167bd9dcd0129142a98f2a.png"
+        },
+        {
+          "filename": "Data Prediction.png",
+          "url": "/portfolio-media/905040e1577562b74903438b57e32234d194a14175abe5dbfd0558616775bc6b.png"
+        }
+      ]
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-1",
+    "fields": {
+      "ItemName": "Design Details",
+      "Category": "1. Podcasts",
+      "Attachments": [
+        {
+          "filename": "Design Details.jpg",
+          "url": "/portfolio-media/f3f3b921f4ee4c93055032db3b2d6a74d9bf815efb18ae64e9d44a240cad6622.jpg"
+        }
+      ],
+      "Description": "A weekly conversation about design process and culture. Hosted by Marshall Bock and Brian Lovin.",
+      "Favourite": "MY FAV",
+      "Link": "https://open.spotify.com/show/7kAx8RJce757LXVoX2FIpf?si=b717dccd95134a80"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-2",
+    "fields": {
+      "ItemName": "99% invisible",
+      "Category": "1. Podcasts",
+      "Attachments": [
+        {
+          "filename": "99_Invisible_-_Wikipedia",
+          "url": "/portfolio-media/b85813b01de9001238f3f25714dfa9c62cd25d2a29566f330477ba0a5c427a5b.png"
+        }
+      ],
+      "Description": "99% Invisible is a weekly exploration of the process and power of design and architecture. From award winning producer Roman Mars.",
+      "Favourite": "MY FAV",
+      "Link": "https://open.spotify.com/show/2VRS1IJCTn2Nlkg33ZVfkM?si=73eeedcbb1a04a25"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-3",
+    "fields": {
+      "ItemName": "Design Matters",
+      "Category": "1. Podcasts",
+      "Attachments": [
+        {
+          "filename": "Design Podcasts to Learn UX on the Go  Interaction Design Foundation I.jpg",
+          "url": "/portfolio-media/7a37c47324d8ae1b4cdc7d31d8c942e78a3a24e2a0180e2727cf536b2fae3345.jpg"
+        }
+      ],
+      "Description": "The world's first podcast about design and an inquiry into the broader world of creative culture",
+      "Link": "https://open.spotify.com/show/4dsmuZLxVGsXpQesSWrebO?si=f0ad40d5abe941ef"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-4",
+    "fields": {
+      "ItemName": "UX & Growth",
+      "Category": "1. Podcasts",
+      "Attachments": [
+        {
+          "filename": "The Best UX Podcasts For 2021 Updated  Userpeek_com.jpg",
+          "url": "/portfolio-media/c61d4aee560e500826886917e8339244be57969b7928301e8361aa0cc44bed8e.jpg"
+        }
+      ],
+      "Description": "Austin Knight, a designer at Google (formerly HubSpot), sits down with friends from around the world to discuss User Experience and Growth tactics.",
+      "Link": "https://www.google.com"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-5",
+    "fields": {
+      "ItemName": "UX Podcast",
+      "Category": "1. Podcasts",
+      "Attachments": [
+        {
+          "filename": "UX_Podcast_-_A_twice-monthly_user_experience_and_digital_design_...",
+          "url": "/portfolio-media/77b2435689c8eb289612cce9c7f3cdcac9c672822ba81e7bb464191b544ba8e6.png"
+        }
+      ],
+      "Description": "A twice-monthly podcast on digital design, on the air since 2011. We want to help boost your confidence in the work you do",
+      "Link": "https://open.spotify.com/show/0eFh7xIEdxgSV8ymW0I1Qz?si=f508e1d169454e9d"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-6",
+    "fields": {
+      "ItemName": "Wire Frame",
+      "Category": "1. Podcasts",
+      "Attachments": [
+        {
+          "filename": "Wireframe_Podcast_with_Khoi_Vinh__Adobe_XD_Ideas",
+          "url": "/portfolio-media/bbf99ad747165fc5cb93954e2d40be2cd19b98b5194d0909d9ab280c3dd3a2d5.jpg"
+        }
+      ],
+      "Description": "A Design Podcast from ADOBE",
+      "Link": "https://open.spotify.com/show/5ykZ7DGfxkdhuCvn3jwP3X?si=0dd0bf8e7caf43df"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-7",
+    "fields": {
+      "ItemName": "The Design of Everyday things",
+      "Category": "2. Books",
+      "Attachments": [
+        {
+          "filename": "The_Design_of_Everyday_Things_Revised_and_Expanded_Edition",
+          "url": "/portfolio-media/690520940efdacb680d1bf7df70e94b8c50a4d2a7e1beaa2fe0fe3cfd2103bd3.png"
+        }
+      ],
+      "Description": "by Don Norman",
+      "Favourite": "MUST READ"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-8",
+    "fields": {
+      "ItemName": "Dont make me think",
+      "Category": "2. Books",
+      "Attachments": [
+        {
+          "filename": "Amazon.com_Dont_Make_Me_Think_Revisited_A_Common_Sense_...",
+          "url": "/portfolio-media/680a2cf6166ba7cd754ca38e9e13fcd30141e4f4dea4087c163630e6bf3390b4.jpg"
+        }
+      ],
+      "Description": "by Steve Krug"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-9",
+    "fields": {
+      "ItemName": "Design Better.co",
+      "Category": "2. Books",
+      "Attachments": [
+        {
+          "filename": "The_essential_guide_to_product_design_DesignBetter.co.co",
+          "url": "/portfolio-media/2d5246ddc22ffccfcf0cd8ab48e2ea7004915b982a6953b3c937192cecc9e148.co"
+        }
+      ],
+      "Description": "by Invision(Design Better)"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-10",
+    "fields": {
+      "ItemName": "Hooked",
+      "Category": "2. Books",
+      "Attachments": [
+        {
+          "filename": "Hooked_How_to_Build_Habit-Forming_Products_Eyal_Nir_Hoover_...",
+          "url": "/portfolio-media/a58fb3835bb31b8b756617a14ec57c7656c5adc2abf0d3f27562f94564868f9b.jpg"
+        }
+      ],
+      "Description": "by Nir Eyal & Ryan Hoover"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-11",
+    "fields": {
+      "ItemName": "Google Fonts",
+      "Category": "3. Typography",
+      "Attachments": [
+        {
+          "filename": "Google_Fonts_(googlefonts)__Twitter",
+          "url": "/portfolio-media/275e4a2f51f75a74e43769bb1c6631d6fca87028a92ffd7dc4d69b972fc2e138.png"
+        }
+      ],
+      "Description": "https://fonts.google.com/",
+      "Link": "https://fonts.google.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-12",
+    "fields": {
+      "ItemName": "Adobe Fonts",
+      "Category": "3. Typography",
+      "Attachments": [
+        {
+          "filename": "Adobe_Fonts_-_Wikipedia",
+          "url": "/portfolio-media/f5b461d138687d0a1e4fec70528380816a5aa28f627f5899508859b0d35e5cce.svg"
+        }
+      ],
+      "Description": "https://fonts.adobe.com/",
+      "Link": "https://fonts.adobe.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-13",
+    "fields": {
+      "ItemName": "Font In Logo",
+      "Category": "3. Typography",
+      "Attachments": [
+        {
+          "filename": "Font_In_Logo_-_Evernote.Design.Design",
+          "url": "/portfolio-media/120fc80207f4418e5ac5b3a43d25111615545cf2a3db0db52c0fc59266d89577.design"
+        }
+      ],
+      "Description": "Find the font used in a log",
+      "Link": "https://www.fontinlogo.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-14",
+    "fields": {
+      "ItemName": "Font Pair",
+      "Category": "3. Typography",
+      "Attachments": [
+        {
+          "filename": "What_I_Learned_When_Creating_Font_Pair__by_Hayden_Mills_...",
+          "url": "/portfolio-media/545d6d57ae8a0d73f9d5a2603246e7c15353eafa31f16326821bddda1e2441f2.png"
+        }
+      ],
+      "Description": "Free fonts and font pairings for your next design project",
+      "Link": "https://www.fontpair.co/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-15",
+    "fields": {
+      "ItemName": "Better Web Type",
+      "Category": "3. Typography",
+      "Attachments": [
+        {
+          "filename": "Better_Web_Type_-_Evernote.Design.Design",
+          "url": "/portfolio-media/f25894410f888bded6a9fd9dcd3f5a1cdcf150c6ce129a423973e48fd2f75606.design"
+        }
+      ],
+      "Description": "Free Web Typography Lessons",
+      "Link": "https://betterwebtype.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-16",
+    "fields": {
+      "ItemName": "Box Icons",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Boxicons_-_bookmarks.design.design",
+          "url": "/portfolio-media/e03c7eac0f42529467d15590cd22ec2fa90cdc426e0989d1c3a84c9bb13ede23.design"
+        }
+      ],
+      "Description": "Simple Open Source icons carefully crafted for designers & developers",
+      "Link": "https://boxicons.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-17",
+    "fields": {
+      "ItemName": "Material Icons",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Material_Icons_Sketch_Library_Sketch_freebie_-_Download_free_...",
+          "url": "/portfolio-media/bd18c2690dcdd5291290b12608547f7024b7c327db29e4c5ab9680eb21133f22.png"
+        }
+      ],
+      "Description": "Material Icon from Google Material Design",
+      "Link": "https://fonts.google.com/icons"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-18",
+    "fields": {
+      "ItemName": "The Noun Project",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Noun_Project_(nounproject)__Twitter",
+          "url": "/portfolio-media/5ff798379d24b588bf102594ea740be2f78e490d99ebfdb68557682304e72086.jpg"
+        }
+      ],
+      "Description": "Icons for everything. Over a million curated icons, created by a global community",
+      "Favourite": "MY FAV",
+      "Link": "https://thenounproject.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-19",
+    "fields": {
+      "ItemName": "Streamline 3.0",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Streamline_3.0_-_Evernote.Design.Design",
+          "url": "/portfolio-media/b0c1d7048921debe2ba82d3e57bd7e29a3c970a378f2103e7c1d9223000360f6.design"
+        }
+      ],
+      "Description": "30,000 icons in three unique weights. 53 categories. 720 subcategories. The world's largest icon library",
+      "Link": "https://www.streamlinehq.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-20",
+    "fields": {
+      "ItemName": "Nucelo",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Nucleo_(nucleoapp)__Twitter",
+          "url": "/portfolio-media/bfcdcb67f969795ffe689ada173c6e1069a05873c4a5e30017fc744368ed5c01.jpg"
+        }
+      ],
+      "Description": "A tool to manage all your Icons on your system",
+      "Favourite": "INSTALL",
+      "Link": "https://nucleoapp.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-21",
+    "fields": {
+      "ItemName": "Icon8",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Icons8__GitHub",
+          "url": "/portfolio-media/1ea15e7f2ef40035bd6d20f9cd7a6f49eac0c741ec3893b19b9019d2420f6468.png"
+        }
+      ],
+      "Description": "Icons, illustrations, photos, music, and design tools",
+      "Link": "https://icons8.com/icons"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-22",
+    "fields": {
+      "ItemName": "Ion icons",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Ionicons_Premium_Open_Source_Icon_Pack_for_Ionic_Framework",
+          "url": "/portfolio-media/f3d4032407faccbc8613c55f2e68fb328a350a566b30cedded7af4b4d3e32737.png"
+        }
+      ],
+      "Description": "Open source icons.\nLovingly hand-crafted.",
+      "Link": "https://ionic.io/ionicons"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-23",
+    "fields": {
+      "ItemName": "Ever Icons",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Evericons_-_Evernote.Design.Design",
+          "url": "/portfolio-media/3d86b2afb3ec1286c020923d22a7542720e928b190e142540ffcee6a67e96ba7.design"
+        }
+      ],
+      "Description": "Evericons is a collection of 460+ well-crafted icons for your next project. It's free for personal and commercial usage.",
+      "Link": "http://www.evericons.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-24",
+    "fields": {
+      "ItemName": "Feather Icons",
+      "Category": "4. Icons",
+      "Attachments": [
+        {
+          "filename": "Feather_Icons_-_Evernote.Design.Design",
+          "url": "/portfolio-media/d339b46c94251d9dc2853440b775f7294d0d8a0cb36a1973889c587438b4bd44.design"
+        }
+      ],
+      "Description": "Simply beautiful open source icons",
+      "Favourite": "MY FAV",
+      "Link": "https://feathericons.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-25",
+    "fields": {
+      "ItemName": "Color Hunt",
+      "Category": "5. Colors",
+      "Attachments": [
+        {
+          "filename": "Index_of_img",
+          "url": "/portfolio-media/ae5a16671b355c093dcab8e94c7123705c68a9abdfd10fac811c70ead558652d.gif"
+        }
+      ],
+      "Description": "Color palettes for designers and artists. Thousands of trendy hand-picked color palettes",
+      "Favourite": "MY FAV",
+      "Link": "https://colorhunt.co/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-26",
+    "fields": {
+      "ItemName": "UI Gradients",
+      "Category": "5. Colors",
+      "Attachments": [
+        {
+          "filename": "uiGradients_-_Beautiful_colored_gradients",
+          "url": "/portfolio-media/96bfaa282b42ed89e66fab90ec335d36007653d629d44196ba80f7e75c62ff8a.jpg"
+        }
+      ],
+      "Description": "A handpicked collection of beautiful color gradients for designers and developers",
+      "Link": "https://uigradients.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-27",
+    "fields": {
+      "ItemName": "Gradienta",
+      "Category": "5. Colors",
+      "Attachments": [
+        {
+          "filename": "Gradienta_-_Gradient_open_source_-_Handy_Tools_and_Apps_for_...",
+          "url": "/portfolio-media/2c510cf3ee909ef1c52e1cf15733432e6b0a303504e84f521353d76687fb2ed2.jpg"
+        }
+      ],
+      "Description": "Multi color Gradient generator with many Patterns ",
+      "Link": "https://gradienta.io/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-28",
+    "fields": {
+      "ItemName": "Colorsinspo",
+      "Category": "5. Colors",
+      "Attachments": [
+        {
+          "filename": "Colorsinspo_-_Evernote.Design.Design",
+          "url": "/portfolio-media/2c4cdb2d4ff8d28b7ae011f28c19f5867ff29d1079ba1d59ee830de31e4db221.design"
+        }
+      ],
+      "Description": "Thousands of beautiful color palettes you can use it directly by one click",
+      "Link": "https://colorsinspo.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-29",
+    "fields": {
+      "ItemName": "Cal Color",
+      "Category": "5. Colors",
+      "Attachments": [
+        {
+          "filename": "calcolor.co__Calculate_colors._Share_palettes.",
+          "url": "/portfolio-media/cc777eec3952b9a6e1a10a9070e2b18360b05ec5535e845365fddf0ba260b664.png"
+        }
+      ],
+      "Description": "A new way to find, modify and share digital colors. Leave abstract color models behind and focus on the important things",
+      "Link": "https://calcolor.co/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-30",
+    "fields": {
+      "ItemName": "Who can use",
+      "Category": "5. Colors",
+      "Attachments": [
+        {
+          "filename": "Who_Can_Use_-_Evernote.Design.Design",
+          "url": "/portfolio-media/9c0ef1e8953f7fc78b2e13ea1d6e11c6615d25aa5248ccac9fe9c3ae69145015.design"
+        }
+      ],
+      "Description": "Great Tool to test you color accessibility for people with visual disabilities ",
+      "Favourite": "TOOL",
+      "Link": "https://whocanuse.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-31",
+    "fields": {
+      "ItemName": "Happy Hues",
+      "Category": "5. Colors",
+      "Attachments": [
+        {
+          "filename": "Happy_Hues_-_Resources_For_Designer",
+          "url": "/portfolio-media/b0d39159a687275b283fdb981ca7152a0d43b72b3bb3d789b4fd8ccb694c3f24.jpg"
+        }
+      ],
+      "Description": "A color palette inspiration site that acts as a real world example as to how the colors could be used in your design projects",
+      "Favourite": "MY FAV",
+      "Link": "https://www.happyhues.co/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-32",
+    "fields": {
+      "ItemName": "coolors",
+      "Category": "5. Colors",
+      "Attachments": [
+        {
+          "filename": "Coolors.co_-_Evernote.Design.Design",
+          "url": "/portfolio-media/92bedf32e97ae9e11fc85569a38ddf5de1ee0882664f992d9f2ed994c3c4b4e7.design"
+        }
+      ],
+      "Description": "The super fast color schemes generator. Create, save and share perfect palettes in seconds",
+      "Link": "https://coolors.co/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-33",
+    "fields": {
+      "ItemName": "Cards of Logic",
+      "Category": "6. Learn",
+      "Attachments": [
+        {
+          "filename": "Cards_of_Logic_-_Collection_of_the_most_common_logical_fallacies_...",
+          "url": "/portfolio-media/5ca63da7e2e0003dc8361cd14667f6acad700ca6f9a5430c4c2960b265d022be.png"
+        }
+      ],
+      "Description": "A handy collection of the most common logical fallacies for you to bookmark.\nWatch out for these in your next argument.",
+      "Favourite": "GOOD READ",
+      "Link": "https://www.cardsoflogic.com/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-34",
+    "fields": {
+      "ItemName": "Growth.Design",
+      "Category": "6. Learn",
+      "Attachments": [
+        {
+          "filename": "brand-logo.webp",
+          "url": "/portfolio-media/bfcfc5e25c8969904e216072170e6ae8559c7041fd38f0588d73a439cce4017e.webp"
+        }
+      ],
+      "Description": "Use Psychology To\nBuild Better Products.",
+      "Link": "https://growth.design/case-studies"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-35",
+    "fields": {
+      "ItemName": "Can't unsee",
+      "Category": "7. UX Games",
+      "Attachments": [
+        {
+          "filename": "card.png",
+          "url": "/portfolio-media/45dc65430e0722af53f390dbe9de6e3a637d2614261ca6577274b99dee7ac245.png"
+        }
+      ],
+      "Description": "Test your UI Skills",
+      "Favourite": "UI",
+      "Link": "https://cantunsee.space/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-36",
+    "fields": {
+      "ItemName": "The Bézier Game",
+      "Category": "7. UX Games",
+      "Attachments": [
+        {
+          "filename": "The Bézier Game.png",
+          "url": "/portfolio-media/19913110154ab9272b4cb2b3b60b459e26b1f52ba92b67c3def1caa797233ef0.png"
+        }
+      ],
+      "Description": "Practice using pen tool",
+      "Link": "https://bezier.method.ac/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-37",
+    "fields": {
+      "ItemName": "Kern type",
+      "Category": "7. UX Games",
+      "Attachments": [
+        {
+          "filename": "KernType.png",
+          "url": "/portfolio-media/2d3fc4c13f741f37814d7fbcbc8f0780d4ed5a91b48b658759570d949b0b6264.png"
+        }
+      ],
+      "Description": "A Letter Spacing Game",
+      "Link": "https://type.method.ac/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-38",
+    "fields": {
+      "ItemName": "The color game",
+      "Category": "7. UX Games",
+      "Attachments": [
+        {
+          "filename": "Color.png",
+          "url": "/portfolio-media/dd9a125a914c41f902e87f03ddfba7d51ddc61b0e57304c218268624bdf32179.png"
+        }
+      ],
+      "Description": "Color matching game",
+      "Link": "https://color.method.ac/"
+    }
+  },
+  {
+    "table_name": "DesignLibraryData",
+    "id": "DesignLibraryData:csv-39",
+    "fields": {
+      "ItemName": "The Boolean Game",
+      "Category": "7. UX Games",
+      "Attachments": [
+        {
+          "filename": "The Boolean Game.png",
+          "url": "/portfolio-media/d202d74f908d4c0cc9ea6221c82a406efdf744a57d5b675eb2bcded187d5ef97.png"
+        }
+      ],
+      "Description": "Practice Boolean vector operations",
+      "Link": "https://boolean.method.ac/"
+    }
+  },
+  {
+    "table_name": "JSON TEMPLETE",
+    "id": "JSON TEMPLETE:csv-1",
+    "fields": {
+      "Name": "ALL DATA TYPES in PROJECT JSON",
+      "h1": "{\n            \"elementType\":\"h1\",\n            \"elementData\":\"this Is 2-prject Details Page\"\n        },",
+      "h2": "{\n            \"elementType\":\"h2\",\n            \"elementData\":\"This Text will have h2 Height\"\n },",
+      "h3": "{\n            \"elementType\":\"h3\",\n            \"elementData\":\"this is h3\"\n        },",
+      "p": "{\n            \"elementType\":\"p\",\n            \"elementData\":\"this is body/Paragraph Text\"\n        },",
+      "img": " {\n            \"elementType\":\"img\",\n            \"elementData\": \"\",\n\"elementHeight\":\"24rem edit this and add particular height, you remove this 24 rem is your default\",\n\"elementWidth\":\"100% edit this and add particular width (better if in %)\",\n\"elementCaption\":\"enter for caption,or remove this key is not using caption\"\n        },",
+      "video": " {\n            \"elementType\":\"video\",\n            \"elementData\": \"Attach your video URL here better to be from Media storage tab\",\n\"elementHeight\":\"24rem edit this and add particular height, you remove this 24 rem is your default\",\n\"elementWidth\":\"100% edit this and add particular width (better if in %)\",\n\"elementCaption\":\"enter for caption,or remove this key is not using caption\"\n        },",
+      "divider": "{\n            \"elementType\":\"divider\",\n            \"elementData\": \"not required\"\n        },",
+      "spacer_small": "{\n            \"elementType\":\"spacer_small\",\n            \"elementData\": \"not required to change this, just create a one line spacer\"\n        },",
+      "spacer_medium": "{\n            \"elementType\":\"spacer_medium\",\n            \"elementData\": \"not required to change this, just create a two line spacer\"\n        },",
+      "spacer_large": "{\n            \"elementType\":\"spacer_large\",\n            \"elementData\": \"not required to change this, just create a two line spacer\"\n        },",
+      "blockQuote": "{\n            \"elementType\":\"blockQuote\",\n            \"elementData\": \"This Just Creates a quotes as paragraph\"\n        },",
+      "bulletList": "{\n            \"elementType\":\"bulletList\",\n            \"elementData\": [\"your First Point\",\"your Second Point\",\"your Third Point\" , \"and So on\"]\n        },",
+      "numberList": "{\n            \"elementType\":\"numberList\",\n            \"elementData\": [\"your First Point\",\"your Second Point\",\"your Third Point\" , \"and So on\"]\n        },",
+      "code": "{\n            \"elementType\":\"code\",\n            \"elementData\":\".state{margin:24}\"\n        },",
+      "hightlighter": "{\n            \"elementType\":\"highlighter\",\n            \"elementData\":\"the Entered Text will hightlight\"\n        },",
+      "coverImg": " {\n            \"elementType\":\"coverImg\",\n            \"elementData\": \"Attach your image URL here, better to be from Media storage tab\",\n\"elementHeight\":\"100% edit this and add particular height, you remove this 24 rem is your default\",\n\"elementWidth\":\"100% edit this and add particular width (better if in %)\",\n\"elementCaption\":\"enter for caption,or remove this key is not using caption\"\n        },",
+      "...": "{\n            \"elementType\":\"...\",\n            \"elementData\": \"not required to change this, just create a ... divider \"\n        },",
+      "button": "{\n            \"elementType\":\"button\",\n            \"elementData\": \"Button Label\",\n            \"elemenLink\":\"www.google.com\"\n        },",
+      "callout": "{\n            \"elementType\":\"callout\",\n            \"elementData\": \"Call out Text here\",\n            \"elementEmoji\":\"0x1f7e7\"\n        },",
+      "link": "{\n            \"elementType\":\"link\",\n            \"elementData\": \"Url of Link\",\n            \"elementTitle\":\"Label here\"\n        },",
+      "FigmaMobile": "{\n            \"elementType\":\"figmaMobile\",\n            \"elementData\": \"your Iframe Will be here\",\n            \"elementComment\":\"Before you add Iframe Please check the Style syntaax\"\n        },",
+      "figmaDesktop": "{\n            \"elementType\":\"figmaDesktop\",\n            \"elementData\": \"your Iframe Will be here\",\n            \"elementComment\":\"Before you add Iframe Please check the Style syntaax\"\n        },",
+      "overview": "{\n             \"elementType\":\"overview\",\n            \"elementBrief\": \"Project Brief here.....\",\n            \"elementData\":[{\"ProjectRole\":\"UX Designer, VIusual Designer\"},{\"Project Timeline\":\"2-3 weeks\"},{\"for\":\"Client or self\"}]\n}",
+      "thanks": "{\n\"elementType\":\"thanks\"\n}",
+      "imageGrid": "{\n    \"elementType\": \"imageGrid\",\n    \"elementData\":[\"1\",\"2\",\"3\",\"4\",\"5\"],\n    \"elementColumns\":3,\n    \"elementCaptions\":[\"caption 1\",\"caption 2\",\"\",\"captionn 4\",\"\"],\n    \"elementComment\":\"coloumns is not string - and it represents no of images in a row and captions should be ' ' empty string if no caption need \"\n  }",
+      "Carousel": " {\n    \"elementType\":\"carousel\",\n    \"elementData\":[\"image1\",\"image2\",\"image3\"],\n    \"elementHeight\":\"100%\",\n    \"elementWidth\":\"100%\"\n  },"
+    }
+  },
+  {
+    "table_name": "Little Details",
+    "id": "Little Details:csv-1",
+    "fields": {
+      "Name": "Confusion flag\n\n\n",
+      "AttachmentType": "Image",
+      "Attachments": [
+        {
+          "filename": "Frame 1148.png",
+          "url": "/portfolio-media/2a3f158c1fe1712c7ce4afa4275d68a063c0a5f9a2dcbe2937c3919d26997998.png"
+        }
+      ],
+      "Description": "I recently came across a 'Flag' indicator at a restaurant that showed the status of my food - whether it was full or not, as depicted in the image. At first, I found it interesting, cool, and innovative. However, when I tried to understand its mechanism, I was left confused.\nThe 'Flag' has two states - up and down, and is accompanied by the caption 'Turn down to stop'. While it may seem straightforward, the ambiguity arises when changing the flag's state to 'up', which indicates that I've had my full and need to stop eating.\n\n\"Clear and concise micro copy is crucial for improving conversion rates. When designing any product, website, or application, it's important to keep in mind that users prefer short and to-the-point messages that are easy to understand.\"\n\n#Observations #Idea\n",
+      "Courtesy": "Own",
+      "CreatedDate": "February 17, 2023"
+    }
+  },
+  {
+    "table_name": "Little Details",
+    "id": "Little Details:csv-2",
+    "fields": {
+      "Name": "Silent push down mechanism",
+      "AttachmentType": "Image",
+      "Attachments": [
+        {
+          "filename": "IMG_20191024_113142.jpg",
+          "url": "/portfolio-media/01ab47e94464fb82d206bcc16cd5689d099015b3199e085fefabc572afb4488a.jpg"
+        }
+      ],
+      "Description": "The small push button is designed to hold the cap in place when the container is closed. When the cap is in position, the weight of the cap activates the button, causing the container to close quietly and completely without producing any noise. This feature ensures that the container can be closed securely without disturbing those nearby.",
+      "Courtesy": "Own",
+      "CreatedDate": "February 17, 2023"
+    }
+  },
+  {
+    "table_name": "Little Details",
+    "id": "Little Details:csv-3",
+    "fields": {
+      "Name": "Non-functional Chair",
+      "AttachmentType": "Image",
+      "Attachments": [
+        {
+          "filename": "2023-06-28 00.00.34.jpg",
+          "url": "/portfolio-media/b7c61d014be25908aafb62a795dc397eb4003744ce26b50ef1770a0508f9b11e.jpg"
+        }
+      ],
+      "Description": "I recently encountered a chair in a lounge area of a restaurant cafe that had a fancy and minimalistic design with intriguing design choices. However, when I sat on it, I found it extremely uncomfortable and had to stand up after just a couple of minutes.\n\nThe chair featured a threaded backrest and an unfilled metal rod on the seat rest area, which appeared to be intentional design choices aimed at creating a visually interesting and minimalist look. However, while these design elements contributed to its unique appearance, they failed to provide the essential comfort and support that a chair should offer.\n\nWhile it is commendable that designers often explore new materials and forms to push the boundaries of traditional design, it is crucial to strike a balance between aesthetics and functionality. In the case of this particular chair, it seems that the focus leaned too heavily towards aesthetics, neglecting the importance of usability.\nIt's not uncommon to come across design pieces that prioritize form over function. While they can be visually appealing, they may not always meet our practical needs for comfort and usability.",
+      "Courtesy": "Own",
+      "CreatedDate": "June 27, 2023"
+    }
+  },
+  {
+    "table_name": "Little Details",
+    "id": "Little Details:csv-4",
+    "fields": {
+      "Name": "Trello - Card Sorting",
+      "AttachmentType": "Video",
+      "Attachments": [
+        {
+          "filename": "Screen Recording (1).mp4",
+          "url": "/portfolio-media/94ebf7ddf758bf367a421b2b233944b0a46970921fbd110ca3e0c09f20266f8c.mp4"
+        }
+      ],
+      "VideoUrl": "https://onelineplayer.com/player.html?autoplay=true&autopause=true&muted=true&loop=true&url=https%3A%2F%2Fv5.airtableusercontent.com%2Fv1%2F15%2F15%2F1676664000000%2FhWurcgb7OXnk4b4sHCk2Vg%2FDr9NGpILS9u1N3TdhRcOyN_9hU_Ml_o8hcplcjJk955r0zsm8kMwfZBmR1QGc7vgHydr-05mAWcRdgR5Kt3LVvhdbzePuAnWKbB2xQUfIE8%2F-6LtkYuOnHazWxDPkkVjvzHg9V28Znpz7XcXxA6AaW8&poster=&time=true&progressBar=true&overlay=true&muteButton=true&fullscreenButton=true&style=light&quality=1080p&playButton=true",
+      "Description": "When you drag and hold a list or card in Trello, you may notice that the list tilts until it is positioned somewhere on the board. This design feature is based on a practical observation from brainstorming with sticky-notes. When we arrange sticky-notes in order or by theme, we often tilt and paste them at different angles. \n\nThis small detail can make a big difference in how we perceive and interact with our ideas. In Trello, the tilting of lists and cards helps to create a more intuitive and natural interface, which can improve the user's experience and make it easier to organize and manage their projects.",
+      "Courtesy": "Trello",
+      "CreatedDate": "February 17, 2023"
+    }
+  },
+  {
+    "table_name": "Little Details",
+    "id": "Little Details:csv-5",
+    "fields": {
+      "Name": "Normon Door",
+      "AttachmentType": "Image",
+      "Attachments": [
+        {
+          "filename": "SAVE_20191116_235853.jpg",
+          "url": "/portfolio-media/cd9be4867b40aee39f1672db12dfacc8f26cbcd0778297c846a79da636cddc01.jpg"
+        }
+      ],
+      "Description": "I have encountered with this door in my office premise. Yes, as they call it \"THE NORMAN DOOR\" - This type of door is designed with clear signifiers and indicators, which are easy to understand. However, I have faced some confusion as the handle runs from edge to edge, and it's difficult to determine which side is the hinge and which side is the open side. As a result, I always end up pushing the door from the middle, and then lean towards the side where it rotates.\n\nBut what if the bar on the rotating side was half the width, it would be more obvious which side is the open side. This is because the narrower bar would indicate the direction of rotation, making it easier to understand which side to push or pull.\n\nIn addition, other design solutions could also be explored, such as adding color contrast between the hinge side and the open side of the door or using different textures or materials for the two sides to create a more tactile distinction.\n\nAffordance:\nthe qualities or properties of an object that define its possible uses or make clear how it can or should be used",
+      "Courtesy": "Office Door",
+      "CreatedDate": "February 17, 2023"
+    }
+  },
+  {
+    "table_name": "Media Storage",
+    "id": "Media Storage:csv-1",
+    "fields": {
+      "Project ID": "0",
+      "Cover Pic": [
+        {
+          "filename": "Avatar.png",
+          "url": "/portfolio-media/baa80981df3efb09e22dcfdd58149581779479d7d3473a4ad2b59bfd87107776.png"
+        },
+        {
+          "filename": "Avatar2.png",
+          "url": "/portfolio-media/9d265763dd81d8117a053ba81422fd9e2a887d2a28313429ed000427fd68be48.png"
+        },
+        {
+          "filename": "logooo.svg",
+          "url": "/portfolio-media/7659bd322633e54e1f08ab198f86055d3e735590f133fae805bfe42ac662ea9d.svg"
+        }
+      ],
+      "Attachements": [
+        {
+          "filename": "Avatar2 (1).png",
+          "url": "/portfolio-media/123c1b8712afeb0897c042162efcbb2ffaab0fba51d0cb333c0bd29142424385.png"
+        },
+        {
+          "filename": "Avatar.png",
+          "url": "/portfolio-media/baa80981df3efb09e22dcfdd58149581779479d7d3473a4ad2b59bfd87107776.png"
+        },
+        {
+          "filename": "Testimoninal-1.png",
+          "url": "/portfolio-media/6d86229b70d44b675b4c4b0e988e98ccef6065def7d2397c0bc263ad69712b9c.png"
+        },
+        {
+          "filename": "2.png",
+          "url": "/portfolio-media/d0f3e1dfad6b16ccfa9bbb0fb33ccb39bf9c9de19a0b3aee786c7852835083da.png"
+        },
+        {
+          "filename": "3.png",
+          "url": "/portfolio-media/6cdf0aa36f34f0ee40547123afea587919946e6e767e8e2625c300b892c1f328.png"
+        },
+        {
+          "filename": "6.png",
+          "url": "/portfolio-media/8f135ff83baaf76a2b519ba3abeb03cba1fe8a04d1396d099f53266b91dbe2bc.png"
+        },
+        {
+          "filename": "4.png",
+          "url": "/portfolio-media/0013f760632182508eabe2343ad9d84d0cab3cf1f44e899280dffef7531702b2.png"
+        },
+        {
+          "filename": "5.png",
+          "url": "/portfolio-media/5ea3984cb3cddf6d35e8ba21b94956f922b2d1a795e265b2890eb14c1bc6e863.png"
+        },
+        {
+          "filename": "1.png",
+          "url": "/portfolio-media/22242689b9a6fad19bec4e516d8cc361a6643dd7558438dc30a06470be53ce97.png"
+        },
+        {
+          "filename": "7.png",
+          "url": "/portfolio-media/6f132189e3c1b63947077ea67c50eb4f848efb7396f664e59273f2384e0fe557.png"
+        },
+        {
+          "filename": "Twitter Card.png",
+          "url": "/portfolio-media/95d766edd784e3c7e9283c900a7e393fc5f32cd7892653a37e2b35ad7b9675ae.png"
+        },
+        {
+          "filename": "Blog Archives - Nexus FrontierTech.jpg",
+          "url": "/portfolio-media/7d365ac14bfad3bd602b830d45910306a54f8efb44435653251404189f6e2efa.jpg"
+        }
+      ],
+      "urls": "https://dl.airtable.com/.attachments/c805ad355c8129d53f61f2b8f7e9677e/490a477d/Avatar21.png, https://dl.airtable.com/.attachments/7c79f9a0dfc4e0f88330bd0c1d0a8557/09251a66/Avatar.png, https://dl.airtable.com/.attachments/d950c79d95980b8cdbeb9eb2567d8aa7/08cc2eab/Testimoninal-1.png, https://dl.airtable.com/.attachments/302fff9e42bce91e11c5de6ac559c35b/12bdf6fa/2.png, https://dl.airtable.com/.attachments/f559011d5d868963f1c2d7b6235f19a8/e90dcc41/3.png, https://dl.airtable.com/.attachments/828e45c21be9ecc70853108795575c55/2e2e07eb/6.png, https://dl.airtable.com/.attachments/68ab6106ea2bbb3efa6fb4b057a5f6f3/40e2c244/4.png, https://dl.airtable.com/.attachments/abca2105eeb4b943c94590e345eb6708/ef5fd581/5.png, https://dl.airtable.com/.attachments/82dd0977b8c1e7856fc113ea19048020/f7599e3a/1.png, https://dl.airtable.com/.attachments/6ade8eab58813c06395dab7ecbaa938d/84dee293/7.png, https://dl.airtable.com/.attachments/69c9e5c6f2d964f38f65f7ce72e89ff8/059c6210/TwitterCard.png"
+    }
+  },
+  {
+    "table_name": "Media Storage",
+    "id": "Media Storage:csv-2",
+    "fields": {
+      "Project ID": "11",
+      "Cover Pic": [
+        {
+          "filename": "DetailCover.png",
+          "url": "/portfolio-media/ccf214e85c21142f4cd77fa140db51eba5efb64b65d1cbb1cd10e26340ef3f37.png"
+        }
+      ],
+      "Attachements": [
+        {
+          "filename": "Identity.png",
+          "url": "/portfolio-media/647b8e5f21aa85cae1940a5c1121c8a0b91df6e656ee1c89d381f208923bb59e.png"
+        },
+        {
+          "filename": "User Persona.png",
+          "url": "/portfolio-media/b74264595dd91af7df94d83e8bbd2f24b0d41be34a807d147c0866c96d1f8a3d.png"
+        },
+        {
+          "filename": "Collecting Ideas.png",
+          "url": "/portfolio-media/a5bc3f107592447558179e09adf042c945f5983cb357d9abf677a9b00a589e53.png"
+        },
+        {
+          "filename": "CompAnalysis.png",
+          "url": "/portfolio-media/e996e65f474c910765e12c6135d335165263d74252898941617d3f6df0f1461c.png"
+        },
+        {
+          "filename": "VD.gif",
+          "url": "/portfolio-media/22e4391c92b7de5aa4d67e6c57403ced8218274f662604f254880224f9ce623f.gif"
+        },
+        {
+          "filename": "wireframe2.png",
+          "url": "/portfolio-media/dce0e7007a82006f726349e41c139965ab163e6cfd31e9e92eeac63e0f6d68fc.png"
+        },
+        {
+          "filename": "wireframe3.png",
+          "url": "/portfolio-media/cd815c6a3811a8693cf6058db89840b68e87388f2e665772d3258e97bc8540fe.png"
+        },
+        {
+          "filename": "wireframe1.png",
+          "url": "/portfolio-media/e138073a02c80d6f8fa02a2ebd5b0543f11f5d40801f60746b909a951a40c6e4.png"
+        }
+      ],
+      "urls": "https://dl.airtable.com/.attachments/1250be86df522427a91dbbb5eb8b8fb6/445c655b/Identity.png, https://dl.airtable.com/.attachments/433a504daeb957a141b9a028500b789a/f8d935a5/UserPersona.png, https://dl.airtable.com/.attachments/e57294ef967385fffe6a8652409d15b4/5b72c964/CollectingIdeas.png, https://dl.airtable.com/.attachments/a84571ce23da09ead7bbc53177b5ee98/ed1e9e8b/CompAnalysis.png, https://dl.airtable.com/.attachments/7510f25afacc2472da07d629059d00c5/22b4397a/VD.gif, https://dl.airtable.com/.attachments/f27c6806a84b44928d3fef25c8144114/12de6336/wireframe2.png, https://dl.airtable.com/.attachments/f1ac71d0f2026056c945fc5b018fd15f/3bf7ff57/wireframe3.png, https://dl.airtable.com/.attachments/bb84cb45c1be07769cf98871d844b3b1/e7e3d9c9/wireframe1.png"
+    }
+  },
+  {
+    "table_name": "Media Storage",
+    "id": "Media Storage:csv-3",
+    "fields": {
+      "Project ID": "21",
+      "Cover Pic": [
+        {
+          "filename": "DetailCover.png",
+          "url": "/portfolio-media/91e245807267aede4efdbcb2c54eb2ef00890dc18ed18bcc040389a68c2aff3c.png"
+        }
+      ],
+      "Attachements": [
+        {
+          "filename": "SwapFillAndBorder.mp4",
+          "url": "/portfolio-media/63a043f66964ef2a05195be14b19ed26e25ea55a3a294bbd6d495fc1c2b8250c.mp4"
+        },
+        {
+          "filename": "Swap-20any-202-20Items.mp4",
+          "url": "/portfolio-media/b006030c889a5cffc06be0c20425cd1a6d4e893bbe2121624ec14b102375ecf5.mp4"
+        },
+        {
+          "filename": "FindandReplace.mp4",
+          "url": "/portfolio-media/2dc9b7b710e6a6c046514154c84e56a24c61756bd620c7fc80793564b0a387b0.mp4"
+        },
+        {
+          "filename": "GroupCleaner.mp4",
+          "url": "/portfolio-media/bd68f0b11bc8cc535331172460a4f27667bfe5e87d880ab3db8d5fa9e653ec8a.mp4"
+        },
+        {
+          "filename": "Unsplash it.png",
+          "url": "/portfolio-media/a2ac002d162035b1b010d1b8c3b7b43d456c28e5a4c121203c6aff9a2ba07a87.png"
+        }
+      ],
+      "urls": "/portfolio-media/63a043f66964ef2a05195be14b19ed26e25ea55a3a294bbd6d495fc1c2b8250c.mp4, /portfolio-media/b006030c889a5cffc06be0c20425cd1a6d4e893bbe2121624ec14b102375ecf5.mp4, /portfolio-media/2dc9b7b710e6a6c046514154c84e56a24c61756bd620c7fc80793564b0a387b0.mp4, /portfolio-media/bd68f0b11bc8cc535331172460a4f27667bfe5e87d880ab3db8d5fa9e653ec8a.mp4, https://dl.airtable.com/.attachments/347dabf53aa6a68a3ef39b792f167548/de0f37b1/Unsplashit.png"
+    }
+  },
+  {
+    "table_name": "Media Storage",
+    "id": "Media Storage:csv-4",
+    "fields": {
+      "Project ID": "31",
+      "Cover Pic": [
+        {
+          "filename": "detail_1.jpeg",
+          "url": "/portfolio-media/b39f2dceb52e2f0749d0a573bdb82c122ffe977178f8bf66906e1c620a298662.jpeg"
+        }
+      ],
+      "Attachements": [
+        {
+          "filename": "Avatar.png",
+          "url": "/portfolio-media/c1466549085405c8488abc5ed0499225fd2d74db469cb1212b35f01a8603a50d.png"
+        },
+        {
+          "filename": "Sia.png",
+          "url": "/portfolio-media/0956daf273fe7bc978c47eea8b3c948eeea1723721b41b0b82cb6ef1a844960f.png"
+        },
+        {
+          "filename": "Drake.png",
+          "url": "/portfolio-media/e8d895855c1d973b8b5df17e763359d283f65308cee62bdcf23a3cf1c46556e7.png"
+        },
+        {
+          "filename": "Joker.png",
+          "url": "/portfolio-media/c6d08209075819de23258c06a323c7574cd883a1d6c4a28d8cbff61f3028b679.png"
+        },
+        {
+          "filename": "Thanos.png",
+          "url": "/portfolio-media/b464c207cca9dfc11d007a9485f7f78529d8657e8a5ab164bdbb208c4cb554fd.png"
+        },
+        {
+          "filename": "Dustin.png",
+          "url": "/portfolio-media/7e6ffb27feb586feb13b9629656b83a28888cc127cd124f41eed478436938118.png"
+        },
+        {
+          "filename": "Walter White.png",
+          "url": "/portfolio-media/589b47394b6eebcaba508786203da229147c4d38d63d6c58851caf5dad7230b5.png"
+        },
+        {
+          "filename": "scoobyDoo.png",
+          "url": "/portfolio-media/3806ed5117bbad52b4cb60c3233e99ccde15710bfb5f891e92ea67a1e9034833.png"
+        },
+        {
+          "filename": "RoyalEnfield.png",
+          "url": "/portfolio-media/804cccff561df1afc56402a59a602c2f391fddc6f0cf8cea848ebf35ff2d5201.png"
+        },
+        {
+          "filename": "Duke.png",
+          "url": "/portfolio-media/a3b4009b9747dc14fae20d33f9ebae8293f601f11592b94f5df28c8334d4e101.png"
+        }
+      ],
+      "urls": "https://dl.airtable.com/.attachments/1149b40a72787a982cbe0a8ae8c67778/8f6783d0/Avatar.png, https://dl.airtable.com/.attachments/1a6c28c9bf4b57719fc75daf7aaac040/59062295/Sia.png, https://dl.airtable.com/.attachments/e8aece068dd1d8aa7c5e67458c152d06/b2ef7b84/Drake.png, https://dl.airtable.com/.attachments/b377db2d25b8ea7cfa6978320f953d5e/924a7b34/Joker.png, https://dl.airtable.com/.attachments/ed3bccb850462071415ad591d4fb3551/ca0af995/Thanos.png, https://dl.airtable.com/.attachments/577985c070ec7ebeac1662496539d455/263e2ce0/Dustin.png, https://dl.airtable.com/.attachments/f5595a0814ef7c724d3f4762b7f32993/558a8ed0/WalterWhite.png, https://dl.airtable.com/.attachments/727851b3c6928d0ba2a6c7d7e21d02dd/472ebc7f/scoobyDoo.png, https://dl.airtable.com/.attachments/e70bde49ae8fd80b17887cb263289c1a/47862af6/RoyalEnfield.png, https://dl.airtable.com/.attachments/782daf5c6d7d6918231a06cea641ef1c/244bccb3/Duke.png"
+    }
+  },
+  {
+    "table_name": "Media Storage",
+    "id": "Media Storage:csv-5",
+    "fields": {
+      "Project ID": "32",
+      "Cover Pic": [
+        {
+          "filename": "slice.gif",
+          "url": "/portfolio-media/cf6007b2358cf04046b131e040c6e9b90180358bf7698cfd9783ccab2be9a754.gif"
+        }
+      ],
+      "Attachements": [
+        {
+          "filename": "Missing.png",
+          "url": "/portfolio-media/bcba68fdaebd661eb85f68510467cc00e88452bc262760cc0ec1d6d2e922bc1f.png"
+        },
+        {
+          "filename": "List.png",
+          "url": "/portfolio-media/d5f125200fc0488cb7e9b5db79020a9a98ae2447f00a1378d5591b1013cf06f5.png"
+        },
+        {
+          "filename": "Space.png",
+          "url": "/portfolio-media/62b304260b36a1dd16bcba298dbb3cf8e7352601250dbc4beade19c97c8b71fd.png"
+        },
+        {
+          "filename": "Circles.png",
+          "url": "/portfolio-media/adf8274df0f743aed866ab958abcbb2c71209497477c9d97edba330dc2fc8b9e.png"
+        },
+        {
+          "filename": "Pipes.png",
+          "url": "/portfolio-media/225df445913f4d2375b0392f5a1d0a3b9b0df270732d7fa025deba0915cdda35.png"
+        },
+        {
+          "filename": "Hugging.png",
+          "url": "/portfolio-media/b4ef46e133fb9f5dc4cdece87fdfc4d251c8d12cebb789e72174357be0aecd15.png"
+        },
+        {
+          "filename": "Plug.png",
+          "url": "/portfolio-media/224bfeba8d9fb54ca0ee2c0b4b6d2e39501fd06dda362a31f6bf3f46ca698d8e.png"
+        },
+        {
+          "filename": "Sad.png",
+          "url": "/portfolio-media/bb5c0a79de705e20e99fad8a1fa153bd532b2c6a7d3b5b7f7d6b73bf53e04389.png"
+        },
+        {
+          "filename": "Stop.gif",
+          "url": "/portfolio-media/01bb8627c03c79e5bb360864608c77856d42a17c06d5b325e98d8ae09860efcd.gif"
+        },
+        {
+          "filename": "gym.gif",
+          "url": "/portfolio-media/557e9907ffb0647fb04b226b1a9297c7a96e3d40b7ae2520ad35df507b6c67c4.gif"
+        },
+        {
+          "filename": "Fall.gif",
+          "url": "/portfolio-media/8cac60014f3aa714fa249c1fa2ef1426263d98f2fbb8e1343e624e93e779c98d.gif"
+        },
+        {
+          "filename": "slice.gif",
+          "url": "/portfolio-media/cf6007b2358cf04046b131e040c6e9b90180358bf7698cfd9783ccab2be9a754.gif"
+        },
+        {
+          "filename": "climb.gif",
+          "url": "/portfolio-media/be052077192ba7f6f48c2eb7db7bebc62f52f3b7b130e80799d55e0744821b4e.gif"
+        }
+      ],
+      "urls": "https://dl.airtable.com/.attachments/2fe396aba7013431c46fe4dea5ddeaec/916dc43b/Missing.png, https://dl.airtable.com/.attachments/c806c8a2583b1b80900394dde1d41783/3f69d676/List.png, https://dl.airtable.com/.attachments/34033a7c9d723c97a5b7b56d2a1f6acb/af05589e/Space.png, https://dl.airtable.com/.attachments/b9d49252371a661b09e1636054daabae/04d5131f/Circles.png, https://dl.airtable.com/.attachments/eae450d967d2d1597814d2f4d4fa613b/6f1ed4fc/Pipes.png, https://dl.airtable.com/.attachments/c9dce045acc842d6413da7c8b752bba0/1d8235c0/Hugging.png, https://dl.airtable.com/.attachments/b6708849cca0d481577e69593fc7cac1/e871a479/Plug.png, https://dl.airtable.com/.attachments/d2898f5d5076d27b62e6f02235bb5735/94943378/Sad.png, https://dl.airtable.com/.attachments/31e6304db5c2c7905fae9ed426610586/33a03f95/Stop.gif, https://dl.airtable.com/.attachments/57af6467186dc29085edb0eca6781ac0/6b86538c/gym.gif, https://dl.airtable.com/.attachments/a72fe9a23f604759d2ccc70223a84525/b1a9327d/Fall.gif, https://dl.airtable.com/.attachments/1112c7bd235d11056f032f0d1843fe2e/c65a55e7/slice.gif, https://dl.airtable.com/.attachments/49b3dfb002ce78e50c8f5e780d677906/8df1f17c/climb.gif"
+    }
+  },
+  {
+    "table_name": "Projects List",
+    "id": "Projects List:csv-1",
+    "fields": {
+      "project_Id": "11",
+      "projectGroupName": "PROJECTS",
+      "project_Name": "SMARTR - Smart Learning App - test",
+      "Project_Duraction": "2022 Sep- 2022 Oct",
+      "Project_Tags": "Design Process, UX",
+      "Project_Image": [
+        {
+          "filename": "Project Pic.png",
+          "url": "/portfolio-media/4653fd75e957ec2c635c36d785c1c3078d2cc86d40231c1d4e00719eb794f9fb.png"
+        }
+      ],
+      "CoverPic": [
+        {
+          "filename": "Project Pic -2 with blur.png",
+          "url": "/portfolio-media/fee0a13d61809e6a63f5a4d566437ecfb3c682f80f452fbf6d7792102a5e25bb.png"
+        }
+      ],
+      "jsonAttachement": [
+        {
+          "filename": "Smatr-Grid view.json",
+          "url": "/portfolio-media/377c2deff844ae6c89cfa1d54f7bba157666d7aa4b350e1de2791c64e509ebd1.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "1.png",
+          "url": "/portfolio-media/8c420e89e4324d17efddc89b68bf3780f72d116ab647ef5b987d724a2925752f.png"
+        },
+        {
+          "filename": "2.png",
+          "url": "/portfolio-media/5227f19266409298f46e18fb40972f2ac675f623031608d75a2492a928782b15.png"
+        },
+        {
+          "filename": "3.png",
+          "url": "/portfolio-media/d4a171efbad2896ab01c24d89014bdf3722899beb146daf2411a957fd728b6bf.png"
+        },
+        {
+          "filename": "4.png",
+          "url": "/portfolio-media/e8513e0d638f6098c91aa2a21ad995714b43b95f60437c96b9c2700586ce1630.png"
+        },
+        {
+          "filename": "5.png",
+          "url": "/portfolio-media/b92aa68ebcc358f8633770b65bcddeb6078e365443c2d4670b6204162383592f.png"
+        },
+        {
+          "filename": "6.png",
+          "url": "/portfolio-media/e6bc3ee192e75fd8f7e08105c4adfc3acc125f00c24fe64390d5cf08e35176c5.png"
+        },
+        {
+          "filename": "7.png",
+          "url": "/portfolio-media/3f2d708008e47f429abe88a03afc1f2e8315cdfb1e5ee8b5b28badb96214a536.png"
+        },
+        {
+          "filename": "8.png",
+          "url": "/portfolio-media/9af2cef980205800878ae586ea12ce81470641a9ba3f36b5632b7604fb80f61b.png"
+        },
+        {
+          "filename": "9.png",
+          "url": "/portfolio-media/feb941cbf6112c70cdd1cd242e97bafafcced66bf7e432a1a5b1bf411f5b8d11.png"
+        },
+        {
+          "filename": "10.png",
+          "url": "/portfolio-media/91bf529bfb9ad04d05f40d068dd5fe1d77423fac3aad2dfc9eda886c9e76cb05.png"
+        },
+        {
+          "filename": "11.png",
+          "url": "/portfolio-media/14f75c4c618989ff9478e350067a4984cc5c243488bb6a7399555243091425ab.png"
+        },
+        {
+          "filename": "12.png",
+          "url": "/portfolio-media/ec9148a39268e8f039e6a637d034f3c51eda6f4bba2d5f8288bcfb896f085081.png"
+        },
+        {
+          "filename": "13.png",
+          "url": "/portfolio-media/272edbc923035877046472d7c16d7101a3d0e4b5fed0fd0a8ba57d26f2378faa.png"
+        },
+        {
+          "filename": "14.png",
+          "url": "/portfolio-media/5892afa52776e838a04148fdb147b5aa4a62282ef7bdafa068b480044f115d7d.png"
+        },
+        {
+          "filename": "15.png",
+          "url": "/portfolio-media/6d1b9e752bb08f454d8a258291b65f9ff43c04b41b7a382bf27ae4e33bfab7e5.png"
+        }
+      ],
+      "selectedWork": "checked"
+    }
+  },
+  {
+    "table_name": "Projects List",
+    "id": "Projects List:csv-2",
+    "fields": {
+      "project_Id": "12",
+      "projectGroupName": "PROJECTS",
+      "project_Name": "Let's Guess!",
+      "Project_Duraction": "2021 Mar- 2022 Apr",
+      "Project_Tags": "UI UX, Visual",
+      "Project_Image": [
+        {
+          "filename": "COver.png",
+          "url": "/portfolio-media/3274bf541cea80e8a589615c6b70d04e2e159a83a01e4c143598da0849aa7d87.png"
+        }
+      ],
+      "CoverPic": [
+        {
+          "filename": "DetailCover.png",
+          "url": "/portfolio-media/ccf214e85c21142f4cd77fa140db51eba5efb64b65d1cbb1cd10e26340ef3f37.png"
+        }
+      ],
+      "jsonAttachement": [
+        {
+          "filename": "LetsGuess-Grid view.json",
+          "url": "/portfolio-media/e963efe663142d36b1ba4f469699c87675edb3471de0805e46635fad6a4c263c.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "User Persona.png",
+          "url": "/portfolio-media/b74264595dd91af7df94d83e8bbd2f24b0d41be34a807d147c0866c96d1f8a3d.png"
+        },
+        {
+          "filename": "CompAnalysis.png",
+          "url": "/portfolio-media/e996e65f474c910765e12c6135d335165263d74252898941617d3f6df0f1461c.png"
+        },
+        {
+          "filename": "Collecting Ideas.png",
+          "url": "/portfolio-media/a5bc3f107592447558179e09adf042c945f5983cb357d9abf677a9b00a589e53.png"
+        },
+        {
+          "filename": "wireframe1.png",
+          "url": "/portfolio-media/e138073a02c80d6f8fa02a2ebd5b0543f11f5d40801f60746b909a951a40c6e4.png"
+        },
+        {
+          "filename": "wireframe2.png",
+          "url": "/portfolio-media/dce0e7007a82006f726349e41c139965ab163e6cfd31e9e92eeac63e0f6d68fc.png"
+        },
+        {
+          "filename": "wireframe3.png",
+          "url": "/portfolio-media/cd815c6a3811a8693cf6058db89840b68e87388f2e665772d3258e97bc8540fe.png"
+        },
+        {
+          "filename": "Identity.png",
+          "url": "/portfolio-media/647b8e5f21aa85cae1940a5c1121c8a0b91df6e656ee1c89d381f208923bb59e.png"
+        },
+        {
+          "filename": "VD.gif",
+          "url": "/portfolio-media/22e4391c92b7de5aa4d67e6c57403ced8218274f662604f254880224f9ce623f.gif"
+        }
+      ],
+      "selectedWork": "checked",
+      "Comment": "go to https://jsoneditoronline.org/\n\n[\n        {\n            \"elementType\":\"h1\",\n            \"elementData\":\"this Is 2-prject Details Page\"\n        },\n        {\n            \"elementType\":\"img\",\n            \"elementData\": 1\n        },\n        {\n            \"elementType\":\"blockQuote\",\n            \"elementData\": \"Experience Design. Most of my previous work reflects with B2B Solutions in the area of Manufacturing, Fintech and many other sectors. I'm a self Learned Design with an engineering background\"\n        },\n        {\n            \"elementType\":\"code\",\n            \"elementData\":\".state{margin:24}\"\n        }\n    ]\nadd the above templete and start modifying object, add object - check JSON templete to find all the available templates\n\nafter done with json save to system and add to the 'json attachment folder' to respective record\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+    }
+  },
+  {
+    "table_name": "Projects List",
+    "id": "Projects List:csv-3",
+    "fields": {
+      "project_Id": "13",
+      "projectGroupName": "PROJECTS",
+      "project_Name": "FitBits",
+      "Project_Duraction": "2022 Feb - 2022 Feb",
+      "Project_Tags": "Design Process, UX",
+      "Project_Image": [
+        {
+          "filename": "image.png",
+          "url": "/portfolio-media/2d74940228d3066822e84fee593551b32be89d9c297f57b232252a99be0e9252.png"
+        }
+      ],
+      "CoverPic": [
+        {
+          "filename": "image.png",
+          "url": "/portfolio-media/582038f3aa09f03d5c20770a217f85ebe61ec5611e9ef45a37e7e18e605caf5f.png"
+        }
+      ],
+      "jsonAttachement": [
+        {
+          "filename": "FitBites-Grid view (1).json",
+          "url": "/portfolio-media/2b1281b77b2ad7e087de33bbae0f6c1aa64fcb6bd61e7b7601acc0875ba36c7b.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "Problem Statement-1.png",
+          "url": "/portfolio-media/6d4da5b5f370e4b03a4ebff97cbf0ec247985fe5ab7206941cbc436b33396334.png"
+        },
+        {
+          "filename": "Secondary Research.png",
+          "url": "/portfolio-media/9fb354bfeaf8e55be60bf10248b708746790979d30e94a59ba1ef6864cfe506c.png"
+        },
+        {
+          "filename": "User Interviews-1.png",
+          "url": "/portfolio-media/c8a1cd05095891802d0a9b40c6ef9af9d5e41ad8cc930b393f9e3dc1ef049371.png"
+        },
+        {
+          "filename": "User Interviews.png",
+          "url": "/portfolio-media/4af00271c674ba8d541465b226a4dbd45bd2ea40dcbea33e3cd8e85bc09800e5.png"
+        },
+        {
+          "filename": "Competative analysis.png",
+          "url": "/portfolio-media/844e83691346ac710c619607ee388537a9c2798acb07ac54af85f7c046727f78.png"
+        },
+        {
+          "filename": "Empathy Map.png",
+          "url": "/portfolio-media/a6f38574245142f75c2f76e281a51005cd267063ded2f0f0efc0386d8925fe50.png"
+        },
+        {
+          "filename": "User Persona.png",
+          "url": "/portfolio-media/f71a2cd604809f5624d036f1ad3350d1e7888570eb76fa4b1130c1fbd37e5361.png"
+        },
+        {
+          "filename": "Problem Statement.png",
+          "url": "/portfolio-media/d0eeba54b633e80b176bd94a8a671ce5016179060c3f1e06c75c512760cc3799.png"
+        },
+        {
+          "filename": "User Journey Map.png",
+          "url": "/portfolio-media/b7b3b679cf4ed1c431259aaf504b90fdedd2575649c3b137a4a6ecdc63c8d10a.png"
+        },
+        {
+          "filename": "Synthesis Data-1.png",
+          "url": "/portfolio-media/eec53f9e4a5bec5176dfb939a598e560a037a701ce387c625aff83c77e208702.png"
+        },
+        {
+          "filename": "User Persona-1.png",
+          "url": "/portfolio-media/b2088fa136e9f9c1d029a55cd29772be2f4e5d351a4d7fb1af22187b626883d4.png"
+        },
+        {
+          "filename": "Synthesis Data.png",
+          "url": "/portfolio-media/633fc74d8d420f249a5b2ab44c6c03c6c2aa3d7969dd931ca63ad46bc2934eec.png"
+        },
+        {
+          "filename": "ia.png",
+          "url": "/portfolio-media/eec53f9e4a5bec5176dfb939a598e560a037a701ce387c625aff83c77e208702.png"
+        },
+        {
+          "filename": "User Persona-2.png",
+          "url": "/portfolio-media/2b6d58fffc3062d3efc5e64677ac61a940b2d0e10dd6078ff7841a3b0504c45e.png"
+        },
+        {
+          "filename": "Thank You.png",
+          "url": "/portfolio-media/79b26e4d48343a64a4a397be3512e59eb7130e961d7e17a15acfc6d3d669499c.png"
+        }
+      ],
+      "selectedWork": "checked"
+    }
+  },
+  {
+    "table_name": "Projects List",
+    "id": "Projects List:csv-4",
+    "fields": {
+      "project_Id": "14",
+      "projectGroupName": "PROJECTS",
+      "project_Name": "SAP Fiori - Component Library(Web)",
+      "Project_Duraction": "2018 Mar",
+      "Project_Tags": "Style Guide, Library",
+      "Project_Image": [
+        {
+          "filename": "Smiley face.png",
+          "url": "/portfolio-media/53c6133d6a450b60c32a4e4b704d3776c0c4dc1dea5b64195740dd6fea05d9f6.png"
+        }
+      ],
+      "CoverPic": [
+        {
+          "filename": "landigImage.png",
+          "url": "/portfolio-media/f30a690bd77bbc2e7dbfe0eca472596c52fbe44869a34b14bd7b26618982288b.png"
+        }
+      ],
+      "jsonAttachement": [
+        {
+          "filename": "SAP Component Library-Grid view.json",
+          "url": "/portfolio-media/1ae81a7b270cb3595ec13436f63f8da539e29e6e8a3731484c5fdf48c207a3ec.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "1_PrimaryColors.png",
+          "url": "/portfolio-media/77ca599bbc8f60f1338a72433a9785de15fff556c573949e6c87d5f70ae73a15.png"
+        },
+        {
+          "filename": "3_AccentColors.png",
+          "url": "/portfolio-media/38baf1ea81f3a608d9411adca5add2d8c435c56c212e840f773690e4f3aac315.png"
+        },
+        {
+          "filename": "2_SementicColors.png",
+          "url": "/portfolio-media/210743a821408b2ba2f2aabd8cb489289a1190be3c49d8b22ed90387afb6ad0c.png"
+        },
+        {
+          "filename": "4_GrayScale.png",
+          "url": "/portfolio-media/f90fd8cebb37094e6f1de53aa2972780ae74a3220572d2eba4447fd53559521c.png"
+        },
+        {
+          "filename": "Typography_2.png",
+          "url": "/portfolio-media/af101fd2d7756eedda2c422810c0f8e3cd7613a134e4a4fdd6d06a9f8770a784.png"
+        },
+        {
+          "filename": "Typography_1.png",
+          "url": "/portfolio-media/34415de1064b9f912f1f1377f1ce08d68d41670d967843bdf9db230a6b130b1d.png"
+        },
+        {
+          "filename": "Components.png",
+          "url": "/portfolio-media/a9b76fe077e5a34d70ebe49f1574ca88ad31a55db87ece362f6c24accb1b0224.png"
+        }
+      ]
+    }
+  },
+  {
+    "table_name": "Projects List",
+    "id": "Projects List:csv-5",
+    "fields": {
+      "project_Id": "21",
+      "projectGroupName": "SIDE PROJECTS",
+      "project_Name": "TOOLKIT - An Adobe XD Plugin",
+      "Project_Duraction": "2019 - 2020",
+      "Project_Tags": "Development, XD-Plugin",
+      "Project_Image": [
+        {
+          "filename": "List Cover.png",
+          "url": "/portfolio-media/6f35eebb96e539f1befde1b77f7936cebb066e9df86bac4a2753b3e41e7825ae.png"
+        }
+      ],
+      "CoverPic": [
+        {
+          "filename": "DetailCover.png",
+          "url": "/portfolio-media/91e245807267aede4efdbcb2c54eb2ef00890dc18ed18bcc040389a68c2aff3c.png"
+        }
+      ],
+      "jsonAttachement": [
+        {
+          "filename": "ToolKit-Grid view.json",
+          "url": "/portfolio-media/5762616f940fe0c16ccde9baf9c86d531d0ef514110381028004a836020cc2bd.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "FindandReplace.mp4",
+          "url": "/portfolio-media/2dc9b7b710e6a6c046514154c84e56a24c61756bd620c7fc80793564b0a387b0.mp4"
+        },
+        {
+          "filename": "GroupCleaner.mp4",
+          "url": "/portfolio-media/bd68f0b11bc8cc535331172460a4f27667bfe5e87d880ab3db8d5fa9e653ec8a.mp4"
+        },
+        {
+          "filename": "Swap-20any-202-20Items.mp4",
+          "url": "/portfolio-media/b006030c889a5cffc06be0c20425cd1a6d4e893bbe2121624ec14b102375ecf5.mp4"
+        },
+        {
+          "filename": "SwapFillAndBorder.mp4",
+          "url": "/portfolio-media/63a043f66964ef2a05195be14b19ed26e25ea55a3a294bbd6d495fc1c2b8250c.mp4"
+        },
+        {
+          "filename": "Unsplash it.png",
+          "url": "/portfolio-media/a2ac002d162035b1b010d1b8c3b7b43d456c28e5a4c121203c6aff9a2ba07a87.png"
+        }
+      ]
+    }
+  },
+  {
+    "table_name": "Projects List",
+    "id": "Projects List:csv-6",
+    "fields": {
+      "project_Id": "31",
+      "projectGroupName": "ILLUSTRATION / GRAPHIC DESIGN",
+      "project_Name": "Illustrations Show Case 2018",
+      "Project_Duraction": "2018 Feb",
+      "Project_Tags": "Characters,AI,Vector",
+      "Project_Image": [
+        {
+          "filename": "coverImage.gif",
+          "url": "/portfolio-media/80b1cfa28a723aab50ed3572e76640e297423708ced05bdd569355de613316da.gif"
+        }
+      ],
+      "CoverPic": [
+        {
+          "filename": "workflow.jpeg",
+          "url": "/portfolio-media/b39f2dceb52e2f0749d0a573bdb82c122ffe977178f8bf66906e1c620a298662.jpeg"
+        }
+      ],
+      "jsonAttachement": [
+        {
+          "filename": "Illustrations-1-Grid view.json",
+          "url": "/portfolio-media/e0ae7f35340f0e1b94511ddb822fd39a5f4cde1439706ca36d824a0c09adb13e.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "Avatar.png",
+          "url": "/portfolio-media/c1466549085405c8488abc5ed0499225fd2d74db469cb1212b35f01a8603a50d.png"
+        },
+        {
+          "filename": "Sia.png",
+          "url": "/portfolio-media/0956daf273fe7bc978c47eea8b3c948eeea1723721b41b0b82cb6ef1a844960f.png"
+        },
+        {
+          "filename": "Drake.png",
+          "url": "/portfolio-media/e8d895855c1d973b8b5df17e763359d283f65308cee62bdcf23a3cf1c46556e7.png"
+        },
+        {
+          "filename": "Joker.png",
+          "url": "/portfolio-media/c6d08209075819de23258c06a323c7574cd883a1d6c4a28d8cbff61f3028b679.png"
+        },
+        {
+          "filename": "Thanos.png",
+          "url": "/portfolio-media/b464c207cca9dfc11d007a9485f7f78529d8657e8a5ab164bdbb208c4cb554fd.png"
+        },
+        {
+          "filename": "Dustin.png",
+          "url": "/portfolio-media/7e6ffb27feb586feb13b9629656b83a28888cc127cd124f41eed478436938118.png"
+        },
+        {
+          "filename": "Walter White.png",
+          "url": "/portfolio-media/589b47394b6eebcaba508786203da229147c4d38d63d6c58851caf5dad7230b5.png"
+        },
+        {
+          "filename": "Duke.png",
+          "url": "/portfolio-media/a3b4009b9747dc14fae20d33f9ebae8293f601f11592b94f5df28c8334d4e101.png"
+        },
+        {
+          "filename": "RoyalEnfield.png",
+          "url": "/portfolio-media/804cccff561df1afc56402a59a602c2f391fddc6f0cf8cea848ebf35ff2d5201.png"
+        },
+        {
+          "filename": "scoobyDoo.png",
+          "url": "/portfolio-media/3806ed5117bbad52b4cb60c3233e99ccde15710bfb5f891e92ea67a1e9034833.png"
+        }
+      ]
+    }
+  },
+  {
+    "table_name": "Projects List",
+    "id": "Projects List:csv-7",
+    "fields": {
+      "project_Id": "32",
+      "projectGroupName": "ILLUSTRATION / GRAPHIC DESIGN",
+      "project_Name": "Illustrations Show Case 2017",
+      "Project_Duraction": "2017 Dec- 2018 jan",
+      "Project_Tags": "Creatives, Motion",
+      "Project_Image": [
+        {
+          "filename": "slice.gif",
+          "url": "/portfolio-media/cf6007b2358cf04046b131e040c6e9b90180358bf7698cfd9783ccab2be9a754.gif"
+        }
+      ],
+      "CoverPic": [
+        {
+          "filename": "slice.gif",
+          "url": "/portfolio-media/cf6007b2358cf04046b131e040c6e9b90180358bf7698cfd9783ccab2be9a754.gif"
+        }
+      ],
+      "jsonAttachement": [
+        {
+          "filename": "Illustrations-2-Grid view.json",
+          "url": "/portfolio-media/d4f5a56e4e29a9a8a0c9e7eea2bc2ac0f886c45d8e32ddf3c457ebc2b7a303fb.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "Missing.png",
+          "url": "/portfolio-media/bcba68fdaebd661eb85f68510467cc00e88452bc262760cc0ec1d6d2e922bc1f.png"
+        },
+        {
+          "filename": "Space.png",
+          "url": "/portfolio-media/62b304260b36a1dd16bcba298dbb3cf8e7352601250dbc4beade19c97c8b71fd.png"
+        },
+        {
+          "filename": "Circles.png",
+          "url": "/portfolio-media/adf8274df0f743aed866ab958abcbb2c71209497477c9d97edba330dc2fc8b9e.png"
+        },
+        {
+          "filename": "Pipes.png",
+          "url": "/portfolio-media/225df445913f4d2375b0392f5a1d0a3b9b0df270732d7fa025deba0915cdda35.png"
+        },
+        {
+          "filename": "Hugging.png",
+          "url": "/portfolio-media/b4ef46e133fb9f5dc4cdece87fdfc4d251c8d12cebb789e72174357be0aecd15.png"
+        },
+        {
+          "filename": "Stop.gif",
+          "url": "/portfolio-media/01bb8627c03c79e5bb360864608c77856d42a17c06d5b325e98d8ae09860efcd.gif"
+        },
+        {
+          "filename": "gym.gif",
+          "url": "/portfolio-media/557e9907ffb0647fb04b226b1a9297c7a96e3d40b7ae2520ad35df507b6c67c4.gif"
+        },
+        {
+          "filename": "Fall.gif",
+          "url": "/portfolio-media/8cac60014f3aa714fa249c1fa2ef1426263d98f2fbb8e1343e624e93e779c98d.gif"
+        },
+        {
+          "filename": "slice.gif",
+          "url": "/portfolio-media/cf6007b2358cf04046b131e040c6e9b90180358bf7698cfd9783ccab2be9a754.gif"
+        },
+        {
+          "filename": "climb.gif",
+          "url": "/portfolio-media/be052077192ba7f6f48c2eb7db7bebc62f52f3b7b130e80799d55e0744821b4e.gif"
+        }
+      ]
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-1",
+    "fields": {
+      "orderID": "1",
+      "ToolName": "Figma",
+      "ToolLogo": [
+        {
+          "filename": "FileFigma-logo.svg_-_Wikimedia_Commons.svg - Wikimedia Commons",
+          "url": "/portfolio-media/01110dbc16eacb7e722a276a98e77789c5c3c59d7dbbb9688126a9f642721700.svg - wikimedia commons"
+        }
+      ],
+      "Level": "Experienced"
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-2",
+    "fields": {
+      "orderID": "2",
+      "ToolName": "Adobe XD",
+      "ToolLogo": [
+        {
+          "filename": "FileAdobe_XD_CC_icon.svg_-_Wikimedia_Commons.svg - Wikimedia Commons",
+          "url": "/portfolio-media/3028440d4c676c11a543316ba3afc4a9d9687ad4f8b36a7e64380736bda0ad26.svg - wikimedia commons"
+        }
+      ],
+      "Level": "Experienced"
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-3",
+    "fields": {
+      "orderID": "3",
+      "ToolName": "Sketch",
+      "ToolLogo": [
+        {
+          "filename": "FileSketch_Logo.svg_-_Wikimedia_Commons.svg - Wikimedia Commons",
+          "url": "/portfolio-media/82933ea7e76037bf06914fa242c6421e9c9dab0089ff42941fdf09fc461f9b36.svg - wikimedia commons"
+        }
+      ],
+      "Level": "Moderate"
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-4",
+    "fields": {
+      "orderID": "4",
+      "ToolName": "Illustrator",
+      "ToolLogo": [
+        {
+          "filename": "Adobe_Illustrator_-_Wikipedia",
+          "url": "/portfolio-media/a3197b82d2f730278a1696bbf528e6b256d5a300c600aa933c199c0674aba819.png"
+        }
+      ],
+      "Level": "Good"
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-5",
+    "fields": {
+      "orderID": "5",
+      "ToolName": "Miro",
+      "ToolLogo": [
+        {
+          "filename": "Miro_Vector_Logo_-_Download_Free_SVG_Icon__Worldvectorlogo",
+          "url": "/portfolio-media/2c86d5072707d3a0c65580a58b1e17bc51cf1206d0a1df6664742a241b31770d.svg"
+        }
+      ],
+      "Level": "Moderate"
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-6",
+    "fields": {
+      "orderID": "6",
+      "ToolName": "Invision",
+      "ToolLogo": [
+        {
+          "filename": "InVision_(InVisionApp)__Twitter",
+          "url": "/portfolio-media/eee2a04480b6a2a3116e4a2cfcf0f9522d7a277cb8108eb8baefa8e60d85bea2.jpg"
+        }
+      ],
+      "Level": "Rookie"
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-7",
+    "fields": {
+      "orderID": "7",
+      "ToolName": "Procreate",
+      "ToolLogo": [
+        {
+          "filename": "Procreate_-_YouTube",
+          "url": "/portfolio-media/d5c0df25762d0121c535cad6ff4f51ca0c18656c4a912a9ba9ef15d423fd4502.jpg"
+        }
+      ],
+      "Level": "Good"
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-8",
+    "fields": {
+      "orderID": "8",
+      "ToolName": "Creative Cloud",
+      "ToolLogo": [
+        {
+          "filename": "Adobe_Creative_Cloud_-_Wikipedia",
+          "url": "/portfolio-media/d687799964fa9ab1d13213589e83b8d83f1dd690ce5929de777896565f728d02.png"
+        }
+      ],
+      "Level": "Moderate"
+    }
+  },
+  {
+    "table_name": "Tools",
+    "id": "Tools:csv-9",
+    "fields": {
+      "orderID": "9",
+      "ToolName": "Marvel",
+      "ToolLogo": [
+        {
+          "filename": "Marvel_Logo_PNG_Vector_(SVG)_Free_Download",
+          "url": "/portfolio-media/e9d3d505b1e7011ba2433a059d138fa9ea6b3b41ead7db137d3956b2ead4e289.png"
+        }
+      ],
+      "Level": "Good"
+    }
+  },
+  {
+    "table_name": "Writing List",
+    "id": "Writing List:csv-1",
+    "fields": {
+      "writing_ID": "1",
+      "writingGroupName": "ARTICLES & CASE STUDIES",
+      "emoji": "0x38,0xFE0F,0x20E3",
+      "WritingTitle": "All you need to know about 8 Point Grid - Testing",
+      "linkIcon": "false",
+      "jsonAttachement": [
+        {
+          "filename": "8-point Grid.json",
+          "url": "/portfolio-media/b2696431fe6d7c69e8fa13f6198443de301aab23c7795947d68908023636d2bd.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "1_.png",
+          "url": "/portfolio-media/f6791d22b4ad26a78e623847200bf0a9422fe983237d2ee75e8db66816093c75.png"
+        },
+        {
+          "filename": "2.png",
+          "url": "/portfolio-media/98a23a32d04db17aee0f3e9e2783463c151ff294b06797949d5967603efe8e20.png"
+        },
+        {
+          "filename": "3.png",
+          "url": "/portfolio-media/ee2bcb6906db8af7d8155fad4c599ac8d162b0787ecbfb67d0273862bb83dbbb.png"
+        }
+      ],
+      "writerAvatar": [
+        {
+          "filename": "logo.png",
+          "url": "/portfolio-media/3b6ebb6fae194d2de8b0e800047503bbee2bd5cc90a0b9da3b8e2a8fafa6b161.png"
+        }
+      ],
+      "writerName": "Manohar",
+      "writerDesignation": "UX Designer",
+      "writerHandle": "https://twitter.com/manoharmanu4444",
+      "date": "Dec 8, 2024",
+      "readTime": "6 mins"
+    }
+  },
+  {
+    "table_name": "Writing List",
+    "id": "Writing List:csv-2",
+    "fields": {
+      "writing_ID": "3",
+      "writingGroupName": "ARTICLES & CASE STUDIES",
+      "emoji": "0x1F4F1",
+      "WritingTitle": "Case Study: WhatsApp for Senior Citizens (Andriod)",
+      "linkIcon": "false",
+      "jsonAttachement": [
+        {
+          "filename": "WA for seniors.json",
+          "url": "/portfolio-media/09ece0aeb1117b1eab6b9f41ea2f49b1613573361d1a3653d07eaa948167986d.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "1.png",
+          "url": "/portfolio-media/ecf40c325d5357800d53c2f0de63427244968ed9dc1831d0290a31e6d00b5a7f.png"
+        },
+        {
+          "filename": "2.png",
+          "url": "/portfolio-media/fccf0ea9c829b5da51aae75ec706cec9be7ea51f1b31ec6866c7e0576a0b0f70.png"
+        },
+        {
+          "filename": "3.png",
+          "url": "/portfolio-media/fde11de0e02be28e4d6b51fba2921bf94a024bda873f44ccaefd9ff7b04cc40c.png"
+        },
+        {
+          "filename": "4.png",
+          "url": "/portfolio-media/16b894534b64d3789f55eced1c180aa5363796ddcffb9ea0604c4d6fe3f737a1.png"
+        },
+        {
+          "filename": "5.png",
+          "url": "/portfolio-media/70cd6cdb7895136304f8eedeb00a9da500fcfaa70a650aea5ab5bbce1fb28ddb.png"
+        },
+        {
+          "filename": "6.jpg",
+          "url": "/portfolio-media/11fd2d54f4e890d479ef1765b0c3602ac5a6aa67b10a2b14e49f6724164c137d.jpg"
+        },
+        {
+          "filename": "7.jpg",
+          "url": "/portfolio-media/304c0f598fcbe56618ba4d71ee9c9299497d65270c9141180aa987cfe6e0dd9d.jpg"
+        },
+        {
+          "filename": "8.jpg",
+          "url": "/portfolio-media/b8d811d11809f7ddc3466984d22c8a7875f07075a003eee1d2f5a4b5bbb2a491.jpg"
+        },
+        {
+          "filename": "9.png",
+          "url": "/portfolio-media/3a2688156a4c68458aa53d6c1c8466929e5da5648c44f534c45455f1e62959e5.png"
+        },
+        {
+          "filename": "10.png",
+          "url": "/portfolio-media/23f2a10ac0570520907b62f103a72fdf4a2c7629fa7c593abbe9c3d01cc33270.png"
+        },
+        {
+          "filename": "11.png",
+          "url": "/portfolio-media/6a486afb7b56f198df29a115730ac6baec3ae75ac2c4f33a055a9e1f7f4b28b5.png"
+        },
+        {
+          "filename": "12.png",
+          "url": "/portfolio-media/ef38029f8c932f46fc41feb83fd2c16193c1174ec64074e27c6c049e09854bb6.png"
+        },
+        {
+          "filename": "13.png",
+          "url": "/portfolio-media/179828aadc37ca1e5db2e076afa7023a6a8722751b4e86c2264d428a8a8d8c76.png"
+        },
+        {
+          "filename": "14.png",
+          "url": "/portfolio-media/8b3fe2c062a25eaff92d23fdb20ff3c1d0da746b7be012728b5c62d4b2c96717.png"
+        },
+        {
+          "filename": "15.png",
+          "url": "/portfolio-media/c1bace31b6f47f8c760fe0041dd05126d242a8af1c32d751927619858f42eeaf.png"
+        }
+      ],
+      "writerAvatar": [
+        {
+          "filename": "logo.png",
+          "url": "/portfolio-media/3b6ebb6fae194d2de8b0e800047503bbee2bd5cc90a0b9da3b8e2a8fafa6b161.png"
+        }
+      ],
+      "writerName": "Manohar",
+      "writerDesignation": "UX Designer",
+      "writerHandle": "https://twitter.com/manoharmanu4444",
+      "date": "Jan 6, 2023",
+      "readTime": "15 mins"
+    }
+  },
+  {
+    "table_name": "Writing List",
+    "id": "Writing List:csv-3",
+    "fields": {
+      "writing_ID": "4",
+      "writingGroupName": "ARTICLES & CASE STUDIES",
+      "emoji": "0x1F6AB",
+      "WritingTitle": "What are dark pattern in UX?",
+      "linkIcon": "false",
+      "CoverPic": [
+        {
+          "filename": "cover Image.png",
+          "url": "/portfolio-media/ccedf13baec217e26266cfb2b7b1b2f2f4c71d49a240591b9a078c32e99d8bda.png"
+        }
+      ],
+      "jsonAttachement": [
+        {
+          "filename": "Dark pattern-Grid view.json",
+          "url": "/portfolio-media/6b0cd4f955083c51b89c534a8d04290412024de05c75b8dc23424a67401da1df.json"
+        }
+      ],
+      "mediaFiles": [
+        {
+          "filename": "1.png",
+          "url": "/portfolio-media/0cd03dcdffaf7cf6525b97dacd164b375c248324eec889c15c9bee27aeb46fb1.png"
+        },
+        {
+          "filename": "2.png",
+          "url": "/portfolio-media/b734058c188e6b63624458340883e3540919478558bf81ac2ba205ace5bf7f9b.png"
+        },
+        {
+          "filename": "3.png",
+          "url": "/portfolio-media/8028f91cf99caa92f62dc8a158eff10da40d69a0a41251d3c7e450b99b25ad76.png"
+        },
+        {
+          "filename": "4.png",
+          "url": "/portfolio-media/8016b026b239ad369326c37e9c1ba51dc1b9bea18dce57595441257f72b0d9a9.png"
+        },
+        {
+          "filename": "5.png",
+          "url": "/portfolio-media/c3022364e62b0c25c7591a21b8adb36b0f7bc79aebb19167e1c2d9263bd6fe30.png"
+        },
+        {
+          "filename": "6.png",
+          "url": "/portfolio-media/eeca3f3d6b7d313a7f7e9c3c69fce71a8153e7673a1bc83cc2baee7d18fc720a.png"
+        },
+        {
+          "filename": "7.png",
+          "url": "/portfolio-media/e940a7fcbcd56ca8ba0d9f3483cad61cdadecc58b3e3597abce0d4b2e1079726.png"
+        },
+        {
+          "filename": "8.png",
+          "url": "/portfolio-media/fa1295e008942849144c818c3579f3d7844cbb9bb126eef3dab298a0419bec7d.png"
+        },
+        {
+          "filename": "9.png",
+          "url": "/portfolio-media/86120eac858b36990ddc5ca935b6de45acfb55e0b94c02af85da36c2f986b301.png"
+        },
+        {
+          "filename": "10.png",
+          "url": "/portfolio-media/10200108afc76a69d28a82e3cfc40a33ead24c9092af0f7b5d664cf63dbab6b8.png"
+        },
+        {
+          "filename": "11.png",
+          "url": "/portfolio-media/45e89b5aaea3ef070b402a790d148fed3c44e2b6b8ee008f1b51d77d38a31394.png"
+        },
+        {
+          "filename": "12.png",
+          "url": "/portfolio-media/449ffa20f1bc6e4100eb27c880fcc51145d4cdae08e97411011bb5ab0fac6707.png"
+        },
+        {
+          "filename": "13.png",
+          "url": "/portfolio-media/85f5f6e2894f0b5b83213e1f91773fcbfd4cbb6ef8fc012af21f83ba52f36f0e.png"
+        },
+        {
+          "filename": "14.png",
+          "url": "/portfolio-media/c8a84cbf11dc046584afa35c30f5ade46ddea570f10a2f0d42d572a15673ba29.png"
+        },
+        {
+          "filename": "15.png",
+          "url": "/portfolio-media/c48429cc037c6d9ddada65807299d8cc9881c141ad51e5a111c8041997b625ea.png"
+        }
+      ],
+      "writerAvatar": [
+        {
+          "filename": "2023-02-19 05.15.15.png",
+          "url": "/portfolio-media/0601a069b1e66966178e83fb586ac368187871b36a503d0a355e9968cbe2ec4c.png"
+        }
+      ],
+      "writerName": "Manohar",
+      "writerDesignation": "UX Designer",
+      "writerHandle": "https://twitter.com/manoharmanu4444",
+      "date": "Feb 18,2023",
+      "readTime": "12min"
+    }
+  },
+  {
+    "table_name": "Writing List",
+    "id": "Writing List:csv-4",
+    "fields": {
+      "writing_ID": "5",
+      "writingGroupName": "ARTICLES & CASE STUDIES",
+      "emoji": "0x1F516",
+      "WritingTitle": "My Favourite Design Bookmarks",
+      "linkIcon": "designLibrary",
+      "link": "designLibrary"
+    }
+  },
+  {
+    "table_name": "Writing List",
+    "id": "Writing List:csv-5",
+    "fields": {
+      "writing_ID": "6",
+      "writingGroupName": "ARTICLES & CASE STUDIES",
+      "emoji": "0x1F51C",
+      "WritingTitle": "My Notion UX Design Library [Coming Soon]",
+      "linkIcon": "true",
+      "link": "Coming Soon"
+    }
+  },
+  {
+    "table_name": "Writing List",
+    "id": "Writing List:csv-6",
+    "fields": {
+      "writing_ID": "7",
+      "writingGroupName": "INTERESTING FINDS",
+      "emoji": "0x1F4BB",
+      "WritingTitle": "13 Useful UI UX articles [Beginners]",
+      "linkIcon": "true",
+      "link": "https://www.uxpin.com/studio/blog/13-useful-ui-design-articles-ux-practitioners/"
+    }
+  }
+]

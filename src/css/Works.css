@@ -7,7 +7,7 @@
 }
 
 .card{
-    max-width: min(900px, 100vw);
+    max-width: min(1200px, 100vw);
     height: 12rem;
     background-color: var(--bg-color2);
     border-radius: 0.5rem;
@@ -19,8 +19,8 @@
     transition: box-shadow 0.3s ease;
 }
 
-.card:hover{
-    background-color: var(--bg-color2);
+.cardGroup a *:hover {
+  cursor: url('../assets/arrowCursor.svg') 0 0, auto !important;
 }
 
 
@@ -87,3 +87,36 @@
   .cardGroup:hover:after {
     transform: rotate(46deg) scale(1);
   }
+
+/* Keep the accent inside the card bounds, including on wide screens. */
+.projectsList .cardGroup {
+  width: 100%;
+  max-width: 1200px;
+  border-radius: 0.5rem;
+}
+.projectsList .cardGroup > a {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+}
+.projectsList .cardGroup .card {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  transition: transform 150ms ease;
+}
+.projectsList .cardGroup:focus-within .card {
+  transform: translate(6px, -6px);
+}
+.projectsList .cardGroup:focus-within::before {
+  transform: rotate(-45deg) scale(1);
+}
+.projectsList .cardGroup:focus-within::after {
+  transform: rotate(46deg) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .projectsList .cardGroup:hover .card,
+  .projectsList .cardGroup:focus-within .card {
+    transform: none;
+  }
+}

@@ -1,51 +1,43 @@
-import React, { useEffect } from "react";
-import Imagescroll from "./Imagescroll";
-// ===== Stylesheet Imports =====
-import './../App.css'        // Global application styles
-import './../css/Home.css'   // Home component specific styles
-import './../css/Global.css' // Shared global styles
+import React, { useState } from "react";
+import { usePageContent } from "../helper/pageContent";
+import DesignWheel from "./DesignWheel";
+import HeroButton from "./HeroButton";
+import SecondaryButton from "./SecondaryButton";
+import BottomDrawer from "./BottomDrawer";
+import SubmitForm from "./submitForm";
+import "../App.css";
+import "../css/Home.css";
+import "../css/Global.css";
+import "./heroSection.css";
 
-const HeroSection = () => {
-  const importAll = (r) => r.keys().map(r);
-    const images = importAll(require.context("../assets/heroImages", false, /\.(png|jpe?g|svg)$/));
-    images.map((image) => ({
-      id: crypto.randomUUID(),
-      image
-    }));
-  useEffect(() => {
-    const style = document.createElement("style");
-    
-    style.innerHTML = `
-          @font-face {
-            font-family: 'Recoleta';
-            src: url('../public/fonts/Recoleta-Regular.otf') format('opentype');
-          }
-        `;
-    document.head.appendChild(style);
-  }, []);
+export default function HeroSection() {
+  const content = usePageContent("home");
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   return (
-    <>
+    <div className="homepage-hero" style={{ color: "var(--text-color0)" }}>
+      <div className="hero-background hero-background-dark" style={content.darkBackground ? { backgroundImage: `url("${content.darkBackground}")` } : undefined} aria-hidden="true" />
+      <div className="hero-background hero-background-light" style={content.lightBackground ? { backgroundImage: `url("${content.lightBackground}")` } : undefined} aria-hidden="true" />
+      <div className="hero-background hero-background-overlay" aria-hidden="true" />
 
-     <div className="h-[100vh-48px] overflow-hidden  text-white flex flex-col items-center justify-center scrollHide">
-        <div className="h-[70vh] flex items-center justify-center text-center ">
-          <h1
-            style={{ fontFamily: "'Recoleta', sans-serif", fontSize: "2.6rem" }}
-          >
-            Creating Delightful Experiences❤️, <br />
-            <span style={{ display: "block", marginTop: "24px" }}>
-              ✨ User Interfaces👁️
-            </span>
-          </h1>
+      <div className="homepage-hero-copy">
+        <h1 className="homepage-hero-title">
+          <span>{content.eyebrow ?? "A Digital Designer"}</span>
+          {content.heading ?? "Crafting Meaningful Experiences & Creating Seamless Interactions"}
+        </h1>
+        <div className="homepage-hero-actions">
+          <a className="link" href="mailto:manoharmanu4444@gmail.com">
+            <HeroButton>{content.contactLabel ?? "Get In Touch"}</HeroButton>
+          </a>
+          <SecondaryButton onClick={() => setIsDrawerOpen(true)}>{content.sayHiLabel ?? "Say Hi"}</SecondaryButton>
         </div>
-        <Imagescroll  images={images}  />
       </div>
 
-     
-      {/* Auto-scrolling brand carousel */}
-      {/* <Imagescroll /> */}
-    </>
-  );
-};
+      <DesignWheel />
 
-export default HeroSection;
+      <BottomDrawer isOpen={isDrawerOpen} onClose={() => setIsDrawerOpen(false)}>
+        <SubmitForm handleClose={() => setIsDrawerOpen(false)} />
+      </BottomDrawer>
+    </div>
+  );
+}

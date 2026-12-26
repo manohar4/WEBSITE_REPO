@@ -144,6 +144,18 @@ body{
   overflow-y: scroll;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='5' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23grain)' opacity='0.12'/></svg>");
+  pointer-events: none;
+  z-index: -1;
+}
+
 @keyframes scroll {
   from {
     transform: translateX(0);
@@ -152,6 +164,7 @@ body{
     transform: translateX(-100%);
   }
 }
+
 
 .animate-scroll {
   animation: scroll var(--speed) linear infinite;
@@ -174,6 +187,7 @@ figure .plyr{
   justify-content: center;
   max-width: min(900px, 100vw);
   margin: auto;
+  padding-top: 1.5rem;
 
 }
 
@@ -386,4 +400,102 @@ scrollbar-width:0.6rem;
 
 .scrollHide::-webkit-scrollbar {
   display: none !important;        /* width of the entire scrollbar */
+}
+
+
+.carousel-container {
+  @apply relative w-full h-[500px] overflow-hidden cursor-grab;
+}
+
+.carousel-container:active {
+  @apply cursor-grabbing;
+}
+
+.slides-container {
+  @apply flex justify-center;
+}
+
+.slide {
+  @apply absolute flex h-full items-center justify-center select-none;
+}
+
+.slide img {
+  @apply relative pointer-events-none h-[300px] w-auto overflow-hidden rounded-[20px] object-cover transition-transform duration-500 will-change-transform;
+}
+
+.carousel-container {
+  position: relative;
+  height: 600px;
+  overflow: visible;
+  width: 100%;
+  cursor: grab;
+  pointer-events: none;
+}
+
+.container:active {
+  cursor: grabbing;
+}
+
+.slides-container {
+  display: flex;
+  justify-content: center;
+  width:100vw;
+  position: relative;
+  height: 400px;
+  overflow: visible;
+}
+
+.slide {
+  width: 200px !important;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  user-select: none;
+  left: 50%;
+  margin-left: -100px;
+  top: 0;
+}
+
+.slide img {
+  position: relative;
+  pointer-events: none;
+  width: auto;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 12px;
+  object-fit: cover;
+  transform-origin: bottom;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: transform;
+  display: block;
+}
+.spline-scene {
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+}
+
+.spline-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+
+}
+
+.root {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: visible;
+}
+
+.no-transform-override {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }

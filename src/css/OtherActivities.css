@@ -97,3 +97,21 @@
       transform: translate(0, 0);
     }
   }
+/* Reveal sections once as they enter the viewport. Content stays readable
+   when JavaScript or motion effects are unavailable. */
+.otherActivities .reveal-ready {
+  opacity: .75;
+  transform: translateY(12px);
+  transition: opacity 450ms ease-out, transform 450ms cubic-bezier(.2,.7,.2,1);
+}
+.otherActivities .reveal-ready.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .otherActivities .reveal-ready {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

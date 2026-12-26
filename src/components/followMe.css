@@ -1,0 +1,32 @@
+.follow-keys {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  width: min(100%, 400px);
+  background: var(--bg-color3);
+  border: 1px solid var(--text-color3);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px var(--shadow-color3);
+  font-family: inherit;
+}
+.follow-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 62px;
+  color: var(--text-color0);
+  background: linear-gradient(160deg, var(--bg-color3), var(--bg-color2));
+  border: 1px solid var(--text-color3);
+  border-bottom: 4px solid var(--bg-color4);
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.follow-key svg { width: 20px; height: 20px; }
+.follow-key-title { grid-column: span 2; background: #ff7644; color: #231009; border-bottom-color: #b5360b; }
+.follow-key-email { grid-column: span 4; }
+.follow-key:nth-child(5) { grid-column: span 1; }
+.follow-key:hover { filter: brightness(1.08); }
+.follow-key:focus-visible { outline: 2px solid #ff7644; outline-offset: 2px; }
