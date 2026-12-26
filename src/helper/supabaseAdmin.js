@@ -28,9 +28,17 @@ export function getAdminSession() {
   } catch (_) { return null; }
 }
 export async function signInAdmin(email, password) {
-  const result = await request('/auth/v1/token?grant_type=password', {
-    method: 'POST', body: JSON.stringify({ email, password }),
-  });
+  let result;
+  try {
+    result = await request('/auth/v1/token?grant_type=password', {
+      method: 'POST', body: JSON.stringify({ email, password }),
+    });
+  } catch (error) {
+    if (/invalid login credentials/i.test(error.message)) {
+      throw new Error('Supabase Auth could not match this email and password. Use the password for the owner user in Supabase → Authentication → Users; it is separate from your Supabase dashboard sign-in. You can reset that Auth user’s password there.');
+    }
+    throw error;
+  }
   if (result.user?.email?.toLowerCase() !== ownerEmail) throw new Error('This account is not allowed to edit the portfolio.');
   localStorage.setItem(sessionKey, JSON.stringify(result));
   return result;
