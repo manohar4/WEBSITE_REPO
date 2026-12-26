@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { readSitePage } from './supabaseAdmin';
 
 const key = 'portfolio-page-content-v1';
 export function readPageContent() {
@@ -11,9 +12,19 @@ export function savePageContent(content) {
 export function usePageContent(page) {
   const [content, setContent] = useState(() => readPageContent()[page] || {});
   useEffect(() => {
+    let active = true;
+    readSitePage(page).then(remote => {
+      if (!active || !remote) return;
+      const next = { ...readPageContent(), [page]: remote };
+      savePageContent(next);
+      setContent(remote);
+    }).catch(() => {});
     const refresh = () => setContent(readPageContent()[page] || {});
     window.addEventListener('storage', refresh);
-    return () => window.removeEventListener('storage', refresh);
+    return () => {
+      active = false;
+      window.removeEventListener('storage', refresh);
+    };
   }, [page]);
   return content;
 }

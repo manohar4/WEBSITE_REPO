@@ -103,7 +103,7 @@ function convert(value) {
 for (const row of records) {
   const fields = await replaceLinks(convert(row.fields));
   const record = { table_name: row.table_name, record_id: `${row.table_name}:csv-${row.row_number}`, fields };
-  await request('/rest/v1/portfolio_records?on_conflict=record_id', {
+  await request('/rest/v1/portfolio_records?on_conflict=table_name,record_id', {
     method: 'POST', headers: { 'Content-Type':'application/json', Prefer:'resolution=merge-duplicates' },
     body: JSON.stringify(record)
   });

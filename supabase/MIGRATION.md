@@ -1,20 +1,25 @@
-# Portfolio migration
+# Portfolio migration and publishing
 
-The website can read the same record fields from Supabase. Existing page URLs and Airtable record IDs are preserved.
+The site stores portfolio entries in `portfolio_records` and media in the public Storage bucket `portfolio-media`.
 
-## Set up
+## One-time Supabase setup
 
-1. Create a Supabase project.
-2. Run `supabase/portfolio.sql` in the SQL editor.
-3. Create a public Storage bucket named `portfolio-media` for the portfolio images, videos and JSON attachments.
-4. In a local terminal, set `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `SUPABASE_URL` and `SUPABASE_SECRET_KEY` for the migration process. The secret key is for the local migration script only.
-5. Run `node scripts/migrate-portfolio.mjs` with Node 18 or newer.
-6. Set `REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_PUBLISHABLE_KEY` and `REACT_APP_CONTENT_SOURCE=supabase` in the website's local environment. Restart the development server.
+1. Open the Supabase SQL editor for the portfolio project and run `supabase/portfolio.sql`. This creates the records table and public media bucket, enables read access, and limits record and media writes to the portfolio owner account.
+2. In Supabase Authentication, create a user for `manoharmanu4444@gmail.com` and disable public sign-ups. The content editor signs in with that account.
+3. In a private local environment, set `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. The secret key is only for the import script and must never be placed in a browser environment.
+4. Run `node scripts/migrate-portfolio.mjs` to import Airtable data and attachments. If using the prepared CSV/media package instead, run `node scripts/import-portfolio-files.mjs`.
+5. Confirm there are records in `portfolio_records` and that the `portfolio-media` bucket exists.
+6. Set these public build variables locally and in Netlify, then redeploy:
+   - `REACT_APP_SUPABASE_URL`
+   - `REACT_APP_SUPABASE_PUBLISHABLE_KEY`
+   - `REACT_APP_CONTENT_SOURCE=supabase`
 
-The script copies Projects List, Writing List, DesignLibraryData, Little Details, All-Attachments and Tools. It uploads each attachment and replaces its temporary Airtable URL. It leaves visitor records in Airtable. Rerunning updates records with the same IDs and replaces copied files. Deleted source records are not removed from Supabase.
+## Editing and publishing
 
-Check project and writing detail pages, the homepage wheel and the media galleries after switching. URLs embedded inside JSON attachment contents are copied as written and may need updating separately if they point to temporary Airtable attachments.
+Visit `/AdminContentManagement`, sign in with the owner account, edit a page or record, then choose **Publish changes**. The editor uploads newly selected images to Storage and writes the content to `portfolio_records`. Project and writing page sections are stored as JSON objects in the same table. Home and About page edits use the `Site Pages` records.
 
-When the content source is set to Supabase and the URL and publishable key are present, content reads use Supabase and Airtable visitor logging is skipped. The default source remains Airtable.
+**Save draft** stores a browser-only preview. **Publish changes** requires the owner account and the SQL policies above. Visitors can read portfolio data with the publishable key. Keep Supabase secret keys out of frontend configuration.
 
-The current schema stores each Airtable record as JSON in `portfolio_records`. The Supabase table editor can edit those records, but it does not recreate Airtable's views or JSON template editing interface. A dedicated content editor or separate tables can be built for that workflow.
+After publishing, refresh the live site to see the updates. Netlify deploys from GitHub `main`; content edits do not require a new code deployment once the site has the Supabase environment variables.
+
+The site also needs a one-time migration before it can show the existing full portfolio from Supabase. The editor can publish individual records, but the public site should keep its existing source until the imported record set is present.

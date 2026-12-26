@@ -2,6 +2,10 @@ import React, { useEffect, useState } from 'react';
 import snapshot from '../data/portfolio-snapshot.json';
 import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
 import { readPageContent, savePageContent } from '../helper/pageContent';
+import {
+  checkPublishingSetup, getAdminSession, removePortfolioRecord, savePortfolioRecord, saveSitePage,
+  signInAdmin, signOutAdmin, supabaseAdminConfigured, publishAssets,
+} from '../helper/supabaseAdmin';
 import './AdminContentManagement.css';
 
 const draftKey = 'portfolio-content-draft-v1';
@@ -122,11 +126,21 @@ export default function AdminContentManagement() {
   const [blocks, setBlocks] = useState(null);
   const [blocksChanged, setBlocksChanged] = useState(false);
   const [message, setMessage] = useState('');
+  const [session, setSession] = useState(() => getAdminSession());
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [publishBusy, setPublishBusy] = useState(false);
+  const [publishingSetup, setPublishingSetup] = useState(null);
   const [query, setQuery] = useState('');
   const section = sections[sectionIndex];
   const records = rows.filter(row => row.table_name === section.table &&
     (!section.category || row.fields.Category === section.category));
   const shown = records.filter(row => String(titleOf(row)).toLowerCase().includes(query.toLowerCase()));
+
+  useEffect(() => {
+    checkPublishingSetup().then(setPublishingSetup).catch(error => setPublishingSetup({ error: error.message }));
+  }, []);
 
   useEffect(() => {
     if (!usesSupabase || readRows()) return;
@@ -184,22 +198,73 @@ export default function AdminContentManagement() {
     try { localStorage.setItem(draftKey, JSON.stringify(next)); setRows(next); return true; }
     catch (_) { setMessage('Could not save. Browser storage may be full.'); return false; }
   }
+  async function publish() {
+    if (!session?.access_token) { setMessage('Sign in with your portfolio owner account before publishing.'); return; }
+    setPublishBusy(true);
+    setMessage('');
+    try {
+      if (section.page) {
+        const pageFieldsToPublish = { ...pageContent[section.page], ...fields };
+        const nextPage = { ...pageContent, [section.page]: pageFieldsToPublish };
+        const uploaded = await publishAssets(pageFieldsToPublish, session.access_token);
+        await saveSitePage(section.page, uploaded, session.access_token);
+        savePageContent(nextPage);
+        setPageContent(nextPage);
+        setMessage('Published. The live site now has this page content.');
+      } else {
+        const row = rows.find(item => item.id === selected);
+        if (!row) throw new Error('Choose a record first.');
+        const nextFields = { ...fields };
+        if (blocksChanged && blocks) nextFields.jsonAttachement = [{
+          filename: 'case-study.json',
+          url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)),
+        }];
+        const uploadedFields = await publishAssets(nextFields, session.access_token);
+        await savePortfolioRecord(section.table, row.id, uploadedFields, session.access_token);
+        const next = rows.map(item => item.id === selected ? { ...item, fields: uploadedFields } : item);
+        persist(next);
+        setFields(uploadedFields);
+        setMessage('Published. The live site now has these changes.');
+      }
+    } catch (error) {
+      setMessage('Publish failed. ' + (error.message || 'Check Supabase login, table policies and the portfolio-media bucket.'));
+    } finally { setPublishBusy(false); }
+  }
+  async function handleSignIn(event) {
+    event.preventDefault();
+    setAuthBusy(true); setMessage('');
+    try {
+      const next = await signInAdmin(email.trim(), password);
+      setSession(next); setPassword(''); setMessage('Signed in. Your changes can now be published.');
+    } catch (error) { setMessage(error.message || 'Sign-in failed.'); }
+    finally { setAuthBusy(false); }
+  }
+  function handleSignOut() {
+    signOutAdmin(); setSession(null); setMessage('Signed out.');
+  }
   function save() {
     if (section.page) {
       const next = { ...pageContent, [section.page]: { ...pageContent[section.page], ...fields } };
-      try { savePageContent(next); setPageContent(next); setMessage('Saved in this browser. Open the website to preview.'); }
-      catch (_) { setMessage('Could not save. Browser storage may be full.'); }
+      try { savePageContent(next); setPageContent(next); setMessage('Draft saved in this browser.'); }
+      catch (_) { setMessage('Could not save this draft. Browser storage may be full.'); }
       return;
     }
     const updated = { ...fields };
     if (blocksChanged && blocks) updated.jsonAttachement = [{ filename: 'case-study.json',
       url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)) }];
     const next = rows.map(row => row.id === selected ? { ...row, fields: updated } : row);
-    if (persist(next)) { setFields(updated); setMessage('Saved in this browser. Open the website to preview.'); }
+    if (persist(next)) { setFields(updated); setMessage('Draft saved in this browser.'); }
   }
   function remove() {
     if (!window.confirm('Remove this record from the local draft?')) return;
-    if (persist(rows.filter(row => row.id !== selected))) { setSelected(null); setMessage('Removed from draft.'); }
+    const row = rows.find(item => item.id === selected);
+    if (session?.access_token && !String(selected).startsWith('draft-')) {
+      removePortfolioRecord(row.table_name, selected, session.access_token)
+        .then(() => { persist(rows.filter(item => item.id !== selected)); setSelected(null); setMessage('Removed from the live site.'); })
+        .catch(error => setMessage('Delete failed. ' + error.message));
+    } else if (persist(rows.filter(item => item.id !== selected))) {
+      setSelected(null); setMessage('Removed from draft. Publish is required to remove a live record.');
+    }
   }
   function updateBlock(index, key, value) {
     setBlocks(previous => previous.map((block, i) => i === index ? { ...block, [key]: value } : block));
@@ -210,8 +275,22 @@ export default function AdminContentManagement() {
   return <main className="content-admin">
     <header><div><p className="admin-eyebrow">Portfolio workspace</p><h1>Content management</h1>
       <p>Choose a page and edit the content visitors see.</p></div>
-      <a href="/" target="_blank" rel="noreferrer">Open website ↗</a></header>
-    <p className="admin-notice">Changes are saved in this browser for preview. Live publishing is not connected.</p>
+      <a href="/" target="_blank" rel="noreferrer">Preview site ↗</a></header>
+    <section className="admin-auth">
+      {!supabaseAdminConfigured ? <p>Publishing is not configured in this website build. Add the Supabase URL and publishable key to the build environment.</p>
+      : session ? <><span>Signed in as <strong>{session.user.email}</strong></span><button onClick={handleSignOut}>Sign out</button></>
+      : <form onSubmit={handleSignIn}><label>Email<input type="email" autoComplete="username" value={email} onChange={event => setEmail(event.target.value)} required /></label>
+        <label>Password<input type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required /></label>
+        <button disabled={authBusy}>{authBusy ? 'Signing in…' : 'Sign in to publish'}</button></form>}
+    </section>
+    {publishingSetup && (!publishingSetup.configured || !publishingSetup.hasRecords || !publishingSetup.hasBucket || publishingSetup.error) &&
+      <p role="status" className="admin-notice admin-setup-notice">
+        {publishingSetup.error ? 'Could not check Supabase setup. ' + publishingSetup.error :
+          !publishingSetup.configured ? 'Add the Supabase URL and publishable key to the site build environment.' :
+          !publishingSetup.hasRecords && !publishingSetup.hasBucket ? 'Supabase setup is incomplete. Import the portfolio records and create the portfolio-media bucket before publishing.' :
+          !publishingSetup.hasRecords ? 'No portfolio records are in Supabase yet. Import your existing content before switching the live site to Supabase.' :
+          'The portfolio-media bucket is missing. Run the Supabase setup SQL before uploading images.'}
+      </p>}
     <div className="admin-layout">
       <aside><h2>Pages</h2>{sections.map((item, index) =>
         <button key={item.name} className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}>{item.name}</button>)}</aside>
@@ -267,7 +346,8 @@ export default function AdminContentManagement() {
             <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'p', elementData: '' }]); setBlocksChanged(true); }}>+ Add text section</button>
             <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'img', elementData: '' }]); setBlocksChanged(true); }}>+ Add image section</button>
           </div>}
-          <div className="admin-actions"><button className="admin-save" onClick={save}>Save changes</button>
+          <div className="admin-actions"><button className="admin-save" onClick={save}>Save draft</button>
+            <button className="admin-publish" onClick={publish} disabled={publishBusy || !session}>{publishBusy ? 'Publishing…' : 'Publish changes'}</button>
             {selected && !section.category && <button onClick={remove}>Remove record</button>}</div>
         </> : <p>Select a record to edit its content.</p>}
       </section>

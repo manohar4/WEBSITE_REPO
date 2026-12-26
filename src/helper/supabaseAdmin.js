@@ -1,0 +1,100 @@
+const url = process.env.REACT_APP_SUPABASE_URL?.replace(/\/$/, '');
+const key = process.env.REACT_APP_SUPABASE_PUBLISHABLE_KEY || process.env.REACT_APP_SUPABASE_ANON_KEY;
+const sessionKey = 'portfolio-admin-auth-v1';
+const ownerEmail = 'manoharmanu4444@gmail.com';
+
+export const supabaseAdminConfigured = Boolean(url && key);
+
+function headers(token) {
+  return { apikey: key, Authorization: `Bearer ${token || key}`, 'Content-Type': 'application/json' };
+}
+async function request(path, options = {}, token) {
+  if (!supabaseAdminConfigured) throw new Error('Supabase is not configured for this build.');
+  const response = await fetch(`${url}${path}`, { ...options, headers: { ...headers(token), ...options.headers } });
+  if (!response.ok) {
+    let message = `Supabase request failed (${response.status}).`;
+    try { const body = await response.json(); message = body.message || body.msg || body.error_description || body.error || message; } catch (_) { /* keep status */ }
+    if (response.status === 401 || response.status === 403) message += ' Check the signed-in account and Supabase access policies.';
+    throw new Error(message);
+  }
+  if (response.status === 204) return null;
+  const contentType = response.headers.get('content-type') || '';
+  return contentType.includes('application/json') ? response.json() : response.text();
+}
+export function getAdminSession() {
+  try {
+    const session = JSON.parse(localStorage.getItem(sessionKey));
+    return session?.access_token && session?.user ? session : null;
+  } catch (_) { return null; }
+}
+export async function signInAdmin(email, password) {
+  const result = await request('/auth/v1/token?grant_type=password', {
+    method: 'POST', body: JSON.stringify({ email, password }),
+  });
+  if (result.user?.email?.toLowerCase() !== ownerEmail) throw new Error('This account is not allowed to edit the portfolio.');
+  localStorage.setItem(sessionKey, JSON.stringify(result));
+  return result;
+}
+export function signOutAdmin() { localStorage.removeItem(sessionKey); }
+
+export async function checkPublishingSetup() {
+  if (!supabaseAdminConfigured) return { configured: false, hasRecords: false, hasBucket: false };
+  const params = new URLSearchParams({ select: 'record_id', limit: '1' });
+  const [records, buckets] = await Promise.all([
+    request(`/rest/v1/portfolio_records?${params}`),
+    request('/storage/v1/bucket'),
+  ]);
+  return { configured: true, hasRecords: records.length > 0,
+    hasBucket: buckets.some(bucket => bucket.id === 'portfolio-media') };
+}
+
+export async function savePortfolioRecord(tableName, recordId, fields, token) {
+  return request('/rest/v1/portfolio_records?on_conflict=table_name,record_id', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({ table_name: tableName, record_id: recordId, fields }),
+  }, token);
+}
+export async function removePortfolioRecord(tableName, recordId, token) {
+  const params = new URLSearchParams({ table_name: `eq.${tableName}`, record_id: `eq.${recordId}` });
+  return request(`/rest/v1/portfolio_records?${params}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }, token);
+}
+export async function readSitePage(page) {
+  if (!supabaseAdminConfigured) return null;
+  const params = new URLSearchParams({ select: 'fields', table_name: 'eq.Site Pages', record_id: `eq.${page}`, limit: '1' });
+  const result = await request(`/rest/v1/portfolio_records?${params}`);
+  return result?.[0]?.fields?.content || null;
+}
+export async function saveSitePage(page, content, token) {
+  return savePortfolioRecord('Site Pages', page, { content }, token);
+}
+export async function uploadPortfolioAsset(dataUrl, filename, token) {
+  const blob = await (await fetch(dataUrl)).blob();
+  const safeName = (filename || 'upload').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'upload';
+  const objectPath = `site-content/${Date.now()}-${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}-${safeName}`;
+  const response = await fetch(`${url}/storage/v1/object/portfolio-media/${objectPath.split('/').map(encodeURIComponent).join('/')}`, {
+    method: 'POST',
+    headers: { apikey: key, Authorization: `Bearer ${token}`, 'Content-Type': blob.type || 'application/octet-stream', 'x-upsert': 'false' },
+    body: blob,
+  });
+  if (!response.ok) {
+    let message = `Image upload failed (${response.status}).`;
+    try { const body = await response.json(); message = body.message || body.error || message; } catch (_) { /* keep status */ }
+    throw new Error(message + ' Check that the public portfolio-media bucket and upload policy are set up.');
+  }
+  return `${url}/storage/v1/object/public/portfolio-media/${objectPath.split('/').map(encodeURIComponent).join('/')}`;
+}
+export async function publishAssets(value, token) {
+  if (typeof value === 'string' && value.startsWith('data:')) {
+    const match = value.match(/^data:([^;,]+)?(?:;name=([^;,]+))?;base64,/);
+    const extension = (match?.[1]?.split('/')[1] || 'json').replace(/[^a-z0-9]/gi, '');
+    const filename = match?.[2] || `content.${extension}`;
+    return uploadPortfolioAsset(value, filename, token);
+  }
+  if (Array.isArray(value)) return Promise.all(value.map(item => publishAssets(item, token)));
+  if (value && typeof value === 'object') {
+    const entries = await Promise.all(Object.entries(value).map(async ([k, v]) => [k, await publishAssets(v, token)]));
+    return Object.fromEntries(entries);
+  }
+  return value;
+}
