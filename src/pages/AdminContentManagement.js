@@ -4,7 +4,7 @@ import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
 import { readPageContent, savePageContent } from '../helper/pageContent';
 import {
   checkPublishingSetup, getAdminSession, removePortfolioRecord, savePortfolioRecord, saveSitePage,
-  finishGoogleOAuth, signOutAdmin, startGoogleOAuth, supabaseAdminConfigured, publishAssets,
+  finishGitHubOAuth, signOutAdmin, startGitHubOAuth, supabaseAdminConfigured, publishAssets,
 } from '../helper/supabaseAdmin';
 import './AdminContentManagement.css';
 
@@ -144,8 +144,8 @@ export default function AdminContentManagement() {
   useEffect(() => {
     if (!isOAuthCallback || !window.opener) return;
     const code = new URLSearchParams(window.location.search).get('code');
-    if (code) window.opener.postMessage({ type: 'portfolio-google-oauth', code }, window.location.origin);
-    else window.opener.postMessage({ type: 'portfolio-google-oauth-error', message: 'Google sign-in was cancelled or did not return an authorization code.' }, window.location.origin);
+    if (code) window.opener.postMessage({ type: 'portfolio-github-oauth', code }, window.location.origin);
+    else window.opener.postMessage({ type: 'portfolio-github-oauth-error', message: 'GitHub sign-in was cancelled or did not return an authorization code.' }, window.location.origin);
     window.setTimeout(() => window.close(), 150);
   }, [isOAuthCallback]);
 
@@ -237,29 +237,29 @@ export default function AdminContentManagement() {
       setMessage('Publish failed. ' + (error.message || 'Check Supabase login, table policies and the portfolio-media bucket.'));
     } finally { setPublishBusy(false); }
   }
-  async function handleGoogleSignIn() {
-    const popup = window.open('about:blank', 'portfolio-google-sign-in', 'popup,width=520,height=680');
+  async function handleGitHubSignIn() {
+    const popup = window.open('about:blank', 'portfolio-github-sign-in', 'popup,width=520,height=680');
     if (!popup) { setMessage('The sign-in popup was blocked. Allow popups for this site and try again.'); return; }
     setAuthBusy(true); setMessage('');
     try {
-      await startGoogleOAuth(popup);
+      await startGitHubOAuth(popup);
       const code = await new Promise((resolve, reject) => {
         let poll;
-        const timeout = window.setTimeout(() => { cleanup(); reject(new Error('Google sign-in timed out. Please try again.')); }, 120000);
+        const timeout = window.setTimeout(() => { cleanup(); reject(new Error('GitHub sign-in timed out. Please try again.')); }, 120000);
         const cleanup = () => { window.removeEventListener('message', onMessage); window.clearInterval(poll); window.clearTimeout(timeout); };
         const onMessage = event => {
           if (event.origin !== window.location.origin || event.source !== popup) return;
-          if (event.data?.type === 'portfolio-google-oauth') { cleanup(); resolve(event.data.code); }
-          if (event.data?.type === 'portfolio-google-oauth-error') { cleanup(); reject(new Error(event.data.message)); }
+          if (event.data?.type === 'portfolio-github-oauth') { cleanup(); resolve(event.data.code); }
+          if (event.data?.type === 'portfolio-github-oauth-error') { cleanup(); reject(new Error(event.data.message)); }
         };
         window.addEventListener('message', onMessage);
-        poll = window.setInterval(() => { if (popup.closed) { cleanup(); reject(new Error('Google sign-in was closed before it completed.')); } }, 500);
+        poll = window.setInterval(() => { if (popup.closed) { cleanup(); reject(new Error('GitHub sign-in was closed before it completed.')); } }, 500);
       });
-      const next = await finishGoogleOAuth(code);
-      setSession(next); setMessage('Signed in with Google. Your changes can now be published.');
+      const next = await finishGitHubOAuth(code);
+      setSession(next); setMessage('Signed in with GitHub. Your changes can now be published.');
     } catch (error) {
       if (!popup.closed) popup.close();
-      setMessage(error.message || 'Google sign-in failed.');
+      setMessage(error.message || 'GitHub sign-in failed.');
     } finally { setAuthBusy(false); }
   }
   function handleSignOut() {
@@ -295,7 +295,7 @@ export default function AdminContentManagement() {
   }
   const specs = section.page ? pageFields[section.page] : recordFields[section.table] || [];
   const values = section.page ? { ...defaults[section.page], ...pageContent[section.page], ...fields } : fields;
-  if (isOAuthCallback && window.opener) return <main className="content-admin"><p>Completing Google sign-in…</p></main>;
+  if (isOAuthCallback && window.opener) return <main className="content-admin"><p>Completing GitHub sign-in…</p></main>;
   return <main className="content-admin">
     <header><div><p className="admin-eyebrow">Portfolio workspace</p><h1>Content management</h1>
       <p>Choose a page and edit the content visitors see.</p></div>
@@ -303,9 +303,9 @@ export default function AdminContentManagement() {
     <section className="admin-auth">
       {!supabaseAdminConfigured ? <p>Publishing is not configured in this website build. Add the Supabase URL and publishable key to the build environment.</p>
       : session ? <><span>Signed in as <strong>{session.user.email}</strong></span><button onClick={handleSignOut}>Sign out</button></>
-      : <div className="admin-oauth"><button type="button" disabled={authBusy} onClick={handleGoogleSignIn}>
-        {authBusy ? 'Connecting to Google…' : 'Continue with Google'}
-      </button><span>Use the portfolio owner Google account to publish.</span></div>}
+      : <div className="admin-oauth"><button type="button" disabled={authBusy} onClick={handleGitHubSignIn}>
+        {authBusy ? 'Connecting to GitHub…' : 'Continue with GitHub'}
+      </button></div>}
     </section>
     {publishingSetup && (!publishingSetup.configured || !publishingSetup.hasRecords || !publishingSetup.hasBucket || publishingSetup.error) &&
       <p role="status" className="admin-notice admin-setup-notice">
