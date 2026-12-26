@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import snapshot from '../data/portfolio-snapshot.json';
 import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
 import { readPageContent, savePageContent } from '../helper/pageContent';
@@ -132,6 +132,7 @@ export default function AdminContentManagement() {
   const [publishingSetup, setPublishingSetup] = useState(null);
   const [query, setQuery] = useState('');
   const isOAuthCallback = new URLSearchParams(window.location.search).has('oauth_popup');
+  const handledOAuthCallback = useRef(false);
   const section = sections[sectionIndex];
   const records = rows.filter(row => row.table_name === section.table &&
     (!section.category || row.fields.Category === section.category));
@@ -142,11 +143,21 @@ export default function AdminContentManagement() {
   }, []);
 
   useEffect(() => {
-    if (!isOAuthCallback || !window.opener) return;
-    const code = new URLSearchParams(window.location.search).get('code');
-    if (code) window.opener.postMessage({ type: 'portfolio-github-oauth', code }, window.location.origin);
-    else window.opener.postMessage({ type: 'portfolio-github-oauth-error', message: 'GitHub sign-in was cancelled or did not return an authorization code.' }, window.location.origin);
-    window.setTimeout(() => window.close(), 150);
+    if (!isOAuthCallback || handledOAuthCallback.current) return;
+    handledOAuthCallback.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const authError = params.get('error_description') || params.get('error');
+    window.history.replaceState({}, '', window.location.pathname);
+    if (authError || !code) {
+      setMessage(authError || 'GitHub did not return an authorization code. Please try again.');
+      return;
+    }
+    setAuthBusy(true);
+    finishGitHubOAuth(code)
+      .then(next => { setSession(next); setMessage('Signed in with GitHub.'); })
+      .catch(error => setMessage(error.message || 'GitHub sign-in failed.'))
+      .finally(() => setAuthBusy(false));
   }, [isOAuthCallback]);
 
   useEffect(() => {
@@ -238,28 +249,12 @@ export default function AdminContentManagement() {
     } finally { setPublishBusy(false); }
   }
   async function handleGitHubSignIn() {
-    const popup = window.open('about:blank', 'portfolio-github-sign-in', 'popup,width=520,height=680');
-    if (!popup) { setMessage('The sign-in popup was blocked. Allow popups for this site and try again.'); return; }
     setAuthBusy(true); setMessage('');
     try {
-      await startGitHubOAuth(popup);
-      const code = await new Promise((resolve, reject) => {
-        let poll;
-        const timeout = window.setTimeout(() => { cleanup(); reject(new Error('GitHub sign-in timed out. Please try again.')); }, 120000);
-        const cleanup = () => { window.removeEventListener('message', onMessage); window.clearInterval(poll); window.clearTimeout(timeout); };
-        const onMessage = event => {
-          if (event.origin !== window.location.origin || event.source !== popup) return;
-          if (event.data?.type === 'portfolio-github-oauth') { cleanup(); resolve(event.data.code); }
-          if (event.data?.type === 'portfolio-github-oauth-error') { cleanup(); reject(new Error(event.data.message)); }
-        };
-        window.addEventListener('message', onMessage);
-        poll = window.setInterval(() => { if (popup.closed) { cleanup(); reject(new Error('GitHub sign-in was closed before it completed.')); } }, 500);
-      });
-      const next = await finishGitHubOAuth(code);
-      setSession(next); setMessage('Signed in with GitHub. Your changes can now be published.');
+      await startGitHubOAuth();
     } catch (error) {
-      if (!popup.closed) popup.close();
       setMessage(error.message || 'GitHub sign-in failed.');
+      setAuthBusy(false);
     } finally { setAuthBusy(false); }
   }
   function handleSignOut() {
@@ -295,17 +290,26 @@ export default function AdminContentManagement() {
   }
   const specs = section.page ? pageFields[section.page] : recordFields[section.table] || [];
   const values = section.page ? { ...defaults[section.page], ...pageContent[section.page], ...fields } : fields;
-  if (isOAuthCallback && window.opener) return <main className="content-admin"><p>Completing GitHub sign-in…</p></main>;
+  if (!session) return <main className="content-admin admin-login-page">
+    <header><div><p className="admin-eyebrow">Portfolio workspace</p><h1>Content management</h1>
+      <p>Sign in to manage your portfolio content.</p></div><a href="/" target="_blank" rel="noreferrer">Preview site ↗</a></header>
+    <section className="admin-auth admin-login-card">
+      {!supabaseAdminConfigured ? <p>Publishing is not configured in this website build.</p> : <>
+        <h2>Sign in to continue</h2>
+        <button type="button" disabled={authBusy} onClick={handleGitHubSignIn}>
+          {authBusy ? 'Connecting to GitHub…' : 'Continue with GitHub'}
+        </button>
+        {message && <p role="status" className="admin-auth-message">{message}</p>}
+      </>}
+    </section>
+  </main>;
   return <main className="content-admin">
     <header><div><p className="admin-eyebrow">Portfolio workspace</p><h1>Content management</h1>
       <p>Choose a page and edit the content visitors see.</p></div>
       <a href="/" target="_blank" rel="noreferrer">Preview site ↗</a></header>
     <section className="admin-auth">
       {!supabaseAdminConfigured ? <p>Publishing is not configured in this website build. Add the Supabase URL and publishable key to the build environment.</p>
-      : session ? <><span>Signed in as <strong>{session.user.email}</strong></span><button onClick={handleSignOut}>Sign out</button></>
-      : <div className="admin-oauth"><button type="button" disabled={authBusy} onClick={handleGitHubSignIn}>
-        {authBusy ? 'Connecting to GitHub…' : 'Continue with GitHub'}
-      </button></div>}
+      : <><span>Signed in as <strong>{session.user.email}</strong></span><button onClick={handleSignOut}>Sign out</button></>}
     </section>
     {publishingSetup && (!publishingSetup.configured || !publishingSetup.hasRecords || !publishingSetup.hasBucket || publishingSetup.error) &&
       <p role="status" className="admin-notice admin-setup-notice">

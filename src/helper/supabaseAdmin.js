@@ -39,7 +39,7 @@ function base64Url(bytes) {
   return btoa(String.fromCharCode(...new Uint8Array(bytes)))
     .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
-export async function startGitHubOAuth(popup) {
+export async function startGitHubOAuth() {
   if (!supabaseAdminConfigured) throw new Error('Supabase is not configured for this build.');
   const settings = await request('/auth/v1/settings');
   if (!settings.external?.github) {
@@ -52,7 +52,7 @@ export async function startGitHubOAuth(popup) {
   const redirect = `${window.location.origin}${window.location.pathname}?oauth_popup=1`;
   const params = new URLSearchParams({ provider: 'github', scopes: 'read:user user:email', redirect_to: redirect,
     code_challenge: challenge, code_challenge_method: 's256' });
-  popup.location.href = `${url}/auth/v1/authorize?${params}`;
+  window.location.assign(`${url}/auth/v1/authorize?${params}`);
 }
 export async function finishGitHubOAuth(code) {
   const verifier = localStorage.getItem(`${sessionKey}-pkce`);

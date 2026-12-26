@@ -20,7 +20,7 @@ The site stores portfolio entries in `portfolio_records` and media in the public
 
 ## Editing and publishing
 
-Visit `/AdminContentManagement` and choose **Continue with GitHub**. The button opens the GitHub sign-in popup; the popup returns to the editor after authentication. Sign in with the GitHub account whose verified email is `manoharmanu4444@gmail.com`, edit a page or record, then choose **Publish changes**. The editor uploads newly selected images to Storage and writes the content to `portfolio_records`. Project and writing page sections are stored as JSON objects in the same table. Home and About page edits use the `Site Pages` records.
+Visit `/AdminContentManagement`. The page shows only the sign-in screen until authentication completes. Choose **Continue with GitHub** to sign in and return to the content editor. Use the GitHub account whose verified email is `manoharmanu4444@gmail.com`, edit a page or record, then choose **Publish changes**. The editor uploads newly selected images to Storage and writes the content to `portfolio_records`. Project and writing page sections are stored as JSON objects in the same table. Home and About page edits use the `Site Pages` records.
 
 **Save draft** stores a browser-only preview. **Publish changes** requires the owner account and the SQL policies above. Visitors can read portfolio data with the publishable key. Keep Supabase secret keys out of frontend configuration.
 

@@ -60,7 +60,10 @@
 }
 .admin-auth form { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; width: 100%; }
 .admin-oauth { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
-.admin-oauth span { opacity: .72; font-size: .9rem; }
+.admin-login-card { max-width: 440px; margin: 3rem auto; flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+.admin-login-card h2 { margin-bottom: .25rem; }
+.admin-login-card button { background: #ff7040; border-color: #ff7040; color: #161616; font-weight: 700; }
+.admin-auth-message { overflow-wrap: anywhere; }
 .admin-auth label { display: grid; flex: 1 1 220px; gap: .3rem; font-size: .85rem; }
 .content-admin .admin-publish { background: #ff7040; border-color: #ff7040; color: #161616; font-weight: 700; }
 .content-admin .admin-publish:disabled { opacity: .5; cursor: not-allowed; }
