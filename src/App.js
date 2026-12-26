@@ -1,7 +1,7 @@
 
 import './App.css';
 import Navbar from './components/Navbar'
-import {BrowserRouter as Router,Routes,Route} from 'react-router-dom'
+import {BrowserRouter as Router,Routes,Route,useLocation} from 'react-router-dom'
 import { Helmet } from "react-helmet";
 import Home from './pages/Home';
 import AdminContentManagement from './pages/AdminContentManagement';
@@ -17,6 +17,11 @@ import { createSupabaseSource, usesSupabase, createSnapshotSource, createLocalDr
 import { FetchProjectsList,FetchProjectsDetails,FetchWritingList,FetchDesignLibrary, FetchAllAttachements,FetchWritingsDetails,FetchLittleThings} from './helper/Context';
 import { useState,useEffect } from 'react';
 import Plyr from 'plyr';
+
+function SiteNavbar() {
+  const { pathname } = useLocation();
+  return pathname.toLowerCase() === '/admincontentmanagement' ? null : <Navbar />;
+}
 
 
 
@@ -216,7 +221,7 @@ for (var item in groupedObj) {
     </Helmet>
 
         
-        <Navbar></Navbar>
+        <SiteNavbar />
         <Routes>
         <Route exact path='/' element={<Home />}/>
           <Route path="/AdminContentManagement" element={<AdminContentManagement />}/>

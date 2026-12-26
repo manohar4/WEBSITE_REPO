@@ -1,4 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { FiHome, FiBriefcase, FiBookOpen, FiUser, FiImage, FiMessageSquare, FiGrid, FiTool, FiHeart } from 'react-icons/fi';
+import Button from '../components/ui/Button';
+import Card from '../components/ui/Card';
 import snapshot from '../data/portfolio-snapshot.json';
 import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
 import { readPageContent, savePageContent } from '../helper/pageContent';
@@ -20,6 +23,10 @@ const sections = [
   { name: 'Tools', table: 'Tools' },
   { name: 'Little Things', table: 'Little Details' },
 ];
+const sectionIcons = {
+  Home: FiHome, Projects: FiBriefcase, Writings: FiBookOpen, 'About Me': FiUser,
+  Sketches: FiImage, Endorsements: FiMessageSquare, 'Design Library': FiGrid, Tools: FiTool, 'Little Things': FiHeart,
+};
 const pageFields = {
   home: [
     ['eyebrow', 'Designer label'], ['heading', 'Hero headline'],
@@ -291,26 +298,23 @@ export default function AdminContentManagement() {
   const specs = section.page ? pageFields[section.page] : recordFields[section.table] || [];
   const values = section.page ? { ...defaults[section.page], ...pageContent[section.page], ...fields } : fields;
   if (!session) return <main className="content-admin admin-login-page">
-    <header><div><p className="admin-eyebrow">Portfolio workspace</p><h1>Content management</h1>
-      <p>Sign in to manage your portfolio content.</p></div><a href="/" target="_blank" rel="noreferrer">Preview site ↗</a></header>
-    <section className="admin-auth admin-login-card">
+    <header className="admin-login-brand"><span className="admin-mark">M</span><span>Portfolio</span></header>
+    <Card as="section" className="admin-auth admin-login-card">
       {!supabaseAdminConfigured ? <p>Publishing is not configured in this website build.</p> : <>
-        <h2>Sign in to continue</h2>
-        <button type="button" disabled={authBusy} onClick={handleGitHubSignIn}>
-          {authBusy ? 'Connecting to GitHub…' : 'Continue with GitHub'}
-        </button>
+        <h1>Sign in</h1>
+        <Button type="button" variant="primary" disabled={authBusy} onClick={handleGitHubSignIn}>
+          {authBusy ? 'Connecting…' : 'Continue with GitHub'}
+        </Button>
         {message && <p role="status" className="admin-auth-message">{message}</p>}
       </>}
-    </section>
+    </Card>
   </main>;
   return <main className="content-admin">
-    <header><div><p className="admin-eyebrow">Portfolio workspace</p><h1>Content management</h1>
-      <p>Choose a page and edit the content visitors see.</p></div>
-      <a href="/" target="_blank" rel="noreferrer">Preview site ↗</a></header>
-    <section className="admin-auth">
-      {!supabaseAdminConfigured ? <p>Publishing is not configured in this website build. Add the Supabase URL and publishable key to the build environment.</p>
-      : <><span>Signed in as <strong>{session.user.email}</strong></span><button onClick={handleSignOut}>Sign out</button></>}
-    </section>
+    <header className="admin-topbar">
+      <a className="admin-brand" href="/AdminContentManagement"><span className="admin-mark">M</span><span>Portfolio</span></a>
+      <div><a className="admin-site-link" href="/" target="_blank" rel="noreferrer" aria-label="Open website">↗</a>
+        <Button className="admin-user" variant="ghost" title={session.user.email} onClick={handleSignOut}>{session.user.email} · Sign out</Button></div>
+    </header>
     {publishingSetup && (!publishingSetup.configured || !publishingSetup.hasRecords || !publishingSetup.hasBucket || publishingSetup.error) &&
       <p role="status" className="admin-notice admin-setup-notice">
         {publishingSetup.error ? 'Could not check Supabase setup. ' + publishingSetup.error :
@@ -320,8 +324,13 @@ export default function AdminContentManagement() {
           'The portfolio-media bucket is missing. Run the Supabase setup SQL before uploading images.'}
       </p>}
     <div className="admin-layout">
-      <aside><h2>Pages</h2>{sections.map((item, index) =>
-        <button key={item.name} className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}>{item.name}</button>)}</aside>
+      <aside className="admin-sidebar" aria-label="Content sections">{sections.map((item, index) => {
+        const Icon = sectionIcons[item.name];
+        return <button key={item.name} title={item.name} aria-current={index === sectionIndex ? 'page' : undefined}
+          className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}>
+          <Icon aria-hidden="true" /><span>{item.name}</span>
+        </button>;
+      })}</aside>
       <section className="admin-editor">
         <h2>{section.name}</h2>
         {section.table && <>
@@ -374,8 +383,8 @@ export default function AdminContentManagement() {
             <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'p', elementData: '' }]); setBlocksChanged(true); }}>+ Add text section</button>
             <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'img', elementData: '' }]); setBlocksChanged(true); }}>+ Add image section</button>
           </div>}
-          <div className="admin-actions"><button className="admin-save" onClick={save}>Save draft</button>
-            <button className="admin-publish" onClick={publish} disabled={publishBusy || !session}>{publishBusy ? 'Publishing…' : 'Publish changes'}</button>
+          <div className="admin-actions"><Button className="admin-save" variant="secondary" onClick={save}>Save draft</Button>
+            <Button className="admin-publish" variant="primary" onClick={publish} disabled={publishBusy || !session}>{publishBusy ? 'Publishing…' : 'Publish changes'}</Button>
             {selected && !section.category && <button onClick={remove}>Remove record</button>}</div>
         </> : <p>Select a record to edit its content.</p>}
       </section>
