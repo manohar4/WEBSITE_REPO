@@ -3,6 +3,8 @@ import { FiHome, FiBriefcase, FiBookOpen, FiUser, FiImage, FiMessageSquare, FiGr
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import snapshot from '../data/portfolio-snapshot.json';
+import darkHeroBackground from '../assets/heroBG2.jpg';
+import lightHeroBackground from '../assets/homeBGLight.png';
 import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
 import { readPageContent, savePageContent } from '../helper/pageContent';
 import {
@@ -60,7 +62,8 @@ const recordFields = {
 };
 const defaults = {
   home: { eyebrow: 'A Digital Designer', heading: 'Crafting Meaningful Experiences & Creating Seamless Interactions',
-    contactLabel: 'Get In Touch', sayHiLabel: 'Say Hi' },
+    contactLabel: 'Get In Touch', sayHiLabel: 'Say Hi',
+    darkBackground: darkHeroBackground, lightBackground: lightHeroBackground },
   about: { intro: "Hey, I'm Manohar. I'm a UX and Interface designer based out of Bangalore, India.",
     bio: "With six years of experience in the field, I've honed my skills in designing enterprise products, leading design teams, and building B2B applications on SAP. My expertise extends to a variety of industries, including manufacturing, ecommerce, and more.",
     location: 'Visakhapatnam, India' },
