@@ -79,12 +79,13 @@ export function signOutAdmin() { localStorage.removeItem(sessionKey); }
 export async function checkPublishingSetup() {
   if (!supabaseAdminConfigured) return { configured: false, hasRecords: false, hasBucket: false };
   const params = new URLSearchParams({ select: 'record_id', limit: '1' });
-  const [records, buckets] = await Promise.all([
+  const [records, hasBucket] = await Promise.all([
     request(`/rest/v1/portfolio_records?${params}`),
-    request('/storage/v1/bucket'),
+    request('/storage/v1/object/list/portfolio-media', {
+      method: 'POST', body: JSON.stringify({ prefix: '', limit: 1, offset: 0 }),
+    }).then(() => true).catch(() => false),
   ]);
-  return { configured: true, hasRecords: records.length > 0,
-    hasBucket: buckets.some(bucket => bucket.id === 'portfolio-media') };
+  return { configured: true, hasRecords: records.length > 0, hasBucket };
 }
 
 export async function savePortfolioRecord(tableName, recordId, fields, token) {
