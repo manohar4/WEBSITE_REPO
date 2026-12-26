@@ -171,6 +171,32 @@ export default function AdminContentManagement() {
   }, []);
 
   useEffect(() => {
+    if (!usesSupabase) return undefined;
+    let active = true;
+    const tables = [...new Set(sections.map(item => item.table).filter(Boolean))];
+    Promise.all(tables.map(async table => {
+      const records = await createSupabaseSource()(table).select({ maxRecords: 1000 }).firstPage();
+      return records.map(record => ({ ...record, table_name: table }));
+    })).then(groups => {
+      if (!active) return;
+      const live = new Map(groups.flat().map(row => [`${row.table_name}|${row.id}`, row]));
+      const saved = readRows() || [];
+      const bundled = new Map(snapshot.map(row => [`${row.table_name}|${row.id}`, row]));
+      saved.forEach(row => {
+        const key = `${row.table_name}|${row.id}`;
+        const original = bundled.get(key);
+        const isLocalChange = row.id.startsWith('draft-') || !original ||
+          JSON.stringify(row.fields) !== JSON.stringify(original.fields);
+        if (isLocalChange) live.set(key, row);
+      });
+      setRows([...live.values()]);
+    }).catch(error => {
+      if (active) setMessage(`Could not refresh content from Supabase. ${error.message}`);
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
     if (!isOAuthCallback || handledOAuthCallback.current) return;
     handledOAuthCallback.current = true;
     const params = new URLSearchParams(window.location.search);

@@ -1,10 +1,19 @@
 import snapshot from '../data/portfolio-snapshot.json';
+import supabaseMediaManifest from '../data/supabase-media-manifest.json';
 
 const supabaseUrl = process.env.REACT_APP_SUPABASE_URL?.replace(/\/$/, '');
 const supabaseKey = process.env.REACT_APP_SUPABASE_PUBLISHABLE_KEY || process.env.REACT_APP_SUPABASE_ANON_KEY;
 
 export const usesSupabase = process.env.REACT_APP_CONTENT_SOURCE === 'supabase' && Boolean(supabaseUrl && supabaseKey);
 export const usesSnapshot = process.env.REACT_APP_CONTENT_SOURCE === 'snapshot';
+
+function resolveMediaReferences(value) {
+  if (Array.isArray(value)) return value.map(resolveMediaReferences);
+  if (!value || typeof value !== 'object') return value;
+  const resolved = Object.fromEntries(Object.entries(value).map(([key, item]) => [key, resolveMediaReferences(item)]));
+  const localUrl = value.local_path && supabaseMediaManifest[value.local_path];
+  return localUrl ? { ...resolved, url: localUrl } : resolved;
+}
 
 export function createSnapshotSource(rows = snapshot) {
   return (tableName) => ({
@@ -42,7 +51,7 @@ export function createSupabaseSource() {
           });
           if (!response.ok) throw new Error(`Portfolio data could not be loaded (${response.status})`);
           const rows = await response.json();
-          const records = rows.map(({ record_id, fields }) => ({ id: record_id, fields }));
+          const records = rows.map(({ record_id, fields }) => ({ id: record_id, fields: resolveMediaReferences(fields) }));
           if (options.sort?.length) {
             const { field, direction } = options.sort[0];
             records.sort((a, b) => String(a.fields[field] ?? '').localeCompare(
