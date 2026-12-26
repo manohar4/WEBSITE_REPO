@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import {BrowserRouter as Router,Routes,Route} from 'react-router-dom'
 import { Helmet } from "react-helmet";
 import Home from './pages/Home';
+import AdminContentManagement from './pages/AdminContentManagement';
 import Works from './pages/Works';
 import OtherActivities from './pages/OtherActivities';
 import Writings from './pages/Writings.js';
@@ -12,11 +13,10 @@ import WritingDetails from './pages/WritingDetails.js';
 import PageNotFound from './pages/PageNotFound.js';
 import DesignLibrary from './pages/DesignLibrary.js'
 import LittleThings from './pages/LittleThings.js'
-import Airtable from 'airtable';
+import { createSupabaseSource, usesSupabase, createSnapshotSource, createLocalDraftSource } from './helper/portfolioSource';
 import { FetchProjectsList,FetchProjectsDetails,FetchWritingList,FetchDesignLibrary, FetchAllAttachements,FetchWritingsDetails,FetchLittleThings} from './helper/Context';
 import { useState,useEffect } from 'react';
 import Plyr from 'plyr';
-import Spinner from './components/Spinner';
 
 
 
@@ -31,9 +31,9 @@ function App() {
     const[designLibraryData,setDesignLibraryData] = useState([]);
     const[littleThingsData,setLittleThingsData]=  useState([]);
     const[allAttachements,setAllAttachments] = useState([]);
+    const [attachmentsStatus, setAttachmentsStatus] = useState("loading");
     const[allTools,setAllTools] = useState([]);
 
-    const[loading,setLoading]= useState(true);
    
 
       // eslint-disable-next-line
@@ -42,7 +42,7 @@ function App() {
 
 
     var projects,tagArray,writings; 
-    var base = new Airtable({apiKey: 'patA5rPF7pM9PBs5D.92677489e8f5e8d589a993ea8f020854800562cbce30a65ba9cf7077849f4b7b'}).base('app6Go1Ou8TXBXOW8');
+    var base = createLocalDraftSource() || (usesSupabase ? createSupabaseSource() : createSnapshotSource());
     
     const getRecords = async () =>{
       const records = await base('Projects List').select({maxRecords: 100,sort:[{field: "project_Id"}]}).firstPage();  
@@ -68,7 +68,8 @@ function App() {
       const records = await base('Projects List').select({maxRecords: 100,sort:[{field: "project_Id"}]}).firstPage(); 
       for(var i=0;i<=records.length-1;i++){
 
-        const dataUrl = records[i].fields.jsonAttachement[0].url;
+        const dataUrl = records[i].fields.jsonAttachement?.[0]?.url;
+        if (!dataUrl) { records[i].fields.ProjectDetails = []; continue; }
         const ProjectDetailsFromJson = await fetch(dataUrl)
         .then((response) => response.json())
         .then((responseJson) => {
@@ -89,9 +90,10 @@ function App() {
 
       for(var i=0;i<=records.length-1;i++){
 
-        if(records[i].fields.jsonAttachement){
+        if(records[i].fields.jsonAttachement?.[0]?.url){
 
-          const dataUrl = records[i].fields.jsonAttachement[0].url;
+          const dataUrl = records[i].fields.jsonAttachement?.[0]?.url;
+        if (!dataUrl) { records[i].fields.ProjectDetails = []; continue; }
           const WritingDetailsFromJson = await fetch(dataUrl)
           .then((response) => response.json())
           .then((responseJson) => {
@@ -101,7 +103,7 @@ function App() {
             console.error(error);
           });
         records[i].fields.WritingDetails = WritingDetailsFromJson;
-      }
+      } else { records[i].fields.WritingDetails = []; }
       }
 
       writings = await records.reduce( function (r, a) {
@@ -164,84 +166,19 @@ for (var item in groupedObj) {
       console.log()
     }
 
-    const getAllAttachements = async()=>{
-      const allAttachementRecords = await base('All-Attachments').select({maxRecords: 100,sort:[{field: "project_Id"}]}).firstPage();  
-      setAllAttachments(allAttachementRecords);
-      console.log()
-    }
+    const getAllAttachements = async () => {
+      try {
+        const records = await base('All-Attachments').select({maxRecords: 100, sort: [{field: "project_Id"}]}).firstPage();
+        setAllAttachments(records);
+        setAttachmentsStatus("ready");
+      } catch (error) {
+        setAttachmentsStatus("error");
+      }
+    };
     const getToolsFamiliar = async()=>{
       const allToolsRecords = await base('Tools').select({maxRecords: 100,sort:[{field:"orderID"}]}).firstPage(); 
       setAllTools(allToolsRecords);
     }
-
-    const getIPAddress = async()=>{
-        
-        var request = new XMLHttpRequest();
-        request.open('GET', 'https://api.ipdata.co/?api-key=bfbd3dee6eec431ac604ab6154fb6564f95e6849474ee3de3ba9601b');
-        request.setRequestHeader('Accept', 'application/json');
-      request.onreadystatechange = function () {
-        if (this.readyState === 4) {
-          vistorBasicData = JSON.parse(this.responseText)
-          if(vistorBasicData.ip && count===0 && vistorBasicData.city && vistorBasicData.country_name && vistorBasicData.latitude && vistorBasicData.longitude){
-            count++;
-            var currentdate = new Date(); 
-            var datetime = currentdate.getDate() + "/"
-                + (currentdate.getMonth()+1)  + "/" 
-                + currentdate.getFullYear() + " @ "  
-                + currentdate.getHours() + ":"  
-                + currentdate.getMinutes() + ":" 
-                + currentdate.getSeconds();
-            if( vistorBasicData.ip === "183.83.252.8"){
-              vistorBasicData.me = "manohar"
-            }
-            else{
-              vistorBasicData.me = ""
-            }
-            var recordSet = [
-              {
-                  "fields": {
-                  "IP Address": vistorBasicData.ip,
-                  "Location":  vistorBasicData.city+','+ vistorBasicData.region,
-                  "Country": vistorBasicData.emoji_flag + vistorBasicData.country_name,
-                  'Latandlong': vistorBasicData.latitude+','+ vistorBasicData.longitude,
-                  'me': vistorBasicData.me,
-                  'dateAndTime':datetime
-                  }
-              }
-              ]
-            base('Visitors').create(recordSet, function(err, records) {
-              if (err) {
-                  console.error(err);
-                  return;
-              }
-              });
-    };
-        }
-       
-  }
-
-request.send();
-    }
-
-    const setLoaderOff = async() =>{
-
-  
-
-    
-      document.getElementsByTagName("body")[0].style.overflowY = "hidden"
-   
-            
-       
-
-
-      setTimeout(()=>{
-        setLoading(false)
-        document.getElementsByTagName("body")[0].style.overflowY = ""
-        
-      },4000)
-      
-    }
-    
 
     useEffect(()=>{
         getRecords();
@@ -251,8 +188,6 @@ request.send();
         getAllAttachements();
         getLittleThings();
         getToolsFamiliar();
-        getIPAddress();
-        setLoaderOff();
     },
     // eslint-disable-next-line
     [])
@@ -265,19 +200,10 @@ request.send();
   <FetchWritingList.Provider value={{writingsListData,setWritingsListData}}>
       <FetchDesignLibrary.Provider value={{designLibraryData,setDesignLibraryData}}>
         <FetchWritingsDetails.Provider value={{writingsDetailsData,setWritingsDetailsData}}>
-        <FetchAllAttachements.Provider value={{allAttachements,setAllAttachments,allTools,setAllTools}}>
+        <FetchAllAttachements.Provider value={{allAttachements,setAllAttachments,allTools,setAllTools,attachmentsStatus}}>
        
     <div className="App">
    
-
-    {loading?
-    
-
-    <Spinner className="spinnerSecondOverlay"></Spinner>
-      
-   
-    :
-    <div style={{display:"none"}}></div> }
 
       <Router>
       <Helmet>
@@ -293,6 +219,7 @@ request.send();
         <Navbar></Navbar>
         <Routes>
         <Route exact path='/' element={<Home />}/>
+          <Route path="/AdminContentManagement" element={<AdminContentManagement />}/>
           <Route path='/Works' element={<Works />}/>
           <Route path='/Writings' element={<Writings />}/>
           <Route path='/OtherActivities' element={<OtherActivities />}/>

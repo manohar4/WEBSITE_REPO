@@ -1,0 +1,100 @@
+.design-carousel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 10px 0 36px;
+}
+
+.design-carousel-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.design-carousel-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 225px;
+  height: 325px;
+  padding: 0;
+  border: 0;
+  background: #e7e6e3;
+  transform-origin: 0 0;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+  backface-visibility: hidden;
+}
+
+.design-carousel-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.design-carousel-card:focus-visible {
+  outline: 4px solid #ff9b61;
+  outline-offset: -5px;
+}
+
+.design-carousel-cat {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.design-carousel-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(90vw, 900px);
+  max-height: 90vh;
+  border: 0;
+  border-radius: 14px;
+  padding: 16px;
+  background: #20242c;
+  color: white;
+}
+.design-carousel-dialog::backdrop { background: rgba(0,0,0,.75); }
+.design-carousel-dialog header, .design-carousel-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+}
+.design-carousel-dialog img { display: block; width: 100%; max-height: 65vh; object-fit: contain; }
+.design-carousel-dialog button, .design-carousel-dialog a {
+  border: 1px solid #707580;
+  border-radius: 18px;
+  padding: 6px 12px;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .design-carousel { padding-bottom: 24px; }
+  .design-carousel-dialog footer { flex-wrap: wrap; justify-content: center; }
+  .design-carousel-dialog button, .design-carousel-dialog a { padding: 6px 8px; font-size: 13px; }
+}
+
+.design-carousel-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(to right, black, transparent 8%, transparent 92%, black);
+  mask-image: linear-gradient(to right, black, transparent 8%, transparent 92%, black);
+}

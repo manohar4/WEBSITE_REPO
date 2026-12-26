@@ -1,6 +1,5 @@
 import React from 'react'
 import { useState,useEffect } from 'react'
-import Airtable from 'airtable';
 import '../App.css'
 import '../css/submitForm.css'
 import MsgDelivered from'../assets/messageDelivered.png';
@@ -12,10 +11,7 @@ const SubmitFrom = (props)=>{
        name:"",
        message:""
    })
-  // var base = new Airtable({apiKey: 'keybsrdTHoDUuYEPf'}).base('app6Go1Ou8TXBXOW8');
-
-   var base = new Airtable({apiKey: 'patA5rPF7pM9PBs5D.92677489e8f5e8d589a993ea8f020854800562cbce30a65ba9cf7077849f4b7b'}).base('app6Go1Ou8TXBXOW8');
-   
+  const [emailOpened, setEmailOpened] = useState(false);
    useEffect(()=>{
 
     if(window.innerWidth<1024){
@@ -28,44 +24,15 @@ const SubmitFrom = (props)=>{
     const onHandleSubmit=(e)=>{
 
         e.preventDefault();
-        var recordCreated = false;
 
         if(form.message === "" || form.name === "" ){
             return alert("Plese fill the form");
         }
 
-
-        base('Website Messages').create([
-            {
-                "fields": {
-                "Sender Name": form.name,
-                "Sender Message": form.message
-                }
-            }
-            ], function(err, records) {
-            if (err) {
-                console.error(err);
-                return;
-            }
-            records.forEach(function (record) {
-                recordCreated = true;
-                recordCreatedFun()
-            });
-            });
-
-            const recordCreatedFun=()=>{
-                if(recordCreated){
-                    document.getElementsByClassName("msgform")[0].style.display = "none";
-                    document.getElementsByClassName("msgSuccess")[0].style.display = "unset";
-                    
-                    setTimeout(function() {props.handleClose()}, 4000);
-                    //props.handleClose();
-                }
-            }
-           
-        
-   
-            
+        const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+        const body = encodeURIComponent(`${form.message}\n\n${form.name}`);
+        window.location.href = `mailto:manoharmanu4444@gmail.com?subject=${subject}&body=${body}`;
+        setEmailOpened(true);
     }
 
     const onInputChange =(e)=>{
@@ -111,7 +78,7 @@ const SubmitFrom = (props)=>{
         <div  className="popup-box"> 
            <div className="box">
                 <div className="msgform">
-                        <h2>Have a Question or Just Want to Say Hi?</h2>
+                        <h1 className='text-[1.6rem]'>Have a Question or Just Want to Say Hi?</h1>
                         <p style={{lineHeight:"1.6rem",marginTop:"1rem"}}> If you have a question, please include your email or contact information so I can respond to you.</p>
 
                         <div style={{display:"flex", flexDirection:"column",margin:"2rem 0rem"}}>
@@ -148,15 +115,16 @@ const SubmitFrom = (props)=>{
                                     <button className='backButton' style={{border:"none"}} onClick={onEmojiCat}>
                                             <span style={{fontSize:"24px"}} role="img">
                                                     {String.fromCodePoint(0x1F63B)}
-                                            </span>
+                                            </span> 
                                     </button>  
                                 </div>
                             </div>
                             <div style={{display:"flex",justifyContent:"end",gap:"1rem"}}>
-                                <button className='primaryBtn' style={{margin:"0px"}} onClick={props.handleClose} >CLOSE</button>
+                            
                                 <button className='fillBtn' onClick={onHandleSubmit} style={{margin:"0px"}}>SEND</button>
 
                             </div>
+                            {emailOpened && <p role="status">Your email app was requested. Please send the message there.</p>}
                 </div>
                 <div className="msgSuccess" >
                     
@@ -168,6 +136,9 @@ const SubmitFrom = (props)=>{
                 </div>
             </div>
         </div>
+
+
+        
     )
 }
 

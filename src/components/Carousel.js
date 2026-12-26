@@ -1,91 +1,58 @@
+import React, { useRef, useState } from "react";
+import "./Carousel.css";
+import { FaArrowAltCircleLeft, FaArrowAltCircleRight } from "react-icons/fa";
 
-import '../css/Global.css'
-import * as FaIcons  from "react-icons/fa";
-import { useState } from 'react';
-import FullImage from '../components/FullImage';
-import Lottie from '../assets/lottie.gif'
+// Content galleries use the images supplied by their parent page.
+export default function Carousel({ elementData = [], elementWidth = "100%", elementHeight = "auto" }) {
+  const images = (Array.isArray(elementData) ? elementData : [])
+    .map(item => typeof item === "string"
+      ? { url: item, caption: "" }
+      : { url: item?.elementUrl || item?.url, caption: item?.elementCaption || "" })
+    .filter(item => item.url);
+  const [index, setIndex] = useState(0);
+  const [failed, setFailed] = useState({});
+  const dialog = useRef(null);
+  const currentIndex = images.length ? index % images.length : 0;
+  const current = images[currentIndex];
 
-export default function Carousel(props) {
+  const move = direction => {
+    setIndex(previous => (previous + direction + images.length) % images.length);
+  };
 
-    const imageURLS = props.elementData;
+  if (!current) return <p role="status">No images are available right now.</p>;
 
-  const[currentURL,setCurrentURL] = useState(0);
-  const [isImgeOpen, setIsImgeOpen] = useState(false);
-  const [imgSrc,setImgSrc] = useState(Lottie);
+  const markFailed = () => setFailed(previous => ({ ...previous, [current.url]: true }));
+  const image = failed[current.url] ? (
+    <span role="status">Unable to load image.</span>
+  ) : (
+    <img src={current.url} alt={current.caption || `Artwork ${currentIndex + 1}`}
+      loading="lazy" onError={markFailed} />
+  );
 
-    const onLeftClick =()=>{
-
-        if(currentURL > 0){
-            setCurrentURL(currentURL-1);
-        }
-        else{
-            setCurrentURL(imageURLS.length-1);
-        }
-        
-    }
-
-    const onRightClick =()=>{
-
-        if(currentURL < imageURLS.length-1){
-            setCurrentURL(currentURL+1);
-        }
-        else{
-            setCurrentURL(0);
-        }
-    }
-
-    const toggleFullImagePopup = (event) => {
-
-        if(!isImgeOpen){
-            document.getElementsByTagName("body")[0].style.overflowY = "hidden"
-        }
-        else{
-            document.getElementsByTagName("body")[0].style.overflowY = ""
-        }
-        setImgSrc(event.target.src);
-        setIsImgeOpen(!isImgeOpen);
-      }
-
-      const[loaded,setLoaded]= useState(false)
-      
-  function onLoad() {
-    setLoaded(true);
-  }
-
- 
   return (
-    <div> 
-        <div style={{display:"flex",justifyContent:"center", backgroundColor:"var(--bg-color7)",padding:"1rem",borderRadius:"1rem 1rem 0rem 0rem"} } >
-            {
-                imageURLS.map((item,index)=>{
-                    return(
-
-                        <figure key={index} style={{display:index===currentURL?"unset":"none"}}>
-                       <img key={index} onLoad={onLoad} className="imageBGloader" onClick={(event)=>{toggleFullImagePopup(event)}}  
-                        style={{borderRadius:"0.5rem",width:props.elementWidth,height:props.elementHeight,objectFit: "cover",opacity:loaded?"100%":"0"}}  src={loaded?item.elementUrl:Lottie} alt="Designs"/>
-                        <figcaption style={{color:"#7f7f7f",textAlign:"center",fontSize:"0.8rem", display: item.elementCaption?"":"none"}}><cite>{item.elementCaption}</cite></figcaption>
-                    </figure>
-            
-                        
-                      
-                       
-                    )
-                })
-            }
-        </div>
-        <div className='controlGroup' style={{padding:"0.5rem",borderRadius:"0rem 0rem 1rem 1rem",backgroundColor:"var(--bg-color7)",display:"flex",marginTop: "2px",flexDirection:"row",justifyContent:"space-between",width:props.elementWidth}}>
-            <button className='primaryBtn' style={{margin:"0rem"}} onClick={()=>{onLeftClick()}} >
-                 <FaIcons.FaArrowAltCircleLeft className='fillbtn' style={{fontSize:"24px"}} color='var( --text-color2)'/> 
-          </button>
-           
-            <p style={{width:"4rem",alignSelf:"center",textAlign:"center"}}>{currentURL+1+"/"}{imageURLS.length}</p>
-
-            <button className='primaryBtn' style={{margin:"0rem"}}   onClick={()=>{onRightClick()}}  >
-
-                  <FaIcons.FaArrowAltCircleRight className='fillbtn' style={{fontSize:"24px"}} color='var( --text-color2)'/> 
+    <section className="content-gallery" aria-label="Image gallery" style={{ width: elementWidth }}>
+      <figure>
+        <div className="content-gallery-frame" style={{ height: elementHeight }}>
+          {failed[current.url] ? image : (
+            <button type="button" className="content-gallery-open" onClick={() => dialog.current?.showModal()}
+              aria-label="Enlarge image">
+              {image}
             </button>
+          )}
         </div>
-        {isImgeOpen && <FullImage handleClose={toggleFullImagePopup} imgSrc={imgSrc}/>}
-    </div>
-  )
+      </figure>
+      {images.length > 1 && (
+        <div className="content-gallery-controls">
+          <button type="button" onClick={() => move(-1)} aria-label="Previous image"><FaArrowAltCircleLeft aria-hidden="true" /> Previous</button>
+          <span aria-live="polite">{currentIndex + 1} / {images.length}</span>
+          <button type="button" onClick={() => move(1)} aria-label="Next image">Next <FaArrowAltCircleRight aria-hidden="true" /></button>
+        </div>
+      )}
+      <dialog ref={dialog} className="content-gallery-dialog" aria-label="Enlarged image"
+        onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+        <button type="button" className="content-gallery-close" onClick={() => dialog.current.close()}>Close ✕</button>
+        {image}
+      </dialog>
+    </section>
+  );
 }
