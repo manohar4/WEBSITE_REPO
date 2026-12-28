@@ -416,13 +416,17 @@ export default function AdminContentManagement() {
     <div className="admin-layout">
       <section className={`admin-editor${isMasterDetail ? ' admin-editor-master-detail' : ''}`}>
         <h2>{section.name}</h2>
-        {section.table && <>
-          <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
-            {!section.category && <button onClick={addRecord}>+ Add new</button>}</div>
-          <div className="admin-records">{shown.map(row => <button key={row.id} className={selected === row.id ? 'active' : ''}
-            onClick={() => choose(row)}>{titleOf(row)}</button>)}</div>
-        </>}
-        {(section.page || selected) ? <>
+        <div className="admin-editor-body">
+          <aside className="admin-record-column">
+            {section.table && <>
+              <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
+                {!section.category && <button onClick={addRecord}>+ Add new</button>}</div>
+              <div className="admin-records">{shown.map(row => <button key={row.id} className={selected === row.id ? 'active' : ''}
+                onClick={() => choose(row)}>{titleOf(row)}</button>)}</div>
+            </>}
+          </aside>
+          <div className="admin-detail-column">
+          {(section.page || selected) ? <>
           <div className="admin-fields">{specs.map(([key, label, type]) => {
             const value = values[key] ?? '';
             const change = next => {
@@ -469,7 +473,9 @@ export default function AdminContentManagement() {
           <div className="admin-actions"><Button className="admin-save" variant="secondary" onClick={save}>Save draft</Button>
             <Button className="admin-publish" variant="primary" onClick={publish} disabled={publishBusy || !session}>{publishBusy ? 'Publishing…' : 'Publish changes'}</Button>
             {selected && !section.category && <button onClick={remove}>Remove record</button>}</div>
-        </> : <p>Select a record to edit its content.</p>}
+          </> : <p>Select a record to edit its content.</p>}
+          </div>
+        </div>
       </section>
     </div>
     {message && <p role="status" className="admin-notice">{message}</p>}

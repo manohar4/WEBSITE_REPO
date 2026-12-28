@@ -202,48 +202,44 @@
 }
 
 /* Compact master-detail editing for project and writing records */
-.admin-editor-master-detail {
-  display: grid; grid-template-columns: minmax(210px, 250px) minmax(0, 1fr); column-gap: 1.1rem; row-gap: .85rem;
+.admin-editor-body, .admin-record-column, .admin-detail-column { display: contents; }
+.admin-editor-master-detail > h2 { margin-bottom: .15rem; }
+.admin-editor-master-detail .admin-editor-body {
+  display: grid; grid-template-columns: minmax(210px, 250px) minmax(0, 1fr); align-items: start; gap: 1.1rem;
 }
-.admin-editor-master-detail > h2 { grid-column: 1 / -1; margin-bottom: .15rem; }
-.admin-editor-master-detail > .admin-record-picker {
-  grid-column: 1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  margin: 0; gap: .4rem;
+.admin-editor-master-detail .admin-record-column {
+  position: sticky; top: 1rem; display: flex; flex-direction: column; align-self: start; gap: .65rem;
+  min-width: 0; max-height: min(72vh, 760px);
 }
-.admin-editor-master-detail > .admin-record-picker input { min-width: 0; }
-.admin-editor-master-detail > .admin-records {
-  grid-column: 1; grid-row: 3; display: flex; flex-direction: column; flex-wrap: nowrap; gap: .2rem;
-  max-height: min(62vh, 660px); margin: 0; padding: .25rem .45rem .25rem 0; overflow: auto;
+.admin-editor-master-detail .admin-record-picker {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 0; gap: .4rem;
+}
+.admin-editor-master-detail .admin-record-picker input { min-width: 0; }
+.admin-editor-master-detail .admin-records {
+  display: flex; flex: 1 1 auto; flex-direction: column; flex-wrap: nowrap; gap: .2rem;
+  min-height: 100px; max-height: min(62vh, 660px); margin: 0; padding: .25rem .45rem .25rem 0; overflow: auto;
   border-right: 1px solid rgba(128,128,128,.2);
 }
-.admin-editor-master-detail > .admin-records button {
+.admin-editor-master-detail .admin-records button {
   width: 100%; min-width: 0; padding: .6rem .7rem !important; overflow: hidden; border: 1px solid transparent !important;
   background: transparent !important; color: inherit; text-align: left; text-overflow: ellipsis; white-space: nowrap;
   font-size: .84rem; opacity: .78;
 }
-.admin-editor-master-detail > .admin-records button:hover { background: rgba(128,128,128,.08) !important; opacity: 1; }
-.admin-editor-master-detail > .admin-records button.active {
+.admin-editor-master-detail .admin-records button:hover { background: rgba(128,128,128,.08) !important; opacity: 1; }
+.admin-editor-master-detail .admin-records button.active {
   border-color: rgba(255,112,64,.24) !important; background: rgba(255,112,64,.1) !important;
   color: inherit; opacity: 1; font-weight: 600;
 }
-.admin-editor-master-detail > .admin-fields,
-.admin-editor-master-detail > .admin-blocks,
-.admin-editor-master-detail > .admin-actions,
-.admin-editor-master-detail > p { grid-column: 2; }
-.admin-editor-master-detail > .admin-fields { grid-row: 2 / span 2; align-content: start; }
-.admin-editor-master-detail > .admin-blocks { margin-top: .25rem; }
-.admin-editor-master-detail > p { grid-row: 2; margin: .2rem 0; color: var(--text-color1, #777); }
+.admin-editor-master-detail .admin-detail-column { display: block; min-width: 0; }
+.admin-editor-master-detail .admin-fields { align-content: start; }
+.admin-editor-master-detail .admin-blocks { margin-top: .25rem; }
+.admin-editor-master-detail .admin-detail-column > p { margin: .2rem 0; color: var(--text-color1, #777); }
 @media (max-width: 760px) {
-  .admin-editor-master-detail { grid-template-columns: minmax(0, 1fr); row-gap: .65rem; }
-  .admin-editor-master-detail > h2 { grid-column: 1; }
-  .admin-editor-master-detail > .admin-record-picker { grid-column: 1; grid-row: auto; }
-  .admin-editor-master-detail > .admin-records {
-    grid-column: 1; grid-row: auto; flex-direction: row; max-height: 116px; padding: 0 0 .4rem;
+  .admin-editor-master-detail .admin-editor-body { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .admin-editor-master-detail .admin-record-column { position: static; max-height: none; }
+  .admin-editor-master-detail .admin-records {
+    flex: 0 0 auto; flex-direction: row; max-height: 116px; min-height: 0; padding: 0 0 .4rem;
     border-right: 0; border-bottom: 1px solid rgba(128,128,128,.2);
   }
-  .admin-editor-master-detail > .admin-records button { width: auto; flex: 0 0 auto; max-width: 240px; }
-  .admin-editor-master-detail > .admin-fields,
-  .admin-editor-master-detail > .admin-blocks,
-  .admin-editor-master-detail > .admin-actions,
-  .admin-editor-master-detail > p { grid-column: 1; grid-row: auto; }
+  .admin-editor-master-detail .admin-records button { width: auto; flex: 0 0 auto; max-width: 240px; }
 }
