@@ -55,12 +55,13 @@
 /* The dialog owns the viewport. Keep the embedded form in normal flow. */
 .say-hi-dialog {
   position: fixed;
-  inset: 0;
-  margin: auto;
+  --sheet-gap: max(1rem, env(safe-area-inset-bottom, 0px));
+  inset: auto 0 var(--sheet-gap);
+  margin: 0 auto;
   width: min(36rem, calc(100% - 2rem));
   max-width: none;
   max-height: calc(100vh - 2rem);
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - var(--sheet-gap) - max(1rem, env(safe-area-inset-top, 0px)));
   padding: 0;
   border: 0;
   border-top: 4px solid #ff7744;
@@ -102,3 +103,11 @@
 }
 .say-hi-dialog input, .say-hi-dialog textarea { min-width: 0; font-size: 1rem; }
 .say-hi-dialog .backButton { flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .say-hi-dialog[open] { animation: say-hi-rise 320ms cubic-bezier(.2,.8,.25,1); }
+  @keyframes say-hi-rise {
+    from { transform: translateY(calc(100% + var(--sheet-gap))); }
+    to { transform: translateY(0); }
+  }
+}
