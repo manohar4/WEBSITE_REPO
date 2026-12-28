@@ -72,7 +72,7 @@ const defaults = {
     location: 'Visakhapatnam, India' },
 };
 const titleOf = row => row.fields.project_Name || row.fields.WritingTitle || row.fields.ItemName ||
-  row.fields.ToolName || row.fields.Name || row.fields.Category || 'Untitled';
+  row.fields.ToolName || row.fields.Name || row.fields.Attachments?.[0]?.filename || row.fields.Category || 'Untitled';
 function readRows() {
   try {
     const data = JSON.parse(localStorage.getItem(draftKey));
@@ -162,13 +162,15 @@ export default function AdminContentManagement() {
   const [publishBusy, setPublishBusy] = useState(false);
   const [publishingSetup, setPublishingSetup] = useState(null);
   const [query, setQuery] = useState('');
+  const [aboutPanel, setAboutPanel] = useState('Introduction');
   const isOAuthCallback = new URLSearchParams(window.location.search).has('oauth_popup');
   const handledOAuthCallback = useRef(false);
   const section = sections[sectionIndex];
   const records = rows.filter(row => row.table_name === section.table &&
     (!section.category || row.fields.Category === section.category));
   const shown = records.filter(row => String(titleOf(row)).toLowerCase().includes(query.toLowerCase()));
-  const isMasterDetail = section.table === 'Projects List' || section.table === 'Writing List';
+  const isAboutEditor = section.page === 'about';
+  const isMasterDetail = Boolean(section.table) || isAboutEditor;
 
   useEffect(() => {
     checkPublishingSetup().then(setPublishingSetup).catch(error => setPublishingSetup({ error: error.message }));
@@ -373,6 +375,9 @@ export default function AdminContentManagement() {
     setBlocksChanged(true);
   }
   const specs = section.page ? pageFields[section.page] : recordFields[section.table] || [];
+  const visibleSpecs = isAboutEditor
+    ? specs.filter(([key]) => aboutPanel === 'Introduction' ? ['intro', 'avatar'].includes(key) : ['bio', 'location', 'map'].includes(key))
+    : specs;
   const values = section.page ? { ...defaults[section.page], ...pageContent[section.page], ...fields } : fields;
   if (!session) return <main className="content-admin admin-login-page">
     <header className="admin-login-brand"><span className="admin-mark">M</span><span>Portfolio</span></header>
@@ -418,7 +423,10 @@ export default function AdminContentManagement() {
         <h2>{section.name}</h2>
         <div className="admin-editor-body">
           <aside className="admin-record-column">
-            {section.table && <>
+            {isAboutEditor ? <nav className="admin-records admin-about-sections" aria-label="About sections">
+              {['Introduction', 'Background'].map(item => <button key={item} type="button" className={aboutPanel === item ? 'active' : ''}
+                onClick={() => setAboutPanel(item)}>{item}</button>)}
+            </nav> : section.table && <>
               <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
                 {!section.category && <button onClick={addRecord}>+ Add new</button>}</div>
               <div className="admin-records">{shown.map(row => <button key={row.id} className={selected === row.id ? 'active' : ''}
@@ -427,7 +435,7 @@ export default function AdminContentManagement() {
           </aside>
           <div className="admin-detail-column">
           {(section.page || selected) ? <>
-          <div className="admin-fields">{specs.map(([key, label, type]) => {
+          <div className="admin-fields">{visibleSpecs.map(([key, label, type]) => {
             const value = values[key] ?? '';
             const change = next => {
               if (section.page) setFields(previous => ({ ...previous, [key]: next }));

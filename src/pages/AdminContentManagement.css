@@ -211,6 +211,7 @@
   position: sticky; top: 1rem; display: flex; flex-direction: column; align-self: start; gap: .65rem;
   min-width: 0; max-height: min(72vh, 760px);
 }
+.admin-editor-master-detail .admin-about-sections { flex: 0 0 auto; min-height: 0; max-height: none; }
 .admin-editor-master-detail .admin-record-picker {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin: 0; gap: .4rem;
 }
