@@ -222,7 +222,8 @@
   border-right: 1px solid rgba(128,128,128,.2);
 }
 .admin-editor-master-detail .admin-records button {
-  width: 100%; min-width: 0; padding: .6rem .7rem !important; overflow: hidden; border: 1px solid transparent !important;
+  flex: 0 0 auto; width: 100%; min-width: 0; min-height: 40px; box-sizing: border-box;
+  padding: .6rem .7rem !important; overflow: hidden; border: 1px solid transparent !important; line-height: 1.35;
   background: transparent !important; color: inherit; text-align: left; text-overflow: ellipsis; white-space: nowrap;
   font-size: .84rem; opacity: .78;
 }
