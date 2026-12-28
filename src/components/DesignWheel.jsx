@@ -3,25 +3,8 @@ import { Link } from "react-router-dom";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import runningCat from "../assets/runningCat/run-loop.webp";
 import "./designWheel.css";
-import imageSizes from "./heroImageSizes.json";
-
-const assets = require.context("../assets/heroImages", false, /\.(png|jpe?g|svg)$/i);
-// Exclude phone screens, mobile wireframes and mobile app mockups from this carousel.
-const mobileImages = new Set(["13 Pro - 1.png", "8.jpg", "8.png", "Banking.png", "Dribbble Shot HD - 1.png", "Dribbble Shot HD.png", "For website.png", "Home-2.png", "Home-5.png", "Home.png", "Intro-6.png", "Intro.png", "Now Playing.png", "Queue.png", "Splash Screen - 2 – 29.png", "userlmn_01960bae78e582eeaf22f7060c0e4720.png", "userlmn_13e0253c1f8a128df3caf36630cedb5e.png", "userlmn_5441a1feb5e3c786a328dcca4432b721.png", "userlmn_5cde6b1beb27a8f6028ff09bff638ea4.png", "userlmn_82db11ae0c8bf308036ac9edb85b0d1d.png", "userlmn_af49a4d1c01c296a1c7938e976652938.png", "userlmn_efc0721fc01dcc8da54af3e1f8f937aa.png"]);
-const allImageKeys = assets.keys().sort();
-const imageKeys = allImageKeys.filter((key) => {
-  const name = key.replace(/^\.\//, "");
-  const size = imageSizes[name];
-  return !mobileImages.has(name) && (!size || size[0] >= size[1]);
-});
-const images = imageKeys.map((key) => assets(key));
-const imageRatios = imageKeys.map((key) => {
-  const size = imageSizes[key.replace(/^\.\//, "")];
-  return size ? size[0] / size[1] : 1.5;
-});
-const originalTitles = ["Mobile dashboard", "Project workspace", "Payment confirmation", "Subscription form", "Mobile wireframes", "Finance app screens", "Analytics dashboard", "Media browsing", "Music player", "Mobile learning", "Loan application", "Project tracking", "Shopping feed", "Mobile form", "Shopping collection", "Onboarding confirmation", "Editorial onboarding", "Music player screen", "Playlist screen", "Storyboard", "Map exploration", "User persona", "Model builder", "Workflow canvas", "Prediction tool", "Learning app mockup", "FitBites", "Workflow builder", "Project workspace", "User persona", "Media app mockup", "Finance app mockup", "Music app mockup", "Storyboard", "Analytics dashboard", "Mobile wireframes", "Project tracking", "Payment confirmation", "Loan application", "Shopping app"];
-const titledKeys = allImageKeys.filter((key) => !/\.jpe?g$/i.test(key));
-const titles = imageKeys.map((key) => originalTitles[titledKeys.indexOf(key)] || "Design preview");
+import { usePageContent } from "../helper/pageContent";
+import { defaultHeroCarouselImages } from "./heroCarouselAssets";
 const wrap = (n, length) => ((n % length) + length) % length;
 const cardWidth = 225;
 const cardHeight = 325;
@@ -67,7 +50,7 @@ function geometry(width) {
 }
 
 // Allocate angular space from each image's aspect ratio at a common radial height.
-function layoutCards(shape) {
+function layoutCards(shape, imageRatios) {
   const midRadius = shape.radius - shape.depth / 2;
   let span = 0;
   const cards = imageRatios.map((ratio, index) => {
@@ -79,7 +62,7 @@ function layoutCards(shape) {
   return { cards, span };
 }
 
-function CarouselCard({ card, span, phase, shape, onOpen }) {
+function CarouselCard({ card, span, phase, shape, onOpen, title, image }) {
   const { radius, depth, step, point } = shape;
   const { index, center, half } = card;
   const angle = useTransform(phase, (p) => wrap(center - p * step + span / 2, span) - span / 2);
@@ -106,12 +89,19 @@ function CarouselCard({ card, span, phase, shape, onOpen }) {
     Q 0 ${edgeBow + 1} 4 ${edgeBow} Z")`.replace(/\s+/g, " ");
   return <motion.button className="design-carousel-card" type="button"
     style={{ transform, visibility, clipPath: curvedOutline }} onClick={() => onOpen(index)}
-    aria-label={`View ${titles[index] || "design preview"}`}>
-    <img src={images[index]} alt="" draggable="false" />
+    aria-label={`View ${title || "design preview"}`}>
+    <img src={image} alt="" draggable="false" />
   </motion.button>;
 }
 
 export default function DesignWheel() {
+  const homeContent = usePageContent("home");
+  const carouselImages = Array.isArray(homeContent.carouselImages)
+    ? homeContent.carouselImages.filter(image => image?.url)
+    : defaultHeroCarouselImages;
+  const titles = carouselImages.map(image => image.title || image.filename || "Design preview");
+  const images = carouselImages.map(image => image.url);
+  const imageRatios = carouselImages.map(image => image.ratio || 1.5);
   const stage = useRef(null);
   const dialog = useRef(null);
   const phase = useMotionValue(0);
@@ -119,7 +109,7 @@ export default function DesignWheel() {
   const [reduced, setReduced] = useState(false);
   const [selected, setSelected] = useState(null);
   const shape = useMemo(() => geometry(width), [width]);
-  const layout = useMemo(() => layoutCards(shape), [shape]);
+  const layout = useMemo(() => layoutCards(shape, imageRatios), [shape, imageRatios]);
   const catSize = Math.min(72, Math.max(42, width * 0.045));
   // Wrap only after the entire cat has passed the clipped stage edge.
   const travelAngle = Math.asin((width / 2 + catSize * 0.65) / shape.radius);
@@ -158,7 +148,7 @@ export default function DesignWheel() {
     };
     request = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(request);
-  }, [reduced, phase]);
+  }, [reduced, phase, images.length]);
 
   useEffect(() => {
     if (selected !== null && !dialog.current.open) dialog.current.showModal();
@@ -168,8 +158,8 @@ export default function DesignWheel() {
 
   return <section className="design-carousel" aria-label="Design work carousel">
     <div className="design-carousel-stage" ref={stage} style={{ height: shape.height }}>
-      {layout.cards.map((card) => <CarouselCard key={card.index} card={card} span={layout.span}
-        phase={phase} shape={shape} onOpen={setSelected} />)}
+      {layout.cards.map((card) => <CarouselCard key={`${card.index}-${images[card.index]}`} card={card} span={layout.span}
+        phase={phase} shape={shape} onOpen={setSelected} title={titles[card.index]} image={images[card.index]} />)}
       {!reduced && <motion.img className="design-carousel-cat" src={runningCat} alt="" aria-hidden="true"
         style={{ width: catSize, height: catSize * 0.8, x: catX, y: catY, rotate: catRotate }} />}
     </div>
@@ -178,7 +168,7 @@ export default function DesignWheel() {
         if (e.key === "ArrowRight") changeSelection(1);
         if (e.key === "ArrowLeft") changeSelection(-1);
       }}>
-      {selected !== null && <>
+      {selected !== null && images[selected] && <>
         <header><strong>{titles[selected] || "Design preview"}</strong>
           <button type="button" onClick={() => dialog.current.close()} aria-label="Close preview">✕</button></header>
         <img src={images[selected]} alt={titles[selected] || "Design preview"} />

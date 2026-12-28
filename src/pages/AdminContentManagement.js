@@ -5,11 +5,12 @@ import Card from '../components/ui/Card';
 import snapshot from '../data/portfolio-snapshot.json';
 import darkHeroBackground from '../assets/heroBG2.jpg';
 import lightHeroBackground from '../assets/homeBGLight.png';
+import { defaultHeroCarouselImages } from '../components/heroCarouselAssets';
 import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
 import { readPageContent, savePageContent } from '../helper/pageContent';
 import {
   checkPublishingSetup, getAdminSession, removePortfolioRecord, savePortfolioRecord, saveSitePage,
-  finishGitHubOAuth, signInAdmin, signOutAdmin, startGitHubOAuth, supabaseAdminConfigured, publishAssets,
+  finishGitHubOAuth, signInAdmin, signOutAdmin, startGitHubOAuth, supabaseAdminConfigured, publishAssets, readSitePage,
 } from '../helper/supabaseAdmin';
 import './AdminContentManagement.css';
 
@@ -33,6 +34,7 @@ const pageFields = {
   home: [
     ['eyebrow', 'Designer label'], ['heading', 'Hero headline'],
     ['contactLabel', 'Contact button'], ['sayHiLabel', 'Say Hi button'],
+    ['carouselImages', 'Homepage carousel images', 'images'],
     ['darkBackground', 'Dark background', 'image'], ['lightBackground', 'Light background', 'image'],
   ],
   about: [
@@ -63,6 +65,7 @@ const recordFields = {
 const defaults = {
   home: { eyebrow: 'A Digital Designer', heading: 'Crafting Meaningful Experiences & Creating Seamless Interactions',
     contactLabel: 'Get In Touch', sayHiLabel: 'Say Hi',
+    carouselImages: defaultHeroCarouselImages,
     darkBackground: darkHeroBackground, lightBackground: lightHeroBackground },
   about: { intro: "Hey, I'm Manohar. I'm a UX and Interface designer based out of Bangalore, India.",
     bio: "With six years of experience in the field, I've honed my skills in designing enterprise products, leading design teams, and building B2B applications on SAP. My expertise extends to a variety of industries, including manufacturing, ecommerce, and more.",
@@ -174,11 +177,16 @@ export default function AdminContentManagement() {
     if (!usesSupabase) return undefined;
     let active = true;
     const tables = [...new Set(sections.map(item => item.table).filter(Boolean))];
-    Promise.all(tables.map(async table => {
+    Promise.all([
+      ...tables.map(async table => {
       const records = await createSupabaseSource()(table).select({ maxRecords: 1000 }).firstPage();
       return records.map(record => ({ ...record, table_name: table }));
-    })).then(groups => {
+      }),
+      readSitePage('home'),
+      readSitePage('about'),
+    ]).then(results => {
       if (!active) return;
+      const groups = results.slice(0, tables.length);
       const live = new Map(groups.flat().map(row => [`${row.table_name}|${row.id}`, row]));
       const saved = readRows() || [];
       const bundled = new Map(snapshot.map(row => [`${row.table_name}|${row.id}`, row]));
@@ -190,6 +198,11 @@ export default function AdminContentManagement() {
         if (isLocalChange) live.set(key, row);
       });
       setRows([...live.values()]);
+      const remotePages = { ...readPageContent() };
+      if (results[tables.length]) remotePages.home = results[tables.length];
+      if (results[tables.length + 1]) remotePages.about = results[tables.length + 1];
+      savePageContent(remotePages);
+      setPageContent(remotePages);
     }).catch(error => {
       if (active) setMessage(`Could not refresh content from Supabase. ${error.message}`);
     });
