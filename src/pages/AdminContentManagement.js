@@ -168,6 +168,7 @@ export default function AdminContentManagement() {
   const records = rows.filter(row => row.table_name === section.table &&
     (!section.category || row.fields.Category === section.category));
   const shown = records.filter(row => String(titleOf(row)).toLowerCase().includes(query.toLowerCase()));
+  const isMasterDetail = section.table === 'Projects List' || section.table === 'Writing List';
 
   useEffect(() => {
     checkPublishingSetup().then(setPublishingSetup).catch(error => setPublishingSetup({ error: error.message }));
@@ -261,6 +262,13 @@ export default function AdminContentManagement() {
   function changeSection(index) {
     setSectionIndex(index); setSelected(null); setFields({}); setQuery(''); setMessage('');
   }
+  useEffect(() => {
+    if (!isMasterDetail || !records.length) return;
+    const current = records.find(row => row.id === selected);
+    if (!current) choose(records[0]);
+  // Keep the selected detail synchronized as the live record list loads or changes.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sectionIndex, rows, selected]);
   function changeField(key, value) { setFields(previous => ({ ...previous, [key]: value })); }
   function addRecord() {
     const template = records[0];
@@ -406,7 +414,7 @@ export default function AdminContentManagement() {
         </button>;
       })}</nav>
     <div className="admin-layout">
-      <section className="admin-editor">
+      <section className={`admin-editor${isMasterDetail ? ' admin-editor-master-detail' : ''}`}>
         <h2>{section.name}</h2>
         {section.table && <>
           <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
