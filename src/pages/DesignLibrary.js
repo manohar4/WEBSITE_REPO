@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useLayoutEffect, useRef } from 'react';
 import Header from '../components/Header';
 import '../css/DesignLibrary.css';
 import { FetchDesignLibrary } from '../helper/Context';
@@ -22,12 +22,30 @@ function Resource({ item }) {
 
 export default function DesignLibrary() {
   const { designLibraryData } = useContext(FetchDesignLibrary);
+  const panel = useRef(null);
+  useLayoutEffect(() => {
+    const node = panel.current;
+    const fit = () => {
+      const top = Math.max(0, node.getBoundingClientRect().top);
+      node.style.setProperty('--panel-height', Math.max(180, window.innerHeight - top) + 'px');
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(node.previousElementSibling);
+    window.addEventListener('resize', fit);
+    window.addEventListener('scroll', fit, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', fit);
+      window.removeEventListener('scroll', fit);
+    };
+  }, []);
   return (
     <div className="DesignLibrary">
       <div className="col">
         <div className="row">
           <Header back backTo="/OtherActivities" headerTitle={<p>Design Bookmarks</p>} />
-          <div className="bookmark-scroll" role="region" aria-label="Design bookmarks" tabIndex={0}>
+          <div ref={panel} className="bookmark-scroll" role="region" aria-label="Design bookmarks" tabIndex={0}>
             {designLibraryData.map(({catergory, Items}, index) => (
               <section key={catergory} aria-labelledby={'bookmark-title-' + index}>
                 <h2 id={'bookmark-title-' + index}>{catergory.replace(/^\d+\.\s*/, '')}</h2>
