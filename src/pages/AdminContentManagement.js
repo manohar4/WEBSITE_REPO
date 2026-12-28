@@ -73,6 +73,19 @@ const defaults = {
 };
 const titleOf = row => row.fields.project_Name || row.fields.WritingTitle || row.fields.ItemName ||
   row.fields.ToolName || row.fields.Name || row.fields.Attachments?.[0]?.filename || row.fields.Category || 'Untitled';
+const compareRowsForSite = (table, a, b) => {
+  const aOrder = Number(a.fields.displayOrder);
+  const bOrder = Number(b.fields.displayOrder);
+  if (Number.isFinite(aOrder) && Number.isFinite(bOrder)) return aOrder - bOrder;
+  const sortField = { 'Projects List': 'project_Id', 'Writing List': 'writing_ID', Tools: 'orderID', 'All-Attachments': 'project_Id' }[table];
+  if (sortField) return String(a.fields[sortField] ?? '').localeCompare(String(b.fields[sortField] ?? ''), undefined, { numeric: true });
+  if (table === 'Little Details') return String(a.fields.Name ?? '').localeCompare(String(b.fields.Name ?? ''));
+  if (table === 'DesignLibraryData') {
+    const categoryOrder = value => Number.parseFloat(String(value || '').split('. ')[0]) || 0;
+    return categoryOrder(a.fields.Category) - categoryOrder(b.fields.Category);
+  }
+  return 0;
+};
 function readRows() {
   try {
     const data = JSON.parse(localStorage.getItem(draftKey));
@@ -163,14 +176,17 @@ export default function AdminContentManagement() {
   const [publishingSetup, setPublishingSetup] = useState(null);
   const [query, setQuery] = useState('');
   const [aboutPanel, setAboutPanel] = useState('Introduction');
+  const [orderChangedTables, setOrderChangedTables] = useState([]);
+  const [draggedRecord, setDraggedRecord] = useState(null);
   const isOAuthCallback = new URLSearchParams(window.location.search).has('oauth_popup');
   const handledOAuthCallback = useRef(false);
   const section = sections[sectionIndex];
   const records = rows.filter(row => row.table_name === section.table &&
-    (!section.category || row.fields.Category === section.category));
+    (!section.category || row.fields.Category === section.category)).sort((a, b) => compareRowsForSite(section.table, a, b));
   const shown = records.filter(row => String(titleOf(row)).toLowerCase().includes(query.toLowerCase()));
   const isAboutEditor = section.page === 'about';
   const isMasterDetail = Boolean(section.table) || isAboutEditor;
+  const orderChanged = Boolean(section.table && orderChangedTables.includes(section.table));
 
   useEffect(() => {
     checkPublishingSetup().then(setPublishingSetup).catch(error => setPublishingSetup({ error: error.message }));
@@ -261,6 +277,19 @@ export default function AdminContentManagement() {
   }, [selected, sectionIndex]);
 
   function choose(row) { setSelected(row.id); setFields({ ...row.fields }); setMessage(''); }
+  function reorderRecord(fromId, toId) {
+    if (!fromId || !toId || fromId === toId || query || section.category) return;
+    const ordered = [...records];
+    const from = ordered.findIndex(row => row.id === fromId);
+    const to = ordered.findIndex(row => row.id === toId);
+    if (from < 0 || to < 0) return;
+    const [moved] = ordered.splice(from, 1);
+    ordered.splice(to, 0, moved);
+    const positions = new Map(ordered.map((row, index) => [row.id, index + 1]));
+    setRows(previous => previous.map(row => positions.has(row.id)
+      ? { ...row, fields: { ...row.fields, displayOrder: positions.get(row.id) } } : row));
+    setOrderChangedTables(previous => previous.includes(section.table) ? previous : [...previous, section.table]);
+  }
   function changeSection(index) {
     setSectionIndex(index); setSelected(null); setFields({}); setQuery(''); setMessage('');
   }
@@ -285,8 +314,13 @@ export default function AdminContentManagement() {
       fresh.writing_ID = String(Math.max(0, ...records.map(row => Number(row.fields.writing_ID) || 0)) + 1);
       fresh.writingGroupName = 'WRITINGS';
     }
+    const orderedRecords = records.map((item, index) => ({ ...item, fields: { ...item.fields, displayOrder: index + 1 } }));
+    fresh.displayOrder = orderedRecords.length + 1;
     const row = { table_name: section.table, id: 'draft-' + Date.now() + '-' + Math.random().toString(36).slice(2), fields: fresh };
-    setRows(previous => [...previous, row]); choose(row); setQuery('');
+    const positions = new Map(orderedRecords.map(item => [item.id, item]));
+    setRows(previous => [...previous.map(item => positions.get(item.id) || item), row]);
+    setOrderChangedTables(previous => previous.includes(section.table) ? previous : [...previous, section.table]);
+    choose(row); setQuery('');
     setMessage('New draft. Add content and save.');
   }
   function persist(next) {
@@ -310,15 +344,24 @@ export default function AdminContentManagement() {
         const row = rows.find(item => item.id === selected);
         if (!row) throw new Error('Choose a record first.');
         const nextFields = { ...fields };
+        if (orderChanged) nextFields.displayOrder = row.fields.displayOrder;
         if (blocksChanged && blocks) nextFields.jsonAttachement = [{
           filename: 'case-study.json',
           url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)),
         }];
         const uploadedFields = await publishAssets(nextFields, session.access_token);
-        await savePortfolioRecord(section.table, row.id, uploadedFields, session.access_token);
         const next = rows.map(item => item.id === selected ? { ...item, fields: uploadedFields } : item);
+        const shouldPublishOrder = records.some(item => item.fields.displayOrder !== undefined && item.fields.displayOrder !== null && item.fields.displayOrder !== '');
+        if (shouldPublishOrder) {
+          for (const item of next.filter(item => item.table_name === section.table && Number.isFinite(Number(item.fields.displayOrder)))) {
+            await savePortfolioRecord(section.table, item.id, item.fields, session.access_token);
+          }
+        } else {
+          await savePortfolioRecord(section.table, row.id, uploadedFields, session.access_token);
+        }
         persist(next);
         setFields(uploadedFields);
+        setOrderChangedTables(previous => previous.filter(table => table !== section.table));
         setMessage('Published. The live site now has these changes.');
       }
     } catch (error) {
@@ -353,7 +396,8 @@ export default function AdminContentManagement() {
       catch (_) { setMessage('Could not save this draft. Browser storage may be full.'); }
       return;
     }
-    const updated = { ...fields };
+    const currentRow = rows.find(row => row.id === selected);
+    const updated = { ...fields, ...(orderChanged && currentRow ? { displayOrder: currentRow.fields.displayOrder } : {}) };
     if (blocksChanged && blocks) updated.jsonAttachement = [{ filename: 'case-study.json',
       url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)) }];
     const next = rows.map(row => row.id === selected ? { ...row, fields: updated } : row);
@@ -428,9 +472,17 @@ export default function AdminContentManagement() {
                 onClick={() => setAboutPanel(item)}>{item}</button>)}
             </nav> : section.table && <>
               <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
-                {!section.category && <button onClick={addRecord}>+ Add new</button>}</div>
-              <div className="admin-records">{shown.map(row => <button key={row.id} className={selected === row.id ? 'active' : ''}
-                onClick={() => choose(row)}>{titleOf(row)}</button>)}</div>
+                {!section.category && <button onClick={addRecord}>+ Add new</button>}
+                {!query && !section.category && <span className="admin-sort-hint">Drag rows to reorder</span>}</div>
+              <div className="admin-records">{shown.map(row => <div key={row.id} className="admin-record-item"
+                draggable={!query && !section.category} onDragStart={event => { setDraggedRecord(row.id); event.dataTransfer.effectAllowed = 'move'; }}
+                onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); reorderRecord(draggedRecord, row.id); setDraggedRecord(null); }}
+                onDragEnd={() => setDraggedRecord(null)}>
+                <button type="button" className={selected === row.id ? 'active' : ''} onClick={() => choose(row)}>
+                  {!query && !section.category && <span className="admin-record-grip" aria-hidden="true">⠿</span>}
+                  <span className="admin-record-title">{titleOf(row)}</span>
+                </button>
+              </div>)}</div>
             </>}
           </aside>
           <div className="admin-detail-column">
@@ -481,6 +533,7 @@ export default function AdminContentManagement() {
           <div className="admin-actions"><Button className="admin-save" variant="secondary" onClick={save}>Save draft</Button>
             <Button className="admin-publish" variant="primary" onClick={publish} disabled={publishBusy || !session}>{publishBusy ? 'Publishing…' : 'Publish changes'}</Button>
             {selected && !section.category && <button onClick={remove}>Remove record</button>}</div>
+          {orderChanged && <p className="admin-order-note" role="status">Order changed. Save draft or publish to apply it.</p>}
           </> : <p>Select a record to edit its content.</p>}
           </div>
         </div>

@@ -23,6 +23,15 @@ function SiteNavbar() {
   return pathname.toLowerCase() === '/admincontentmanagement' ? null : <Navbar />;
 }
 
+function sortPortfolioRecords(records, fallback) {
+  return [...records].sort((a, b) => {
+    const aOrder = Number(a.fields?.displayOrder);
+    const bOrder = Number(b.fields?.displayOrder);
+    if (Number.isFinite(aOrder) && Number.isFinite(bOrder)) return aOrder - bOrder;
+    return fallback(a, b);
+  });
+}
+
 
 
 var vistorBasicData;
@@ -50,7 +59,8 @@ function App() {
     var base = createLocalDraftSource() || (usesSupabase ? createSupabaseSource() : createSnapshotSource());
     
     const getRecords = async () =>{
-      const records = await base('Projects List').select({maxRecords: 100,sort:[{field: "project_Id"}]}).firstPage();  
+      const records = sortPortfolioRecords(await base('Projects List').select({maxRecords: 100,sort:[{field: "project_Id"}]}).firstPage(),
+        (a, b) => String(a.fields.project_Id ?? '').localeCompare(String(b.fields.project_Id ?? ''), undefined, { numeric: true }));
       projects = await records.reduce( function (r, a) {
           r[a.fields.projectGroupName] = r[a.fields.projectGroupName] || [];
           tagArray = a.fields.Project_Tags.split(",");
@@ -70,7 +80,8 @@ function App() {
     }
 
     const getProjectsDetailsRecords = async () =>{
-      const records = await base('Projects List').select({maxRecords: 100,sort:[{field: "project_Id"}]}).firstPage(); 
+      const records = sortPortfolioRecords(await base('Projects List').select({maxRecords: 100,sort:[{field: "project_Id"}]}).firstPage(),
+        (a, b) => String(a.fields.project_Id ?? '').localeCompare(String(b.fields.project_Id ?? ''), undefined, { numeric: true }));
       for(var i=0;i<=records.length-1;i++){
 
         const dataUrl = records[i].fields.jsonAttachement?.[0]?.url;
@@ -91,7 +102,8 @@ function App() {
     }
 
     const getWritingRecords = async () =>{
-      const records = await base('Writing List').select({maxRecords: 100,sort:[{field: "writing_ID"}]}).firstPage();  
+      const records = sortPortfolioRecords(await base('Writing List').select({maxRecords: 100,sort:[{field: "writing_ID"}]}).firstPage(),
+        (a, b) => String(a.fields.writing_ID ?? '').localeCompare(String(b.fields.writing_ID ?? ''), undefined, { numeric: true }));
 
       for(var i=0;i<=records.length-1;i++){
 
@@ -133,7 +145,8 @@ function App() {
 
     const getDesignLibrary = async()=>{
 
-      const records = await base('DesignLibraryData').select({maxRecords: 100}).firstPage();
+      const records = sortPortfolioRecords(await base('DesignLibraryData').select({maxRecords: 100}).firstPage(),
+        (a, b) => (Number.parseFloat(String(a.fields.Category || '').split('. ')[0]) || 0) - (Number.parseFloat(String(b.fields.Category || '').split('. ')[0]) || 0));
 
           const groupBy = (array, key) => {
 
@@ -155,25 +168,31 @@ function App() {
 
         let sortable = [];
 for (var item in groupedObj) {
-    sortable.push({"catergory":item,"order": item.split(". ")[0] ,"Items":groupedObj[item]});
+    sortable.push({"catergory":item,"order": item.split(". ")[0],
+      "displayOrder": groupedObj[item][0]?.displayOrder, "Items":groupedObj[item]});
 }
 
 
   
 
-        var designLibraryDataArray = sortable.sort((a, b) =>  a.order-b.order);
+        var designLibraryDataArray = sortable.sort((a, b) => {
+          const aOrder = Number(a.displayOrder), bOrder = Number(b.displayOrder);
+          return Number.isFinite(aOrder) && Number.isFinite(bOrder) ? aOrder - bOrder : a.order - b.order;
+        });
         setDesignLibraryData(designLibraryDataArray);      
     }
 
     const getLittleThings = async()=>{
-      const littleThingsData = await base('Little Details').select({maxRecords: 100,sort:[{field: "Name"}]}).firstPage();  
+      const littleThingsData = sortPortfolioRecords(await base('Little Details').select({maxRecords: 100,sort:[{field: "Name"}]}).firstPage(),
+        (a, b) => String(a.fields.Name ?? '').localeCompare(String(b.fields.Name ?? '')));
       setLittleThingsData(littleThingsData);
       console.log()
     }
 
     const getAllAttachements = async () => {
       try {
-        const records = await base('All-Attachments').select({maxRecords: 100, sort: [{field: "project_Id"}]}).firstPage();
+        const records = sortPortfolioRecords(await base('All-Attachments').select({maxRecords: 100, sort: [{field: "project_Id"}]}).firstPage(),
+          (a, b) => String(a.fields.project_Id ?? '').localeCompare(String(b.fields.project_Id ?? ''), undefined, { numeric: true }));
         setAllAttachments(records);
         setAttachmentsStatus("ready");
       } catch (error) {
@@ -181,7 +200,8 @@ for (var item in groupedObj) {
       }
     };
     const getToolsFamiliar = async()=>{
-      const allToolsRecords = await base('Tools').select({maxRecords: 100,sort:[{field:"orderID"}]}).firstPage(); 
+      const allToolsRecords = sortPortfolioRecords(await base('Tools').select({maxRecords: 100,sort:[{field:"orderID"}]}).firstPage(),
+        (a, b) => String(a.fields.orderID ?? '').localeCompare(String(b.fields.orderID ?? ''), undefined, { numeric: true }));
       setAllTools(allToolsRecords);
     }
 
