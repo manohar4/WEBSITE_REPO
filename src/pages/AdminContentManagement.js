@@ -13,6 +13,7 @@ import {
   finishGitHubOAuth, signInAdmin, signOutAdmin, startGitHubOAuth, supabaseAdminConfigured, publishAssets, readSitePage,
 } from '../helper/supabaseAdmin';
 import './AdminContentManagement.css';
+import LibraryTree from './LibraryTree';
 
 const draftKey = 'portfolio-content-draft-v1';
 const sections = [
@@ -277,6 +278,20 @@ export default function AdminContentManagement() {
   }, [selected, sectionIndex]);
 
   function choose(row) { setSelected(row.id); setFields({ ...row.fields }); setMessage(''); }
+  const library = section.table === 'DesignLibraryData';
+  function arrangeLibrary(ordered) {
+    const byId = new Map(ordered.map(row => [row.id, row]));
+    const current = records.find(row => row.id === selected);
+    const moved = byId.get(selected);
+    if (current && moved) {
+      setFields(previous => ({
+        ...previous, displayOrder: moved.fields.displayOrder,
+        Category: previous.Category === current.fields.Category ? moved.fields.Category : previous.Category
+      }));
+    }
+    setRows(previous => previous.map(row => row.table_name === section.table ? byId.get(row.id) || row : row));
+    setOrderChangedTables(previous => previous.includes(section.table) ? previous : [...previous, section.table]);
+  }
   function reorderRecord(fromId, toId) {
     if (!fromId || !toId || fromId === toId || query || section.category) return;
     const ordered = [...records];
@@ -305,6 +320,7 @@ export default function AdminContentManagement() {
     const template = records[0];
     const fresh = Object.fromEntries(Object.entries(template?.fields || {}).map(([key, value]) =>
       [key, Array.isArray(value) ? [] : typeof value === 'boolean' ? false : '']));
+    if (library) fresh.Category = records.find(row => row.id === selected)?.fields.Category || '';
     if (section.category) fresh.Category = section.category;
     if (section.table === 'Projects List') {
       fresh.project_Id = String(Math.max(0, ...records.map(row => Number(row.fields.project_Id) || 0)) + 1);
@@ -473,7 +489,9 @@ export default function AdminContentManagement() {
             </nav> : section.table && <>
               <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
                 {!section.category && <button onClick={addRecord}>+ Add new</button>}
-                {!query && !section.category && <span className="admin-sort-hint">Drag rows to reorder</span>}</div>
+                {!query && !section.category && !library && <span className="admin-sort-hint">Drag rows to reorder</span>}</div>
+              {library ? <LibraryTree records={records} selected={selected} choose={choose} title={titleOf}
+                query={query} onMove={arrangeLibrary} busy={publishBusy} /> :
               <div className="admin-records">{shown.map(row => <div key={row.id} className="admin-record-item"
                 draggable={!query && !section.category} onDragStart={event => { setDraggedRecord(row.id); event.dataTransfer.effectAllowed = 'move'; }}
                 onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); reorderRecord(draggedRecord, row.id); setDraggedRecord(null); }}
@@ -482,7 +500,7 @@ export default function AdminContentManagement() {
                   {!query && !section.category && <span className="admin-record-grip" aria-hidden="true">⠿</span>}
                   <span className="admin-record-title">{titleOf(row)}</span>
                 </button>
-              </div>)}</div>
+              </div>)}</div>}
             </>}
           </aside>
           <div className="admin-detail-column">

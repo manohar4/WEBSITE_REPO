@@ -1,0 +1,13 @@
+.content-admin .admin-record-column .library-tree { display:block; overflow:auto; padding-right:.35rem; }
+.library-group { margin-bottom:.4rem; }
+.library-line { display:flex; align-items:center; gap:.12rem; border-radius:8px; }
+.library-line.parent { background:rgba(128,128,128,.09); }
+.library-line.child { margin-left:.85rem; padding-left:.2rem; border-left:1px solid rgba(128,128,128,.24); }
+.content-admin .library-tree .library-line button { flex:1; width:auto; min-width:0; max-width:none; padding:.5rem .3rem !important; }
+.content-admin .library-tree .library-line .library-grip { flex:0 0 26px; cursor:grab; font-size:1.1rem; text-align:center; opacity:.6; }
+.content-admin .library-tree .library-grip:disabled { cursor:default; opacity:.25; }
+.library-line .library-label { display:flex; align-items:center; gap:.3rem; font-weight:600; }
+.library-label span { flex:1; white-space:normal; overflow-wrap:anywhere; }
+.library-label small { padding:.08rem .4rem; background:rgba(128,128,128,.15); border-radius:1rem; }
+.library-line.destination, .library-line button:focus-visible { outline:2px solid #ed7841; outline-offset:-2px; }
+#library-help { font-size:.75rem; opacity:.78; line-height:1.4; }

@@ -36,34 +36,6 @@
     }
   }
 
-.tabButton{
-    border: 0;
-    color: var(--text-color4);
-    display: flex;
-    align-items: center;
-    height: 2rem;
-    padding: 0.5rem 1rem;
-    border-radius: 4rem;
-    border: 1px solid var(--bg-color3);
-    background-color: var(--bg-color1);
-}
-.tabButton:hover{
-    background-color: var(--bg-color3);
-}
-
-.tabButton-active {
-    border: 0;
-    color: var(--text-color1);
-    display: flex;
-    align-items: center;
-    height: 2rem;
-    padding: 0.5rem 1rem;
-    border-radius:4px;
-    background-color: var(--bg-color3);
-    border: 1px solid var(--text-color1);
-    border-radius: 4rem;
-} 
-
 .myFav{
     font-size:12px;
     background-color: #ff7744f0;
@@ -76,4 +48,42 @@
 
 .HeaderFixed::-webkit-scrollbar {
     display: none;        /* width of the entire scrollbar */
+}
+
+.DesignLibrary .col { flex:1; min-width:0; }
+.DesignLibrary .row { width:100%; min-width:0; }
+.DesignLibrary .bookmark-scroll {
+    --panel-height: min(72vh, 760px);
+    --panel-height: min(72dvh, 760px);
+    max-height:var(--panel-height);
+    overflow-y:auto;
+    border-radius:1rem;
+    background:var(--bg-color7);
+    scroll-padding-top:4rem;
+}
+.bookmark-scroll > section:last-child { min-height:var(--panel-height); }
+.bookmark-scroll h2 {
+    position:sticky;
+    top:0;
+    z-index:1;
+    padding:1rem 1.4rem;
+    margin:0;
+    font-size:1.15rem;
+    line-height:1.4;
+    color:var(--text-color0);
+    background:var(--bg-color2);
+    border-bottom:1px solid var(--bg-color7);
+}
+.bookmark-scroll .grid { padding:.7rem 1rem 1.25rem; }
+.bookmark-scroll .cardLib { text-decoration:none; min-width:0; height:auto; min-height:5rem; }
+.bookmark-scroll .cardLib img { width:4.2rem; height:4.2rem; object-fit:contain; border-radius:.3rem; }
+.bookmark-scroll .library-copy { min-width:0; flex:1; }
+.bookmark-scroll h4.ItemName { color:var(--text-color0); }
+.bookmark-scroll .myFav { font-size:10px; }
+.bookmark-scroll p.ItemName { font-size:12px; }
+.bookmark-scroll a:focus-visible { outline:2px solid #ff7744; border-radius:.5rem; }
+@media (max-width:600px) {
+    .bookmark-scroll .grid { padding-inline:.6rem; }
+    .bookmark-scroll h2 { padding-inline:1rem; }
+    .bookmark-scroll .cardLib img { width:3.25rem; height:3.25rem; }
 }
