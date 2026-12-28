@@ -52,3 +52,53 @@
   .msgSuccess{
     display: none;
   }
+/* The dialog owns the viewport. Keep the embedded form in normal flow. */
+.say-hi-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(36rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-top: 4px solid #ff7744;
+  border-radius: 1rem;
+  background: var(--bg-color2);
+  color: var(--text-color0);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 60px #0004;
+}
+.say-hi-dialog::backdrop { background: #0008; backdrop-filter: blur(5px); }
+.say-hi-dialog .popup-box, .say-hi-dialog .box {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.say-hi-dialog .msgform { padding: clamp(1rem, 5vw, 2rem); }
+.say-hi-dialog .msgform h1 { padding-right: 2.5rem; line-height: 1.2; }
+.say-hi-dialog .say-hi-close {
+  position: sticky;
+  top: .6rem;
+  float: right;
+  margin: .6rem .6rem 0 -3.1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  z-index: 1;
+  background: var(--bg-color2);
+  color: inherit;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.say-hi-dialog input, .say-hi-dialog textarea { min-width: 0; font-size: 1rem; }
+.say-hi-dialog .backButton { flex: none; }

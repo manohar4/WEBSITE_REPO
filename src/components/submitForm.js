@@ -1,5 +1,5 @@
 import React from 'react'
-import { useState,useEffect } from 'react'
+import { useState } from 'react'
 import '../App.css'
 import '../css/submitForm.css'
 import MsgDelivered from'../assets/messageDelivered.png';
@@ -12,21 +12,12 @@ const SubmitFrom = (props)=>{
        message:""
    })
   const [emailOpened, setEmailOpened] = useState(false);
-   useEffect(()=>{
-
-    if(window.innerWidth<1024){
-        document.getElementsByClassName('popup-box')[0].style.alignItems='flex-start';
-    }
-   });
-
-
-
     const onHandleSubmit=(e)=>{
 
         e.preventDefault();
 
         if(form.message === "" || form.name === "" ){
-            return alert("Plese fill the form");
+            return alert("Please enter a name and a message.");
         }
 
         const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
@@ -47,7 +38,7 @@ const SubmitFrom = (props)=>{
     const onAnonymous=(e)=>{
 
         if(e.target.checked === true){
-            setFrom({...form,name:"Annoymous"});
+            setFrom({...form,name:"Anonymous"});
             document.getElementById("senderName").disabled = true;
         }
         else{
@@ -83,9 +74,9 @@ const SubmitFrom = (props)=>{
 
                         <div style={{display:"flex", flexDirection:"column",margin:"2rem 0rem"}}>
                                 <p style={{marginBottom:"0.4rem"}}>Name</p>
-                                <input id='senderName' name='name' autoComplete="new-password" onChange={onInputChange} value={form.name}></input>
+                                <input aria-label='Name' id='senderName' name='name' autoComplete="new-password" onChange={onInputChange} value={form.name}></input>
                                 <div style={{display:"flex",justifyContent:"flex-start",alignItems:"center",gap:"0.5rem"}}>
-                                    <input style={{height:"2rem"}} type="checkbox" onClick={onAnonymous}/>
+                                    <input style={{height:"2rem"}} aria-label="Be anonymous" type="checkbox" onClick={onAnonymous}/>
                                     <p>Be Anonymous</p>
                                 </div>
                                 
@@ -94,9 +85,9 @@ const SubmitFrom = (props)=>{
 
                         <div style={{display:"flex", flexDirection:"column"}}>
                                 <p style={{marginBottom:"0.4rem"}}>Type your message here...</p>
-                                <textarea  data-emoji-input="unicode" rows="4" id='senderMsg'  name='message' autoComplete="new-password" onChange={onInputChange} value={form.message}></textarea>
+                                <textarea  data-emoji-input="unicode" rows="4" aria-label='Message' id='senderMsg'  name='message' autoComplete="new-password" onChange={onInputChange} value={form.message}></textarea>
                                 
-                                <div style={{width:"20px",margin:"0.5rem 0rem",display:"flex"}}>
+                                <div style={{flexWrap:"wrap",margin:"0.5rem 0rem",display:"flex"}}>
                                     <button className='backButton' style={{border:"none"}} onClick={onEmojiHi}>
                                             <span style={{fontSize:"24px"}} role="img">
                                                     {String.fromCodePoint(0x1F44B) }
