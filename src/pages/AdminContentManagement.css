@@ -251,3 +251,22 @@
   }
   .admin-editor-master-detail .admin-record-item { max-width: 240px; }
 }
+
+.content-admin .admin-topbar {
+  height: auto;
+  min-height: 68px;
+  padding-block: .6rem;
+}
+.admin-header-actions { margin-inline-start: auto; }
+.admin-header-actions button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+@media (max-width: 760px) {
+  .admin-header-actions {
+    order: 1;
+    width: 100%;
+    margin-inline-start: 0;
+    flex-wrap: wrap;
+  }
+}

@@ -160,9 +160,31 @@ function PageImage({ value, onChange }) {
   </div>;
 }
 
+const pageDraftKey = 'portfolio-admin-page-drafts-v1';
+
+function readPageDrafts() {
+  try { return JSON.parse(localStorage.getItem(pageDraftKey)) || {}; }
+  catch (_) { return {}; }
+}
+
+function comparable(value) {
+  return JSON.stringify(value, (_, item) => {
+    if (!item || Array.isArray(item) || typeof item !== 'object') return item;
+    return Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]]));
+  });
+}
+
+function sameContent(a, b) {
+  return comparable(a) === comparable(b);
+}
+
 export default function AdminContentManagement() {
   const [rows, setRows] = useState(() => readRows() || snapshot);
+  const [savedRows, setSavedRows] = useState(rows);
+  const [liveRows, setLiveRows] = useState(null);
   const [pageContent, setPageContent] = useState(readPageContent);
+  const [pageDrafts, setPageDrafts] = useState(readPageDrafts);
+  const [livePages, setLivePages] = useState(null);
   const [sectionIndex, setSectionIndex] = useState(0);
   const [selected, setSelected] = useState(null);
   const [fields, setFields] = useState({});
@@ -217,12 +239,16 @@ export default function AdminContentManagement() {
           JSON.stringify(row.fields) !== JSON.stringify(original.fields);
         if (isLocalChange) live.set(key, row);
       });
-      setRows([...live.values()]);
+      const merged = [...live.values()];
+      setLiveRows(groups.flat());
+      setRows(merged);
+      setSavedRows(merged);
       const remotePages = { ...readPageContent() };
       if (results[tables.length]) remotePages.home = results[tables.length];
       if (results[tables.length + 1]) remotePages.about = results[tables.length + 1];
       savePageContent(remotePages);
       setPageContent(remotePages);
+      setLivePages({ home: results[tables.length], about: results[tables.length + 1] });
     }).catch(error => {
       if (active) setMessage(`Could not refresh content from Supabase. ${error.message}`);
     });
@@ -246,18 +272,6 @@ export default function AdminContentManagement() {
       .catch(error => setMessage(error.message || 'GitHub sign-in failed.'))
       .finally(() => setAuthBusy(false));
   }, [isOAuthCallback]);
-
-  useEffect(() => {
-    if (!usesSupabase || readRows()) return;
-    let active = true;
-    const source = createSupabaseSource();
-    const tables = [...new Set(sections.map(item => item.table).filter(Boolean))];
-    Promise.all(tables.map(async table => (await source(table).select().firstPage())
-      .map(row => ({ table_name: table, ...row })))).then(groups => {
-      if (active) setRows(groups.flat());
-    }).catch(() => { if (active) setMessage('Live content could not be loaded. Showing the bundled content.'); });
-    return () => { active = false; };
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -340,46 +354,62 @@ export default function AdminContentManagement() {
     setMessage('New draft. Add content and save.');
   }
   function persist(next) {
-    try { localStorage.setItem(draftKey, JSON.stringify(next)); setRows(next); return true; }
+    try { localStorage.setItem(draftKey, JSON.stringify(next)); setRows(next); setSavedRows(next); return true; }
     catch (_) { setMessage('Could not save. Browser storage may be full.'); return false; }
   }
+  const currentRow = records.find(row => row.id === selected);
+  const savedPage = pageDrafts[section.page] ?? pageContent[section.page] ?? {};
+  const editedPage = { ...savedPage, ...fields };
+  const editedRow = currentRow ? { ...fields, ...(orderChanged ? { displayOrder: currentRow.fields.displayOrder } : {}) } : null;
+  if (editedRow && blocksChanged && blocks) editedRow.jsonAttachement = [{
+    filename: 'case-study.json',
+    url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)),
+  }];
+  const editedRows = editedRow ? rows.map(row => row === currentRow ? { ...row, fields: editedRow } : row) : rows;
+  const rowsToCheck = editedRows.filter(row => row.table_name === section.table &&
+    (row.id === selected || row.fields.displayOrder != null));
+  const changedRows = baseline => {
+    const byId = new Map(baseline.filter(row => row.table_name === section.table).map(row => [row.id, row.fields]));
+    return rowsToCheck.filter(row => !sameContent(byId.get(row.id), row.fields));
+  };
+  const pendingRows = liveRows ? changedRows(liveRows) : [];
+  const canSave = !publishBusy && (section.page ? !sameContent(editedPage, savedPage) : changedRows(savedRows).length > 0);
+  const canPublish = Boolean(session?.access_token && !publishBusy && (section.page
+    ? livePages && !sameContent(editedPage, livePages[section.page] ?? pageContent[section.page] ?? {})
+    : pendingRows.length > 0));
+
   async function publish() {
-    if (!session?.access_token) { setMessage('Sign in with your portfolio owner account before publishing.'); return; }
+    if (!canPublish) return;
     setPublishBusy(true);
     setMessage('');
     try {
       if (section.page) {
-        const pageFieldsToPublish = { ...pageContent[section.page], ...fields };
-        const nextPage = { ...pageContent, [section.page]: pageFieldsToPublish };
-        const uploaded = await publishAssets(pageFieldsToPublish, session.access_token);
+        const uploaded = await publishAssets(editedPage, session.access_token);
         await saveSitePage(section.page, uploaded, session.access_token);
+        setLivePages(previous => ({ ...previous, [section.page]: uploaded }));
+        const nextPage = { ...pageContent, [section.page]: uploaded };
         savePageContent(nextPage);
         setPageContent(nextPage);
-        setMessage('Published. The live site now has this page content.');
+        const nextDrafts = { ...pageDrafts };
+        delete nextDrafts[section.page];
+        localStorage.setItem(pageDraftKey, JSON.stringify(nextDrafts));
+        setPageDrafts(nextDrafts);
+        setFields({});
       } else {
-        const row = rows.find(item => item.id === selected);
-        if (!row) throw new Error('Choose a record first.');
-        const nextFields = { ...fields };
-        if (orderChanged) nextFields.displayOrder = row.fields.displayOrder;
-        if (blocksChanged && blocks) nextFields.jsonAttachement = [{
-          filename: 'case-study.json',
-          url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)),
-        }];
-        const uploadedFields = await publishAssets(nextFields, session.access_token);
-        const next = rows.map(item => item.id === selected ? { ...item, fields: uploadedFields } : item);
-        const shouldPublishOrder = records.some(item => item.fields.displayOrder !== undefined && item.fields.displayOrder !== null && item.fields.displayOrder !== '');
-        if (shouldPublishOrder) {
-          for (const item of next.filter(item => item.table_name === section.table && Number.isFinite(Number(item.fields.displayOrder)))) {
-            await savePortfolioRecord(section.table, item.id, item.fields, session.access_token);
-          }
-        } else {
-          await savePortfolioRecord(section.table, row.id, uploadedFields, session.access_token);
+        const published = new Map();
+        for (const row of pendingRows) {
+          const uploaded = await publishAssets(row.fields, session.access_token);
+          await savePortfolioRecord(section.table, row.id, uploaded, session.access_token);
+          const saved = { ...row, fields: uploaded };
+          published.set(row.id, saved);
+          setLiveRows(previous => [...previous.filter(item => item.table_name !== row.table_name || item.id !== row.id), saved]);
         }
-        persist(next);
-        setFields(uploadedFields);
+        persist(editedRows.map(row => row.table_name === section.table ? published.get(row.id) || row : row));
+        if (published.has(selected)) setFields(published.get(selected).fields);
+        setBlocksChanged(false);
         setOrderChangedTables(previous => previous.filter(table => table !== section.table));
-        setMessage('Published. The live site now has these changes.');
       }
+      setMessage('Published. The live site now has these changes.');
     } catch (error) {
       setMessage('Publish failed. ' + (error.message || 'Check Supabase login, table policies and the portfolio-media bucket.'));
     } finally { setPublishBusy(false); }
@@ -406,18 +436,20 @@ export default function AdminContentManagement() {
     signOutAdmin(); setSession(null); setMessage('Signed out.');
   }
   function save() {
+    if (!canSave) return;
     if (section.page) {
-      const next = { ...pageContent, [section.page]: { ...pageContent[section.page], ...fields } };
-      try { savePageContent(next); setPageContent(next); setMessage('Draft saved in this browser.'); }
-      catch (_) { setMessage('Could not save this draft. Browser storage may be full.'); }
-      return;
+      const nextDrafts = { ...pageDrafts, [section.page]: editedPage };
+      try {
+        localStorage.setItem(pageDraftKey, JSON.stringify(nextDrafts));
+        setPageDrafts(nextDrafts);
+        setFields({});
+        setMessage('Draft saved in this browser.');
+      } catch (_) { setMessage('Could not save this draft. Browser storage may be full.'); }
+    } else if (persist(editedRows)) {
+      if (editedRow) setFields(editedRow);
+      setBlocksChanged(false);
+      setMessage('Draft saved in this browser.');
     }
-    const currentRow = rows.find(row => row.id === selected);
-    const updated = { ...fields, ...(orderChanged && currentRow ? { displayOrder: currentRow.fields.displayOrder } : {}) };
-    if (blocksChanged && blocks) updated.jsonAttachement = [{ filename: 'case-study.json',
-      url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)) }];
-    const next = rows.map(row => row.id === selected ? { ...row, fields: updated } : row);
-    if (persist(next)) { setFields(updated); setMessage('Draft saved in this browser.'); }
   }
   function remove() {
     if (!window.confirm('Remove this record from the local draft?')) return;
@@ -438,7 +470,7 @@ export default function AdminContentManagement() {
   const visibleSpecs = isAboutEditor
     ? specs.filter(([key]) => aboutPanel === 'Introduction' ? ['intro', 'avatar'].includes(key) : ['bio', 'location', 'map'].includes(key))
     : specs;
-  const values = section.page ? { ...defaults[section.page], ...pageContent[section.page], ...fields } : fields;
+  const values = section.page ? { ...defaults[section.page], ...editedPage } : fields;
   if (!session) return <main className="content-admin admin-login-page">
     <header className="admin-login-brand"><span className="admin-mark">M</span><span>Portfolio</span></header>
     <Card as="section" className="admin-auth admin-login-card">
@@ -460,6 +492,10 @@ export default function AdminContentManagement() {
   return <main className="content-admin">
     <header className="admin-topbar">
       <a className="admin-brand" href="/AdminContentManagement"><span className="admin-mark">M</span><span>Portfolio</span></a>
+      <div className="admin-header-actions" role="group" aria-label="Content actions">
+        <Button className="admin-save" variant="secondary" onClick={save} disabled={!canSave}>Save draft</Button>
+        <Button className="admin-publish" variant="primary" onClick={publish} disabled={!canPublish}>{publishBusy ? 'Publishing…' : 'Publish changes'}</Button>
+      </div>
       <div><a className="admin-site-link" href="/" target="_blank" rel="noreferrer" aria-label="Open website">↗</a>
         <Button className="admin-user" variant="ghost" title={session.user.email} onClick={handleSignOut}>{session.user.email} · Sign out</Button></div>
     </header>
@@ -548,9 +584,7 @@ export default function AdminContentManagement() {
             <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'p', elementData: '' }]); setBlocksChanged(true); }}>+ Add text section</button>
             <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'img', elementData: '' }]); setBlocksChanged(true); }}>+ Add image section</button>
           </div>}
-          <div className="admin-actions"><Button className="admin-save" variant="secondary" onClick={save}>Save draft</Button>
-            <Button className="admin-publish" variant="primary" onClick={publish} disabled={publishBusy || !session}>{publishBusy ? 'Publishing…' : 'Publish changes'}</Button>
-            {selected && !section.category && <button onClick={remove}>Remove record</button>}</div>
+          {selected && !section.category && <div className="admin-actions"><button onClick={remove}>Remove record</button></div>}
           {orderChanged && <p className="admin-order-note" role="status">Order changed. Save draft or publish to apply it.</p>}
           </> : <p>Select a record to edit its content.</p>}
           </div>
