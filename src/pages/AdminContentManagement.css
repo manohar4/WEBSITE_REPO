@@ -534,3 +534,23 @@
   border-radius: 50%;
   background: #ff7040;
 }
+
+.admin-image-url { min-width: 0; }
+.admin-image-url summary {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-height: 32px;
+  list-style: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-color1, inherit);
+}
+.admin-image-url summary::-webkit-details-marker { display: none; }
+.admin-image-url summary:hover,
+.admin-image-url[open] summary { background: var(--admin-subtle); }
+.admin-image-url summary:focus-visible {
+  outline: 2px solid #ff7040;
+  outline-offset: 2px;
+}
+.admin-image-url input { margin-top: .35rem; }

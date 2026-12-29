@@ -101,6 +101,17 @@ function AddButton({ label, onClick, disabled, icon: ContextIcon }) {
     {ContextIcon && <ContextIcon aria-hidden="true" />}
   </button>;
 }
+function ImageUrlField({ value, onChange, label, initiallyOpen = false }) {
+  const [open, setOpen] = useState(initiallyOpen);
+  return <details className="admin-image-url" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary title="Edit image URL" aria-label={label}>
+      <FiLink aria-hidden="true" />
+    </summary>
+    <input aria-label={label} placeholder="Paste image URL" value={value?.startsWith('data:') ? '' : value || ''}
+      onChange={event => onChange(event.target.value)} />
+  </details>;
+}
+
 function ImageEditor({ value = [], onChange, single = false }) {
   const images = Array.isArray(value) ? value : [];
   const dragIndex = useRef(null);
@@ -174,8 +185,6 @@ function ImageEditor({ value = [], onChange, single = false }) {
         <button type="button" className="admin-media-delete" aria-label={`Delete image ${index + 1}`}
           onClick={() => onChange(images.filter((_, i) => i !== index))}>×</button>
       </div>
-      <input aria-label={`Image ${index + 1} URL`} placeholder="Paste image URL" value={image?.url?.startsWith('data:') ? '' : image?.url || ''}
-        onChange={event => replace(index, event.target.value)} />
       <div className="admin-media-tools">
         <label className="admin-upload">Replace<input type="file" accept="image/*" onChange={event => upload(event, index)} /></label>
         {!single && <div className="admin-media-order">
@@ -185,6 +194,8 @@ function ImageEditor({ value = [], onChange, single = false }) {
             onClick={() => move(index, index + 1)}>→</button>
         </div>}
       </div>
+      <ImageUrlField label={`Edit image ${index + 1} URL`} value={image?.url}
+        onChange={url => replace(index, url)} initiallyOpen={!image?.url} />
     </article>)}
     {(!single || !images.length) && <div className="admin-media-add">
       <label className="admin-upload admin-media-add-upload" title="Upload an image">
@@ -208,9 +219,8 @@ function PageImage({ value, onChange }) {
       <div className="admin-media-preview">{value ? <img src={value} alt="Content preview" /> : <span>No image selected</span>}
         {value && <button type="button" className="admin-media-delete" aria-label="Delete image" onClick={() => onChange('')}>×</button>}
       </div>
-      <input aria-label="Image URL" placeholder="Paste image URL" value={value?.startsWith('data:') ? '' : value || ''}
-        onChange={event => onChange(event.target.value)} />
       <label className="admin-upload">{value ? 'Replace image' : 'Upload image'}<input type="file" accept="image/*" onChange={upload} /></label>
+      <ImageUrlField label="Edit image URL" value={value} onChange={onChange} />
     </div>
   </div>;
 }
