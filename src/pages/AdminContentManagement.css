@@ -299,3 +299,112 @@
 .admin-upload-plus { width: 1.8rem; height: 1.8rem; color: #ff7040; }
 .admin-media-add-upload:focus-within { outline: 2px solid #ff7040; outline-offset: 2px; }
 .library-menu-actions button svg { display: inline-block; vertical-align: middle; }
+
+.content-admin {
+  --admin-panel: color-mix(in srgb, var(--bg-color2) 90%, transparent);
+  --admin-border: color-mix(in srgb, var(--text-color0) 20%, transparent);
+}
+.content-admin .admin-topbar {
+  position: sticky;
+  top: .75rem;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .6rem;
+  min-height: 60px;
+  margin: .75rem 0 1.4rem;
+  padding: .45rem .6rem .45rem .8rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 1.25rem;
+  background: var(--admin-panel);
+  backdrop-filter: blur(20px) saturate(135%);
+  box-shadow: 0 .35rem 1.5rem #0003, inset 0 1px #ffffff14;
+}
+.admin-topbar .admin-brand { white-space: nowrap; }
+.admin-topbar .admin-section-tabs {
+  min-width: 0;
+  margin: 0;
+  padding: .2rem;
+  border: 0;
+  background: transparent;
+  scrollbar-width: thin;
+}
+.content-admin .admin-topbar .admin-section-tabs > button {
+  flex: 0 0 auto;
+  gap: .35rem;
+  min-height: 38px;
+  padding: .4rem .5rem !important;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  font-size: .76rem;
+}
+.content-admin .admin-topbar .admin-section-tabs > button.active {
+  background: color-mix(in srgb, #ff7040 18%, transparent) !important;
+  border-color: #ff704064;
+}
+.content-admin .admin-topbar .admin-header-actions {
+  order: 0;
+  width: auto;
+  margin: 0;
+  gap: .4rem;
+  flex-wrap: nowrap;
+}
+.admin-topbar .admin-header-actions button { white-space: nowrap; font-size: .78rem; min-height: 38px; }
+.admin-account { position: relative; }
+.admin-account summary {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  list-style: none;
+  cursor: pointer;
+  padding: .15rem;
+}
+.admin-account summary::-webkit-details-marker { display: none; }
+.admin-account-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--admin-border);
+  background: color-mix(in srgb, var(--text-color0) 12%, transparent);
+  font-weight: 650;
+}
+.admin-account-panel {
+  position: absolute;
+  inset: calc(100% + .75rem) 0 auto auto;
+  min-width: 11rem;
+  max-width: min(18rem, 80vw);
+  display: grid;
+  gap: .2rem;
+  padding: .45rem;
+  border: 1px solid var(--admin-border);
+  border-radius: .8rem;
+  background: var(--bg-color2);
+  box-shadow: 0 .5rem 1rem #0004;
+}
+.admin-account-email { padding: .35rem; font-size: .78rem; overflow-wrap: anywhere; opacity: .75; }
+.content-admin .admin-account-panel :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem;
+  border-radius: .4rem;
+  color: inherit;
+  font-size: .85rem;
+  text-decoration: none;
+}
+.admin-account summary:focus-visible, .admin-account-panel :is(a, button):focus-visible {
+  outline: 2px solid #ff7040;
+  outline-offset: 2px;
+}
+@media (max-width: 1240px) {
+  .content-admin .admin-topbar { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .admin-topbar .admin-section-tabs { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 520px) {
+  .admin-topbar .admin-brand > span:last-child { display: none; }
+  .admin-topbar .admin-brand .admin-mark { width: 28px; height: 28px; }
+  .admin-topbar .admin-header-actions button { padding-inline: .45rem; }
+}

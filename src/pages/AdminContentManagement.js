@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiHome, FiBriefcase, FiBookOpen, FiUser, FiImage, FiMessageSquare, FiGrid, FiTool, FiHeart, FiPlus, FiLink, FiType } from 'react-icons/fi';
+import { FiHome, FiBriefcase, FiBookOpen, FiUser, FiImage, FiMessageSquare, FiGrid, FiTool, FiHeart, FiPlus, FiLink, FiType, FiChevronDown, FiExternalLink, FiLogOut } from 'react-icons/fi';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import snapshot from '../data/portfolio-snapshot.json';
@@ -592,12 +592,28 @@ export default function AdminContentManagement() {
   return <main className="content-admin">
     <header className="admin-topbar">
       <a className="admin-brand" href="/AdminContentManagement"><span className="admin-mark">M</span><span>Portfolio</span></a>
+    <nav className="admin-section-tabs" role="tablist" aria-label="Content sections">{sections.map((item, index) => {
+        const Icon = sectionIcons[item.name];
+        return <button key={item.name} type="button" role="tab" title={item.name} aria-selected={index === sectionIndex}
+          className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}>
+          <Icon aria-hidden="true" /><span>{item.name === 'About Me' ? 'About' : item.name}</span>
+        </button>;
+      })}</nav>
       <div className="admin-header-actions" role="group" aria-label="Content actions">
         <Button className="admin-save" variant="secondary" onClick={save} disabled={!canSave}>Save draft</Button>
         <Button className="admin-publish" variant="primary" onClick={publish} disabled={!canPublish}>{publishBusy ? 'Publishing…' : 'Publish changes'}</Button>
       </div>
-      <div><a className="admin-site-link" href="/" target="_blank" rel="noreferrer" aria-label="Open website">↗</a>
-        <Button className="admin-user" variant="ghost" title={session.user.email} onClick={handleSignOut}>{session.user.email} · Sign out</Button></div>
+      <details className="admin-account">
+        <summary aria-label="Account menu" title={session.user.email}>
+          <span className="admin-account-avatar" aria-hidden="true">{session.user.email?.[0]?.toUpperCase() || 'M'}</span>
+          <FiChevronDown aria-hidden="true" />
+        </summary>
+        <div className="admin-account-panel">
+          <span className="admin-account-email">{session.user.email}</span>
+          <a href="/" target="_blank" rel="noreferrer"><FiExternalLink aria-hidden="true" /> Open website</a>
+          <button type="button" onClick={handleSignOut}><FiLogOut aria-hidden="true" /> Sign out</button>
+        </div>
+      </details>
     </header>
     {publishingSetup && (!publishingSetup.configured || !publishingSetup.hasRecords || !publishingSetup.hasBucket || publishingSetup.error) &&
       <p role="status" className="admin-notice admin-setup-notice">
@@ -607,13 +623,6 @@ export default function AdminContentManagement() {
           !publishingSetup.hasRecords ? 'No portfolio records are in Supabase yet. Import your existing content before switching the live site to Supabase.' :
           'The portfolio-media bucket is missing. Run the Supabase setup SQL before uploading images.'}
       </p>}
-    <nav className="admin-section-tabs" role="tablist" aria-label="Content sections">{sections.map((item, index) => {
-        const Icon = sectionIcons[item.name];
-        return <button key={item.name} type="button" role="tab" title={item.name} aria-selected={index === sectionIndex}
-          className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}>
-          <Icon aria-hidden="true" /><span>{item.name}</span>
-        </button>;
-      })}</nav>
     <div className="admin-layout">
       <section className={`admin-editor${isMasterDetail ? ' admin-editor-master-detail' : ''}`}>
         <h2>{section.name}</h2>
