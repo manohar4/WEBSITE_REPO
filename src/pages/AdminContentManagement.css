@@ -526,3 +526,11 @@
   .content-admin input:not([type=checkbox]):not([type=file]),
   .content-admin textarea { font-size: 1rem; }
 }
+
+.admin-pending-dot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff7040;
+}

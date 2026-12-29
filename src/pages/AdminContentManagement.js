@@ -229,6 +229,11 @@ function comparable(value) {
   });
 }
 
+function belongsToSection(row, section) {
+  return Boolean(section.table && row.table_name === section.table &&
+    (!section.category || row.fields.Category === section.category));
+}
+
 function sameContent(a, b) {
   return comparable(a) === comparable(b);
 }
@@ -409,10 +414,11 @@ export default function AdminContentManagement() {
       ? { ...row, fields: { ...row.fields, Category: category } } : row));
     setMessage('Category renamed. Save draft or publish to apply it.');
   }
-  function removeLibraryRows(items, label) {
+  function stageRemoval(items, label) {
+    if (publishBusy || !items.length) return;
     if (!window.confirm('Remove ' + label + '? Published items will go away only when you publish changes.')) return;
     const ids = new Set(items.map(row => row.id));
-    setRows(previous => previous.map(row => row.table_name === section.table && ids.has(row.id)
+    setRows(previous => previous.map(row => belongsToSection(row, section) && ids.has(row.id)
       ? { ...row, pendingDelete: true } : row));
     if (ids.has(selected)) { setSelected(null); setFields({}); }
     setMessage('Removal staged. Save draft or publish to apply it.');
@@ -459,8 +465,8 @@ export default function AdminContentManagement() {
     const byId = new Map(baseline.filter(row => row.table_name === section.table).map(row => [row.id, row.fields]));
     return rowsToCheck.filter(row => !sameContent(byId.get(row.id), row.fields));
   };
-  const removals = library ? rows.filter(row => row.table_name === section.table && row.pendingDelete) : [];
-  const savedRemovalIds = new Set(savedRows.filter(row => row.table_name === section.table && row.pendingDelete).map(row => row.id));
+  const removals = rows.filter(row => belongsToSection(row, section) && row.pendingDelete);
+  const savedRemovalIds = new Set(savedRows.filter(row => belongsToSection(row, section) && row.pendingDelete).map(row => row.id));
   const unsavedRemoval = removals.length !== savedRemovalIds.size || removals.some(row => !savedRemovalIds.has(row.id));
   const pendingRows = liveRows ? changedRows(liveRows) : [];
   const canSave = !publishBusy && (section.page ? !sameContent(editedPage, savedPage) : (unsavedRemoval || changedRows(savedRows).length > 0));
@@ -552,15 +558,7 @@ export default function AdminContentManagement() {
     }
   }
   function remove() {
-    if (!window.confirm('Remove this record from the local draft?')) return;
-    const row = rows.find(item => item.id === selected);
-    if (session?.access_token && !String(selected).startsWith('draft-')) {
-      removePortfolioRecord(row.table_name, selected, session.access_token)
-        .then(() => { persist(rows.filter(item => item.id !== selected)); setSelected(null); setMessage('Removed from the live site.'); })
-        .catch(error => setMessage('Delete failed. ' + error.message));
-    } else if (persist(rows.filter(item => item.id !== selected))) {
-      setSelected(null); setMessage('Removed from draft. Publish is required to remove a live record.');
-    }
+    if (currentRow) stageRemoval([currentRow], titleOf(currentRow));
   }
   function updateBlock(index, key, value) {
     setBlocks(previous => previous.map((block, i) => i === index ? { ...block, [key]: value } : block));
@@ -594,9 +592,12 @@ export default function AdminContentManagement() {
       <a className="admin-brand" href="/AdminContentManagement"><span className="admin-mark">M</span><span>Portfolio</span></a>
     <nav className="admin-section-tabs" role="tablist" aria-label="Content sections">{sections.map((item, index) => {
         const Icon = sectionIcons[item.name];
+        const hasRemoval = rows.some(row => row.pendingDelete && belongsToSection(row, item));
         return <button key={item.name} type="button" role="tab" title={item.name} aria-selected={index === sectionIndex}
-          className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}>
+          className={index === sectionIndex ? 'active' : ''} onClick={() => changeSection(index)}
+          aria-label={hasRemoval ? item.name + ', pending removals' : item.name}>
           <Icon aria-hidden="true" /><span>{item.name === 'About Me' ? 'About' : item.name}</span>
+          {hasRemoval && <span className="admin-pending-dot" aria-hidden="true" />}
         </button>;
       })}</nav>
       <div className="admin-header-actions" role="group" aria-label="Content actions">
@@ -635,17 +636,17 @@ export default function AdminContentManagement() {
               <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
                 {!section.category && <AddButton label={library ? 'Add category' : 'Add record'} onClick={library ? addLibraryCategory : addRecord} disabled={publishBusy} />}
                 {!query && !section.category && !library && <span className="admin-sort-hint">Drag rows to reorder</span>}</div>
-              {library && removals.length > 0 && <div className="admin-record-picker">
+              {removals.length > 0 && <div className="admin-record-picker">
                 <span role="status">{removals.length} {removals.length === 1 ? 'item' : 'items'} marked for removal</span>
                 <button type="button" disabled={publishBusy} onClick={() => {
-                  setRows(previous => previous.map(row => row.table_name === section.table && row.pendingDelete
+                  setRows(previous => previous.map(row => belongsToSection(row, section) && row.pendingDelete
                     ? { ...row, pendingDelete: false } : row));
                   setMessage('Pending removals undone.');
                 }}>Undo removals</button>
               </div>}
               {library ? <LibraryTree records={records} selected={selected} choose={choose} title={titleOf}
                 query={query} onMove={arrangeLibrary} busy={publishBusy} onAdd={addRecord}
-                onRename={renameLibraryCategory} onRemove={removeLibraryRows} /> :
+                onRename={renameLibraryCategory} onRemove={stageRemoval} /> :
               <div className="admin-records">{shown.map(row => <div key={row.id} className="admin-record-item"
                 draggable={!query && !section.category} onDragStart={event => { setDraggedRecord(row.id); event.dataTransfer.effectAllowed = 'move'; }}
                 onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); reorderRecord(draggedRecord, row.id); setDraggedRecord(null); }}
@@ -702,7 +703,7 @@ export default function AdminContentManagement() {
             <AddButton label="Add text section" icon={FiType} onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'p', elementData: '' }]); setBlocksChanged(true); }} />
             <AddButton label="Add image section" icon={FiImage} onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'img', elementData: '' }]); setBlocksChanged(true); }} />
           </div>}
-          {selected && !library && !section.category && <div className="admin-actions"><button onClick={remove}>Remove record</button></div>}
+          {selected && !library && !section.category && <div className="admin-actions"><button type="button" onClick={remove} disabled={publishBusy}>Remove record</button></div>}
           {orderChanged && <p className="admin-order-note" role="status">Order changed. Save draft or publish to apply it.</p>}
           </> : <p>Select a record to edit its content.</p>}
           </div>
