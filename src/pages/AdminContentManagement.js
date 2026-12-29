@@ -112,6 +112,60 @@ function ImageUrlField({ value, onChange, label, initiallyOpen = false }) {
   </details>;
 }
 
+function pastedImageFiles(event) {
+  // Leave text inputs and URL fields to the browser's regular paste behavior.
+  if (event.defaultPrevented || event.target.closest('input, textarea, [contenteditable="true"]')) return [];
+  const data = event.clipboardData;
+  if (!data) return [];
+  const files = Array.from(data.files || []).filter(file => file.type.startsWith('image/'));
+  if (files.length) return files;
+  return Array.from(data.items || [])
+    .filter(item => item.kind === 'file' && item.type.startsWith('image/'))
+    .map(item => item.getAsFile()).filter(Boolean);
+}
+
+function readImageFiles(files) {
+  return Promise.all(files.map(file => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve({ url: reader.result, filename: file.name || 'Pasted image' });
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  })));
+}
+
+function useImageReader(onRead) {
+  const latest = useRef(onRead);
+  latest.current = onRead;
+  const queue = useRef(Promise.resolve());
+  const active = useRef(false);
+  const [feedback, setFeedback] = useState('');
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
+
+  function read(files, index, pasted = false) {
+    if (!files.length) return;
+    queue.current = queue.current.then(async () => {
+      if (!active.current) return;
+      try {
+        const images = await readImageFiles(files);
+        if (!active.current) return;
+        latest.current(images, index);
+        setFeedback(pasted ? (images.length === 1 ? 'Image pasted into draft.' : images.length + ' images pasted into draft.') : '');
+      } catch (_) {
+        if (active.current) setFeedback('Could not read the image. Try copying it again or uploading the file.');
+      }
+    });
+  }
+
+  return { read, feedback };
+}
+
+function focusImageRegion(event) {
+  if (!event.target.closest('button, input, label, summary, a, textarea')) event.currentTarget.focus();
+}
+
 function ImageEditor({ value = [], onChange, single = false }) {
   const images = Array.isArray(value) ? value : [];
   const dragIndex = useRef(null);
@@ -136,21 +190,25 @@ function ImageEditor({ value = [], onChange, single = false }) {
     next[index] = { ...next[index], url, filename: filename || next[index]?.filename || 'Image' };
     onChange(next);
   };
+  const { read, feedback } = useImageReader((loaded, index) => {
+    if (index != null && index < images.length) replace(index, loaded[0].url, loaded[0].filename);
+    else onChange(single ? loaded.slice(0, 1) : [...images, ...loaded]);
+  });
+
   function upload(event, index) {
-    const files = Array.from(event.target.files || []);
-    if (!files.length) return;
-    Promise.all(files.map(file => new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve({ url: reader.result, filename: file.name });
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    }))).then(uploaded => {
-      if (index < images.length) replace(index, uploaded[0].url, uploaded[0].filename);
-      else onChange(single ? uploaded.slice(0, 1) : [...images, ...uploaded]);
-    });
+    read(Array.from(event.target.files || []), index < images.length ? index : null);
     event.target.value = '';
   }
-  return <div className="admin-images">
+
+  return <div className="admin-image-paste-region" role="group" tabIndex={0}
+    aria-label="Images. Paste with Control V or Command V" onClick={focusImageRegion}
+    onPaste={event => {
+      const files = pastedImageFiles(event);
+      if (!files.length) return;
+      event.preventDefault();
+      read(single ? files.slice(0, 1) : files, null, true);
+    }}>
+    <div className="admin-images">
     {images.map((image, index) => <article key={index}
       className={`admin-media-tile${dropIndex === index ? ' admin-media-drop-target' : ''}`}
       onDragOver={event => {
@@ -203,18 +261,24 @@ function ImageEditor({ value = [], onChange, single = false }) {
         <input aria-label="Upload an image" type="file" accept="image/*" multiple={!single} onChange={event => upload(event, images.length)} /></label>
       <AddButton label="Add image URL" icon={FiLink} onClick={() => replace(images.length, '')} />
     </div>}
+    </div>
+    <p className="admin-paste-hint" role="status">{feedback || 'Paste an image with Ctrl+V or ⌘V'}</p>
   </div>;
 }
 function PageImage({ value, onChange }) {
+  const { read, feedback } = useImageReader(([image]) => onChange(image.url));
   function upload(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => onChange(reader.result);
-    reader.readAsDataURL(file);
+    read(Array.from(event.target.files || []).slice(0, 1));
     event.target.value = '';
   }
-  return <div className="admin-page-image">
+  return <div className="admin-page-image admin-image-paste-region" role="group" tabIndex={0}
+    aria-label="Image. Paste with Control V or Command V" onClick={focusImageRegion}
+    onPaste={event => {
+      const files = pastedImageFiles(event);
+      if (!files.length) return;
+      event.preventDefault();
+      read(files.slice(0, 1), null, true);
+    }}>
     <div className="admin-media-tile admin-media-single">
       <div className="admin-media-preview">{value ? <img src={value} alt="Content preview" /> : <span>No image selected</span>}
         {value && <button type="button" className="admin-media-delete" aria-label="Delete image" onClick={() => onChange('')}>×</button>}
@@ -222,6 +286,7 @@ function PageImage({ value, onChange }) {
       <label className="admin-upload">{value ? 'Replace image' : 'Upload image'}<input type="file" accept="image/*" onChange={upload} /></label>
       <ImageUrlField label="Edit image URL" value={value} onChange={onChange} />
     </div>
+    <p className="admin-paste-hint" role="status">{feedback || 'Paste with Ctrl+V or ⌘V'}</p>
   </div>;
 }
 
@@ -668,7 +733,7 @@ export default function AdminContentManagement() {
               </div>)}</div>}
             </>}
           </aside>
-          <div className="admin-detail-column">
+          <div className="admin-detail-column" key={sectionIndex + ":" + (selected || "")}>
           {(section.page || selected) ? <>
           <div className="admin-fields">{visibleSpecs.map(([key, label, type]) => {
             const value = values[key] ?? '';
