@@ -251,7 +251,7 @@ export default function AdminContentManagement() {
   const isOAuthCallback = new URLSearchParams(window.location.search).has('oauth_popup');
   const handledOAuthCallback = useRef(false);
   const section = sections[sectionIndex];
-  const records = rows.filter(row => row.table_name === section.table &&
+  const records = rows.filter(row => row.table_name === section.table && !row.pendingDelete &&
     (!section.category || row.fields.Category === section.category)).sort((a, b) => compareRowsForSite(section.table, a, b));
   const shown = records.filter(row => String(titleOf(row)).toLowerCase().includes(query.toLowerCase()));
   const isAboutEditor = section.page === 'about';
@@ -282,7 +282,7 @@ export default function AdminContentManagement() {
       saved.forEach(row => {
         const key = `${row.table_name}|${row.id}`;
         const original = bundled.get(key);
-        const isLocalChange = row.id.startsWith('draft-') || !original ||
+        const isLocalChange = row.pendingDelete || row.id.startsWith('draft-') || !original ||
           JSON.stringify(row.fields) !== JSON.stringify(original.fields);
         if (isLocalChange) live.set(key, row);
       });
@@ -377,11 +377,43 @@ export default function AdminContentManagement() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sectionIndex, rows, selected]);
   function changeField(key, value) { setFields(previous => ({ ...previous, [key]: value })); }
-  function addRecord() {
+  function categoryName(current) {
+    const prefix = /^\d+\.\s*/;
+    const name = window.prompt(current == null ? 'New category name' : 'Rename category', current?.replace(prefix, '') || '');
+    const label = name?.trim().replace(prefix, '').trim();
+    if (!label) return;
+    if (records.some(row => row.fields.Category !== current &&
+        (row.fields.Category || '').replace(prefix, '').toLowerCase() === label.toLowerCase())) {
+      setMessage('A category with that name already exists.');
+      return;
+    }
+    const number = Math.max(0, ...records.map(row => parseInt(row.fields.Category, 10) || 0)) + 1;
+    return (current?.match(prefix)?.[0] || number + '. ') + label;
+  }
+  function addLibraryCategory() {
+    const category = categoryName();
+    if (category) addRecord(category);
+  }
+  function renameLibraryCategory(current) {
+    const category = categoryName(current);
+    if (!category || category === current) return;
+    arrangeLibrary(records.map(row => (row.fields.Category || '') === current
+      ? { ...row, fields: { ...row.fields, Category: category } } : row));
+    setMessage('Category renamed. Save draft or publish to apply it.');
+  }
+  function removeLibraryRows(items, label) {
+    if (!window.confirm('Remove ' + label + '? Published items will go away only when you publish changes.')) return;
+    const ids = new Set(items.map(row => row.id));
+    setRows(previous => previous.map(row => row.table_name === section.table && ids.has(row.id)
+      ? { ...row, pendingDelete: true } : row));
+    if (ids.has(selected)) { setSelected(null); setFields({}); }
+    setMessage('Removal staged. Save draft or publish to apply it.');
+  }
+  function addRecord(category) {
     const template = records[0];
     const fresh = Object.fromEntries(Object.entries(template?.fields || {}).map(([key, value]) =>
       [key, Array.isArray(value) ? [] : typeof value === 'boolean' ? false : '']));
-    if (library) fresh.Category = records.find(row => row.id === selected)?.fields.Category || '';
+    if (library) fresh.Category = typeof category === 'string' ? category : records.find(row => row.id === selected)?.fields.Category || '';
     if (section.category) fresh.Category = section.category;
     if (section.table === 'Projects List') {
       fresh.project_Id = String(Math.max(0, ...records.map(row => Number(row.fields.project_Id) || 0)) + 1);
@@ -413,17 +445,20 @@ export default function AdminContentManagement() {
     url: 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(blocks)),
   }];
   const editedRows = editedRow ? rows.map(row => row === currentRow ? { ...row, fields: editedRow } : row) : rows;
-  const rowsToCheck = editedRows.filter(row => row.table_name === section.table &&
+  const rowsToCheck = editedRows.filter(row => row.table_name === section.table && !row.pendingDelete &&
     (row.id === selected || row.fields.displayOrder != null));
   const changedRows = baseline => {
     const byId = new Map(baseline.filter(row => row.table_name === section.table).map(row => [row.id, row.fields]));
     return rowsToCheck.filter(row => !sameContent(byId.get(row.id), row.fields));
   };
+  const removals = library ? rows.filter(row => row.table_name === section.table && row.pendingDelete) : [];
+  const savedRemovalIds = new Set(savedRows.filter(row => row.table_name === section.table && row.pendingDelete).map(row => row.id));
+  const unsavedRemoval = removals.length !== savedRemovalIds.size || removals.some(row => !savedRemovalIds.has(row.id));
   const pendingRows = liveRows ? changedRows(liveRows) : [];
-  const canSave = !publishBusy && (section.page ? !sameContent(editedPage, savedPage) : changedRows(savedRows).length > 0);
+  const canSave = !publishBusy && (section.page ? !sameContent(editedPage, savedPage) : (unsavedRemoval || changedRows(savedRows).length > 0));
   const canPublish = Boolean(session?.access_token && !publishBusy && (section.page
     ? livePages && !sameContent(editedPage, livePages[section.page] ?? pageContent[section.page] ?? {})
-    : pendingRows.length > 0));
+    : liveRows && (pendingRows.length > 0 || removals.length > 0)));
 
   async function publish() {
     if (!canPublish) return;
@@ -451,7 +486,17 @@ export default function AdminContentManagement() {
           published.set(row.id, saved);
           setLiveRows(previous => [...previous.filter(item => item.table_name !== row.table_name || item.id !== row.id), saved]);
         }
-        persist(editedRows.map(row => row.table_name === section.table ? published.get(row.id) || row : row));
+        const removed = new Set();
+        for (const row of removals) {
+          const matches = item => item.table_name === row.table_name && item.id === row.id;
+          if (liveRows.some(matches)) await removePortfolioRecord(row.table_name, row.id, session.access_token);
+          removed.add(row.id);
+          setLiveRows(previous => previous.filter(item => !matches(item)));
+          setRows(previous => previous.filter(item => !matches(item)));
+          setSavedRows(previous => previous.filter(item => !matches(item)));
+        }
+        persist(editedRows.filter(row => row.table_name !== section.table || !removed.has(row.id))
+          .map(row => row.table_name === section.table ? published.get(row.id) || row : row));
         if (published.has(selected)) setFields(published.get(selected).fields);
         setBlocksChanged(false);
         setOrderChangedTables(previous => previous.filter(table => table !== section.table));
@@ -571,10 +616,19 @@ export default function AdminContentManagement() {
                 onClick={() => setAboutPanel(item)}>{item}</button>)}
             </nav> : section.table && <>
               <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
-                {!section.category && <button onClick={addRecord}>+ Add new</button>}
+                {!section.category && <button type="button" onClick={library ? addLibraryCategory : addRecord} disabled={publishBusy}>{library ? '+ Category' : '+ Add new'}</button>}
                 {!query && !section.category && !library && <span className="admin-sort-hint">Drag rows to reorder</span>}</div>
+              {library && removals.length > 0 && <div className="admin-record-picker">
+                <span role="status">{removals.length} {removals.length === 1 ? 'item' : 'items'} marked for removal</span>
+                <button type="button" disabled={publishBusy} onClick={() => {
+                  setRows(previous => previous.map(row => row.table_name === section.table && row.pendingDelete
+                    ? { ...row, pendingDelete: false } : row));
+                  setMessage('Pending removals undone.');
+                }}>Undo removals</button>
+              </div>}
               {library ? <LibraryTree records={records} selected={selected} choose={choose} title={titleOf}
-                query={query} onMove={arrangeLibrary} busy={publishBusy} /> :
+                query={query} onMove={arrangeLibrary} busy={publishBusy} onAdd={addRecord}
+                onRename={renameLibraryCategory} onRemove={removeLibraryRows} /> :
               <div className="admin-records">{shown.map(row => <div key={row.id} className="admin-record-item"
                 draggable={!query && !section.category} onDragStart={event => { setDraggedRecord(row.id); event.dataTransfer.effectAllowed = 'move'; }}
                 onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); reorderRecord(draggedRecord, row.id); setDraggedRecord(null); }}
@@ -631,7 +685,7 @@ export default function AdminContentManagement() {
             <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'p', elementData: '' }]); setBlocksChanged(true); }}>+ Add text section</button>
             <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'img', elementData: '' }]); setBlocksChanged(true); }}>+ Add image section</button>
           </div>}
-          {selected && !section.category && <div className="admin-actions"><button onClick={remove}>Remove record</button></div>}
+          {selected && !library && !section.category && <div className="admin-actions"><button onClick={remove}>Remove record</button></div>}
           {orderChanged && <p className="admin-order-note" role="status">Order changed. Save draft or publish to apply it.</p>}
           </> : <p>Select a record to edit its content.</p>}
           </div>

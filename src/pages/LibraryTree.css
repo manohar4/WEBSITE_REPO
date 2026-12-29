@@ -11,3 +11,26 @@
 .library-label small { padding:.08rem .4rem; background:rgba(128,128,128,.15); border-radius:1rem; }
 .library-line.destination, .library-line button:focus-visible { outline:2px solid #ed7841; outline-offset:-2px; }
 #library-help { font-size:.75rem; opacity:.78; line-height:1.4; }
+
+.library-menu { flex: 0 0 auto; position: relative; }
+.library-menu summary {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 36px;
+  list-style: none;
+  cursor: pointer;
+}
+.library-menu summary::-webkit-details-marker { display: none; }
+.library-menu-actions {
+  position: absolute;
+  z-index: 4;
+  inset: 100% 0 auto auto;
+  display: grid;
+  min-width: 9rem;
+  padding: .25rem;
+  border: 1px solid rgba(128,128,128,.35);
+  border-radius: 8px;
+  background: var(--bg-color2);
+  box-shadow: 0 .35rem .8rem #0004;
+}

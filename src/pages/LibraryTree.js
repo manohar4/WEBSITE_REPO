@@ -3,7 +3,7 @@ import { FiChevronDown, FiChevronRight } from 'react-icons/fi';
 import { libraryGroups, moveLibrary } from './libraryOrder';
 import './LibraryTree.css';
 
-export default function LibraryTree({records, selected, choose, title, query, onMove, busy}) {
+export default function LibraryTree({records, selected, choose, title, query, onMove, busy, onAdd, onRename, onRemove}) {
   const [closed, setClosed] = useState([]);
   const [drag, setDrag] = useState(null);
   const [over, setOver] = useState('');
@@ -41,7 +41,7 @@ export default function LibraryTree({records, selected, choose, title, query, on
   function handle(pos, label) {
     const hint = 'Use up or down to reorder' + (pos.item ? ', Shift plus up or down to move between categories' : '');
     return <button type="button" className="library-grip" aria-label={'Move ' + label}
-      data-handle={pos.id} title={hint} aria-describedby="library-help" disabled={locked}
+      data-handle={pos.id} title={hint} disabled={locked}
       draggable={!locked} onDragStart={event => {
         event.dataTransfer.effectAllowed = 'move';
         event.dataTransfer.setData('text/plain', label);
@@ -69,6 +69,18 @@ export default function LibraryTree({records, selected, choose, title, query, on
     };
   }
 
+  function actions(label, entries) {
+    return <details className="library-menu">
+      <summary aria-label={'Manage ' + label}>⋯</summary>
+      <div className="library-menu-actions">
+        {entries.map(([name, action]) => <button key={name} type="button" disabled={busy} onClick={event => {
+          event.currentTarget.closest('details').open = false;
+          action();
+        }}>{name}</button>)}
+      </div>
+    </details>;
+  }
+
   const visible = groups.map((group,g) => {
     const label = group.key || 'Uncategorized';
     const children = group.items.map((row,i) => ({row,i})).filter(({row}) =>
@@ -84,6 +96,11 @@ export default function LibraryTree({records, selected, choose, title, query, on
           {expanded ? <FiChevronDown/> : <FiChevronRight/>}
           <span>{label}</span><small>{children.length}</small>
         </button>
+        {actions(label, [
+          ['Add item', () => onAdd(group.key)],
+          ['Rename category', () => onRename(group.key)],
+          ['Delete category', () => onRemove(group.items, label + ' and its ' + group.items.length + ' items')],
+        ])}
       </div>
       {expanded && children.map(({row,i}) => {
         const pos = {g,i,id:row.id,item:true};
@@ -92,13 +109,12 @@ export default function LibraryTree({records, selected, choose, title, query, on
           <button type="button" aria-current={selected === row.id ? 'true' : undefined}
             className={selected === row.id ? 'active' : ''} title={title(row)}
             onClick={() => choose(row)}>{title(row)}</button>
+          {actions(title(row), [['Delete item', () => onRemove([row], title(row))]])}
         </div>;
       })}
     </div>;
   }).filter(Boolean);
-  return <>
-    <small id="library-help">{search ? 'Clear search to reorder.' :
-      'Drag grips or use ↑ ↓. Drop an item on a category or use Shift + ↑ ↓ to move it there.'}</small>
-    <div ref={focus} className="admin-records library-tree">{visible.length ? visible : 'No matching resources'}</div>
-  </>;
+  return <div ref={focus} className="admin-records library-tree">
+    {visible.length ? visible : 'No matching resources'}
+  </div>;
 }
