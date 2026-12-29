@@ -284,3 +284,18 @@
   line-height: 1.25;
   pointer-events: none;
 }
+
+.content-admin button.admin-add-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .2rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .35rem;
+}
+.admin-add-icon svg { width: 1.15rem; height: 1.15rem; }
+.admin-media-add .admin-add-icon { justify-self: start; }
+.admin-upload-plus { width: 1.8rem; height: 1.8rem; color: #ff7040; }
+.admin-media-add-upload:focus-within { outline: 2px solid #ff7040; outline-offset: 2px; }
+.library-menu-actions button svg { display: inline-block; vertical-align: middle; }

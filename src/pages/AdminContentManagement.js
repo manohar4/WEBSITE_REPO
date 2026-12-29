@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiHome, FiBriefcase, FiBookOpen, FiUser, FiImage, FiMessageSquare, FiGrid, FiTool, FiHeart } from 'react-icons/fi';
+import { FiHome, FiBriefcase, FiBookOpen, FiUser, FiImage, FiMessageSquare, FiGrid, FiTool, FiHeart, FiPlus, FiLink, FiType } from 'react-icons/fi';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import snapshot from '../data/portfolio-snapshot.json';
@@ -94,6 +94,13 @@ function readRows() {
   } catch (_) { /* Use the bundled content. */ }
   return null;
 }
+function AddButton({ label, onClick, disabled, icon: ContextIcon }) {
+  return <button type="button" className="admin-add-icon" aria-label={label} title={label}
+    onClick={onClick} disabled={disabled}>
+    <FiPlus aria-hidden="true" />
+    {ContextIcon && <ContextIcon aria-hidden="true" />}
+  </button>;
+}
 function ImageEditor({ value = [], onChange, single = false }) {
   const images = Array.isArray(value) ? value : [];
   const dragIndex = useRef(null);
@@ -180,9 +187,10 @@ function ImageEditor({ value = [], onChange, single = false }) {
       </div>
     </article>)}
     {(!single || !images.length) && <div className="admin-media-add">
-      <label className="admin-upload admin-media-add-upload"><span aria-hidden="true">＋</span><strong>Add image</strong><small>Upload from device</small>
-        <input type="file" accept="image/*" multiple={!single} onChange={event => upload(event, images.length)} /></label>
-      <button type="button" className="admin-media-url-add" onClick={() => replace(images.length, '')}>Add image URL</button>
+      <label className="admin-upload admin-media-add-upload" title="Upload an image">
+        <FiPlus className="admin-upload-plus" aria-hidden="true" />
+        <input aria-label="Upload an image" type="file" accept="image/*" multiple={!single} onChange={event => upload(event, images.length)} /></label>
+      <AddButton label="Add image URL" icon={FiLink} onClick={() => replace(images.length, '')} />
     </div>}
   </div>;
 }
@@ -616,7 +624,7 @@ export default function AdminContentManagement() {
                 onClick={() => setAboutPanel(item)}>{item}</button>)}
             </nav> : section.table && <>
               <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
-                {!section.category && <button type="button" onClick={library ? addLibraryCategory : addRecord} disabled={publishBusy}>{library ? '+ Category' : '+ Add new'}</button>}
+                {!section.category && <AddButton label={library ? 'Add category' : 'Add record'} onClick={library ? addLibraryCategory : addRecord} disabled={publishBusy} />}
                 {!query && !section.category && !library && <span className="admin-sort-hint">Drag rows to reorder</span>}</div>
               {library && removals.length > 0 && <div className="admin-record-picker">
                 <span role="status">{removals.length} {removals.length === 1 ? 'item' : 'items'} marked for removal</span>
@@ -678,12 +686,12 @@ export default function AdminContentManagement() {
                         updateBlock(index, 'elementData', next);
                       }} />
                   </label>)}
-                  {block.elementType !== 'overview' && <button onClick={() => updateBlock(index, 'elementData', [...block.elementData, ''])}>Add item</button>}
+                  {block.elementType !== 'overview' && <AddButton label="Add list item" onClick={() => updateBlock(index, 'elementData', [...block.elementData, ''])} />}
                 </div>}
               <button onClick={() => { setBlocks(blocks.filter((_, i) => i !== index)); setBlocksChanged(true); }}>Remove section</button>
             </details>)}
-            <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'p', elementData: '' }]); setBlocksChanged(true); }}>+ Add text section</button>
-            <button onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'img', elementData: '' }]); setBlocksChanged(true); }}>+ Add image section</button>
+            <AddButton label="Add text section" icon={FiType} onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'p', elementData: '' }]); setBlocksChanged(true); }} />
+            <AddButton label="Add image section" icon={FiImage} onClick={() => { setBlocks([...blocks, { elementOrder: blocks.length + 1, elementType: 'img', elementData: '' }]); setBlocksChanged(true); }} />
           </div>}
           {selected && !library && !section.category && <div className="admin-actions"><button onClick={remove}>Remove record</button></div>}
           {orderChanged && <p className="admin-order-note" role="status">Order changed. Save draft or publish to apply it.</p>}

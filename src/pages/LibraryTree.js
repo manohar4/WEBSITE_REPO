@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { FiChevronDown, FiChevronRight } from 'react-icons/fi';
+import { FiChevronDown, FiChevronRight, FiPlus } from 'react-icons/fi';
 import { libraryGroups, moveLibrary } from './libraryOrder';
 import './LibraryTree.css';
 
@@ -76,7 +76,7 @@ export default function LibraryTree({records, selected, choose, title, query, on
         {entries.map(([name, action]) => <button key={name} type="button" disabled={busy} onClick={event => {
           event.currentTarget.closest('details').open = false;
           action();
-        }}>{name}</button>)}
+        }}>{name === 'Add item' && <FiPlus aria-hidden="true" />} {name}</button>)}
       </div>
     </details>;
   }
