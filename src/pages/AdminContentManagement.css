@@ -408,3 +408,121 @@
   .admin-topbar .admin-brand .admin-mark { width: 28px; height: 28px; }
   .admin-topbar .admin-header-actions button { padding-inline: .45rem; }
 }
+
+/* Scope the workspace typography to admin. The public portfolio uses Recoleta. */
+.content-admin {
+  --admin-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --admin-input: color-mix(in srgb, var(--text-color0) 7%, var(--bg-color2));
+  --admin-subtle: color-mix(in srgb, var(--text-color0) 6%, transparent);
+  --admin-divider: color-mix(in srgb, var(--text-color0) 13%, transparent);
+  font-family: var(--admin-font);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.content-admin * {
+  font-family: var(--admin-font);
+  letter-spacing: normal;
+}
+.content-admin .admin-editor {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: .25rem 0 0;
+}
+.content-admin .admin-editor > h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  margin-bottom: 1.35rem;
+}
+.content-admin .admin-record-column {
+  border: 0;
+  border-inline-end: 1px solid var(--admin-divider);
+  border-radius: 0;
+  background: transparent;
+  padding: 0 .9rem 0 0;
+}
+.content-admin .admin-editor-body {
+  column-gap: clamp(1.25rem, 3vw, 3rem);
+}
+.content-admin .admin-detail-column { max-width: 56rem; }
+.content-admin .admin-record-column .admin-records {
+  border: 0;
+  scrollbar-width: thin;
+}
+.content-admin .admin-fields { gap: 1.2rem; }
+.content-admin .admin-field {
+  border: 0;
+  padding: 0;
+}
+.content-admin .admin-label {
+  display: block;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: .4rem;
+}
+.content-admin input:not([type=checkbox]):not([type=file]),
+.content-admin textarea {
+  min-height: 42px;
+  background: var(--admin-input);
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  padding: .6rem .75rem;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.content-admin input:focus, .content-admin textarea:focus {
+  outline: 2px solid #ff7040;
+  outline-offset: 1px;
+}
+.content-admin .admin-topbar {
+  border-color: transparent;
+  box-shadow: 0 .25rem 1rem #0002;
+}
+.content-admin .admin-topbar .admin-brand {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.content-admin .admin-topbar .admin-header-actions .admin-save,
+.content-admin button.admin-add-icon,
+.content-admin .admin-media-tools .admin-upload,
+.content-admin .admin-media-order button {
+  border-color: transparent !important;
+  background: var(--admin-subtle) !important;
+}
+.content-admin .admin-account-avatar,
+.content-admin .admin-media-preview { border: 0; }
+.content-admin .admin-media-add-upload {
+  border: 0 !important;
+  background: var(--admin-subtle);
+}
+.content-admin .admin-blocks details {
+  border: 0;
+  border-bottom: 1px solid var(--admin-divider);
+  border-radius: 0;
+  padding-inline: 0;
+}
+.content-admin .library-line.parent { background: transparent; }
+.content-admin .library-line.child { border: 0; }
+.content-admin .admin-records button.active { border-color: transparent !important; }
+.content-admin .admin-records .library-line.child > button:not(.library-grip) {
+  display: block;
+  text-overflow: ellipsis;
+}
+.content-admin .admin-topbar .admin-brand:focus-visible,
+.content-admin .admin-add-icon:focus-visible {
+  outline: 2px solid #ff7040;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .content-admin .admin-record-column {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--admin-divider);
+    padding: 0 0 .75rem;
+  }
+  .content-admin input:not([type=checkbox]):not([type=file]),
+  .content-admin textarea { font-size: 1rem; }
+}
