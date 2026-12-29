@@ -566,3 +566,8 @@
   line-height: 1.4;
   color: var(--text-color1, inherit);
 }
+
+.admin-experience { min-width: 0; border: 0; }
+.admin-experience .admin-actions { margin-top: .75rem; }
+.admin-experience .admin-blocks { margin-bottom: .75rem; }
+.admin-experience .admin-blocks summary { cursor: pointer; padding-block: .35rem; }

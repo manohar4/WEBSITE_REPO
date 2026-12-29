@@ -12,14 +12,13 @@ import { FetchAllAttachements } from '../helper/Context';
 import AboutUsHero from '../components/aboutUsHero';
 import rocketPNG from '../assets/rocket.png';
 import * as FaIcons from 'react-icons/fa';    // Font Awesome icons
-import Agile from './../assets/Certifications/Agile.png';
-import Vitech from './../assets/Certifications/vitech.jpg';
-import Incture from './../assets/Certifications/Incture.jpeg';
-import Persistent from './../assets/Certifications/Persistent.png';
-
+import { usePageContent } from '../helper/pageContent';
+import { defaultExperienceYears, getExperience } from '../data/aboutExperience';
 
  function OtherActivities() {
     const pageRef = useRef(null);
+    const about = usePageContent('about');
+    const experience = getExperience(about).filter(entry => entry?.company?.trim());
 
     useLayoutEffect(() => {
       const page = pageRef.current;
@@ -202,73 +201,24 @@ const openDesignLibrary=()=>{
                             <h6 className='subTitle'>EXPERIENCES</h6>
                             <div style={{opacity:0,flexGrow:1,borderBottom:'dotted 2px var(--text-color3)'}}></div>
                             <div className="desgPeriod">
-                                <p style={{textAlign:'right',fontFamily: 'space Mono,sans-serif',fontSize:"14px"}} >6+ Years</p>
+                                <p style={{textAlign:'right',fontFamily: 'space Mono,sans-serif',fontSize:"14px"}} >{about.experienceYears ?? defaultExperienceYears}</p>
                             </div>
                         </div>
-                        <div className='experience-row'>
-                        <div className='expereince-lineitems'>
-                                <img className="CertLogo" src={Persistent} alt="Brand Logo"/>
-                                <a className='link' target='_blank' rel="noreferrer" href='https://www.persistent.com/' >Persistent Systems (Bangalore) </a>
-                                <div style={{flexGrow:1,borderBottom:'dotted 2px var(--text-color3)'}}></div>
-                                <div className="desgPeriod">
-                                    <h4 style={{textAlign:'right'}} >UX Lead</h4>
-                                    <p style={{textAlign:'right',fontFamily: 'space Mono,sans-serif',fontSize:"14px"}} >2024&#8212; &#160;&#160;</p>
-                                </div>
-
-                            </div>
-                        <div className='expereince-lineitems'>
-                                <img className="CertLogo" src={Vitech} alt="Brand Logo"/>
-                                <a className='link' target='_blank' rel="noreferrer" href='https://www.vitechinc.com/' >Vitech Systems (Hyderabad) </a>
-                                <div style={{flexGrow:1,borderBottom:'dotted 2px var(--text-color3)'}}></div>
-                                <div className="desgPeriod">
-                                    <h4 style={{textAlign:'right'}} >Sr. Designer</h4>
-                                    <p style={{textAlign:'right',fontFamily: 'space Mono,sans-serif',fontSize:"14px"}} >2023&#8212;'23</p>
-                                </div>
-                                
-
-                            </div>
-                            <div className='expereince-lineitems'>
-                                <img className="CertLogo" src={Agile} alt="Brand Logo"/>
-                                <a className='link' target='_blank' rel="noreferrer" href='http://agilesolutions.com/' >Agile Solutions (Brazil/India) </a>
-                                <div style={{flexGrow:1,borderBottom:'dotted 2px var(--text-color3)'}}></div>
-                                <div className="desgPeriod">
-                                    <h4 style={{textAlign:'right'}} >Sr. Designer</h4>
-                                    <p style={{textAlign:'right',fontFamily: 'space Mono,sans-serif',fontSize:"14px"}} >2021&#8212;'23</p>
-                                </div>
-                                
-
-                            </div>
-                            {/* <div className='expereince-lineitems'>
-                                <a className='link' target='_blank' rel="noreferrer" href='http://agilesolutions.com/' >Agile Solutions (Brazil) </a>
-                                <div style={{flexGrow:1,borderBottom:'dotted 2px var(--text-color3)'}}></div>
-                                <div className="desgPeriod">
-                                    <h4 style={{textAlign:'right'}} >Designer</h4>
-                                    <p style={{textAlign:'right',fontFamily: 'space Mono,sans-serif',fontSize:"14px"}} >2021Feb &#8212;'21Jun</p>
-                                </div>
-                            
-                            </div> */}
-                            <div className='expereince-lineitems' >
-                                <img className="CertLogo" src={Incture} alt="Brand Logo"/>
-                                <a className='link' target='_blank' rel="noreferrer" href='https://incture.com/' >Incture (Bangalore)</a>
-                                <div style={{flexGrow:1,borderBottom:'dotted 2px var(--text-color3)'}}></div>
-                                <div className="desgPeriod">
-                                    <h4 style={{textAlign:'right'}} >Designer</h4>
-                                    <p style={{textAlign:'right',fontFamily: 'space Mono,sans-serif',fontSize:"14px"}} >2018&#8212;'21</p>
-                                </div>
-                                
-                            </div>
-                        
-                            {/* <div className='expereince-lineitems' >
-                                <img className="CertLogo" src={Brisky} alt="Brand Logo"/>
-                                <h4 >Gleefie, Brisky(Interships) </h4>
-                                <div style={{flexGrow:1,borderBottom:'dotted 2px var(--text-color3)'}}></div>
-                                <div className="desgPeriod">
-                                    <h4 style={{textAlign:'right'}} >Graphic/UI Designer</h4>
-                                    <p style={{textAlign:'right',fontFamily: 'space Mono,sans-serif',fontSize:"14px"}}>2017&#8212;'17</p>
-                                </div>
-                                
-                            </div> */}
-
+                        <div className="experience-row">
+                            {experience.map(entry => {
+                                const link = /^https?:\/\//i.test(entry.website || '') ? entry.website : null;
+                                return <div className="expereince-lineitems" key={entry.id}>
+                                    {entry.logo && <img className="CertLogo" src={entry.logo} alt="" />}
+                                    {link
+                                        ? <a className="link" target="_blank" rel="noreferrer" href={link}>{entry.company}</a>
+                                        : <span className="link">{entry.company}</span>}
+                                    <div style={{flexGrow:1,borderBottom:'dotted 2px var(--text-color3)'}}></div>
+                                    <div className="desgPeriod">
+                                        <h4 style={{textAlign:'right'}}>{entry.role}</h4>
+                                        <p style={{textAlign:'right',fontFamily:'space Mono,sans-serif',fontSize:'14px'}}>{entry.period}</p>
+                                    </div>
+                                </div>;
+                            })}
                         </div>
                     </div>
                     

@@ -14,6 +14,7 @@ import {
 } from '../helper/supabaseAdmin';
 import './AdminContentManagement.css';
 import LibraryTree from './LibraryTree';
+import { defaultExperienceYears, getExperience } from '../data/aboutExperience';
 
 const draftKey = 'portfolio-content-draft-v1';
 const sections = [
@@ -288,6 +289,60 @@ function PageImage({ value, onChange }) {
     </div>
     <p className="admin-paste-hint" role="status">{feedback || 'Paste with Ctrl+V or ⌘V'}</p>
   </div>;
+}
+
+function ExperienceEditor({ content, setFields, busy }) {
+  const entries = getExperience(content);
+  const updateEntries = update => setFields(previous => ({
+    ...previous,
+    experience: update(getExperience({ ...content, ...previous })),
+  }));
+  const updateEntry = (id, key, value) => updateEntries(rows =>
+    rows.map(entry => entry.id === id ? { ...entry, [key]: value } : entry));
+  const moveEntry = (id, direction) => updateEntries(rows => {
+    const index = rows.findIndex(entry => entry.id === id);
+    const destination = index + direction;
+    if (index < 0 || destination < 0 || destination >= rows.length) return rows;
+    const next = [...rows];
+    const [entry] = next.splice(index, 1);
+    next.splice(destination, 0, entry);
+    return next;
+  });
+
+  return <fieldset className="admin-experience" disabled={busy}>
+    <label className="admin-label">Years label
+      <input value={content.experienceYears ?? defaultExperienceYears}
+        onChange={event => setFields(previous => ({ ...previous, experienceYears: event.target.value }))} />
+    </label>
+    <div className="admin-blocks">
+      {entries.map((entry, index) => <details key={entry.id}>
+        <summary>{entry.company || 'New experience'}{entry.role && ' · ' + entry.role}</summary>
+        {[
+          ['company', 'Company and location'], ['role', 'Role'],
+          ['period', 'Dates'], ['website', 'Company website'],
+        ].map(([key, label]) => <label key={key}>{label}
+          <input value={entry[key] || ''} onChange={event => updateEntry(entry.id, key, event.target.value)} />
+        </label>)}
+        <div className="admin-field">
+          <span className="admin-label">Company logo</span>
+          <PageImage value={entry.logo} onChange={value => updateEntry(entry.id, 'logo', value)} />
+        </div>
+        <div className="admin-actions">
+          <button type="button" disabled={index === 0} onClick={() => moveEntry(entry.id, -1)}>Move up</button>
+          <button type="button" disabled={index === entries.length - 1} onClick={() => moveEntry(entry.id, 1)}>Move down</button>
+          <button type="button" onClick={() => {
+            if (window.confirm('Remove this experience from the draft?')) {
+              updateEntries(rows => rows.filter(row => row.id !== entry.id));
+            }
+          }}>Remove</button>
+        </div>
+      </details>)}
+    </div>
+    <AddButton label="Add experience" disabled={busy} onClick={() => {
+      const entry = { id: crypto.randomUUID(), company: '', role: '', period: '', website: '', logo: '' };
+      updateEntries(rows => [...rows, entry]);
+    }} />
+  </fieldset>;
 }
 
 const pageDraftKey = 'portfolio-admin-page-drafts-v1';
@@ -650,6 +705,7 @@ export default function AdminContentManagement() {
     setBlocksChanged(true);
   }
   const specs = section.page ? pageFields[section.page] : recordFields[section.table] || [];
+  const editingExperience = isAboutEditor && aboutPanel === 'Experience';
   const visibleSpecs = isAboutEditor
     ? specs.filter(([key]) => aboutPanel === 'Introduction' ? ['intro', 'avatar'].includes(key) : ['bio', 'location', 'map'].includes(key))
     : specs;
@@ -715,7 +771,7 @@ export default function AdminContentManagement() {
         <div className="admin-editor-body">
           <aside className="admin-record-column">
             {isAboutEditor ? <nav className="admin-records admin-about-sections" aria-label="About sections">
-              {['Introduction', 'Background'].map(item => <button key={item} type="button" className={aboutPanel === item ? 'active' : ''}
+              {['Introduction', 'Background', 'Experience'].map(item => <button key={item} type="button" className={aboutPanel === item ? 'active' : ''}
                 onClick={() => setAboutPanel(item)}>{item}</button>)}
             </nav> : section.table && <>
               <div className="admin-record-picker"><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" />
@@ -745,7 +801,8 @@ export default function AdminContentManagement() {
           </aside>
           <div className="admin-detail-column" key={sectionIndex + ":" + (selected || "")}>
           {(section.page || selected) ? <>
-          <div className="admin-fields">{visibleSpecs.map(([key, label, type]) => {
+          {editingExperience ? <ExperienceEditor content={values} setFields={setFields} busy={publishBusy} />
+            : <div className="admin-fields">{visibleSpecs.map(([key, label, type]) => {
             const value = values[key] ?? '';
             const change = next => {
               if (section.page) setFields(previous => ({ ...previous, [key]: next }));
@@ -757,7 +814,7 @@ export default function AdminContentManagement() {
               : type === 'check' ? <input type="checkbox" checked={value === true || value === 'checked'} onChange={event => change(event.target.checked ? 'checked' : '')} />
               : <textarea aria-label={label} rows={String(value).length > 90 ? 4 : 1} value={String(value)} onChange={event => change(event.target.value)} />}
             </div>;
-          })}</div>
+          })}</div>}
           {(section.table === 'Projects List' || section.table === 'Writing List') && blocks && <div className="admin-blocks">
             <h3>Page content</h3>
             {blocks.map((block, index) => <details key={index}><summary>{index + 1}. {block.elementTitle || block.elementType || 'Section'}</summary>
