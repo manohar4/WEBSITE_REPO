@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import runningCat from "../assets/runningCat/run-loop.webp";
@@ -39,7 +39,7 @@ function projection(quad) {
 function geometry(width) {
   const mobile = width < 600;
   const radius = width * 2.8125;
-  const depth = width * (mobile ? 0.25 : 0.132);
+  const depth = width * (mobile ? 0.36 : 0.132);
   const step = mobile ? 0.125 : 0.0545;
   const top = mobile ? 42 : 60;
   const point = (r, angle) => [
@@ -94,63 +94,6 @@ function CarouselCard({ card, span, phase, shape, onOpen, title, image }) {
   </motion.button>;
 }
 
-function MobileCarousel({ images, titles, onOpen, reduced }) {
-  const track = useRef(null);
-  const trackId = useId();
-  const [index, setIndex] = useState(0);
-  const active = Math.min(index, images.length - 1);
-
-  const centerOf = (element) => element.offsetLeft + element.offsetWidth / 2;
-
-  function updateActive() {
-    const element = track.current;
-    const center = element.scrollLeft + element.clientWidth / 2;
-    let nearest = 0;
-    let distance = Infinity;
-    Array.from(element.children).forEach((slide, i) => {
-      const nextDistance = Math.abs(centerOf(slide) - center);
-      if (nextDistance < distance) {
-        nearest = i;
-        distance = nextDistance;
-      }
-    });
-    setIndex(nearest);
-  }
-
-  function move(direction) {
-    const element = track.current;
-    const slide = element.children[active + direction];
-    if (!slide) return;
-    element.scrollTo({
-      left: centerOf(slide) - element.clientWidth / 2,
-      behavior: reduced ? "auto" : "smooth",
-    });
-  }
-
-  if (!images.length) return null;
-  return <div className="design-carousel-mobile">
-    <div className="design-carousel-track" id={trackId} ref={track} onScroll={updateActive}>
-      {images.map((image, i) => (
-        <button key={`${i}-${image}`} className="design-carousel-slide" type="button"
-          aria-label={`View ${titles[i]}, slide ${i + 1} of ${images.length}`}
-          onClick={() => onOpen(i)}>
-          <img src={image} alt="" loading={i < 2 ? "eager" : "lazy"} draggable="false" />
-        </button>
-      ))}
-    </div>
-    <div className="design-carousel-mobile-controls">
-      {images.length > 1 && <button type="button" aria-label="Previous slide" aria-controls={trackId}
-        onClick={() => move(-1)} disabled={active === 0}>←</button>}
-      <div className="design-carousel-mobile-caption" aria-live="polite" aria-atomic="true">
-        <strong>{titles[active]}</strong>
-        {images.length > 1 && <span>{active + 1} / {images.length}</span>}
-      </div>
-      {images.length > 1 && <button type="button" aria-label="Next slide" aria-controls={trackId}
-        onClick={() => move(1)} disabled={active === images.length - 1}>→</button>}
-    </div>
-  </div>;
-}
-
 export default function DesignWheel() {
   const homeContent = usePageContent("home");
   const carouselImages = Array.isArray(homeContent.carouselImages)
@@ -163,7 +106,6 @@ export default function DesignWheel() {
   const dialog = useRef(null);
   const phase = useMotionValue(0);
   const [width, setWidth] = useState(800);
-  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width: 600px)").matches);
   const [reduced, setReduced] = useState(false);
   const [selected, setSelected] = useState(null);
   const shape = useMemo(() => geometry(width), [width]);
@@ -181,9 +123,7 @@ export default function DesignWheel() {
 
   useEffect(() => {
     const element = stage.current;
-    const measure = () => {
-      if (element.clientWidth) setWidth(element.clientWidth);
-    };
+    const measure = () => setWidth(element.clientWidth);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
@@ -191,19 +131,11 @@ export default function DesignWheel() {
     const update = () => setReduced(media.matches);
     update();
     media.addEventListener("change", update);
-    const smallScreen = window.matchMedia("(max-width: 600px)");
-    const updateMobile = () => setMobile(smallScreen.matches);
-    updateMobile();
-    smallScreen.addEventListener("change", updateMobile);
-    return () => {
-      observer.disconnect();
-      media.removeEventListener("change", update);
-      smallScreen.removeEventListener("change", updateMobile);
-    };
+    return () => { observer.disconnect(); media.removeEventListener("change", update); };
   }, []);
 
   useEffect(() => {
-    if (mobile || reduced || !images.length) return;
+    if (reduced || !images.length) return;
     let request, previous;
     const tick = (time) => {
       const delta = previous === undefined ? 0 : Math.min(time - previous, 50);
@@ -216,7 +148,7 @@ export default function DesignWheel() {
     };
     request = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(request);
-  }, [mobile, reduced, phase, images.length]);
+  }, [reduced, phase, images.length]);
 
   useEffect(() => {
     if (selected !== null && !dialog.current.open) dialog.current.showModal();
@@ -226,15 +158,12 @@ export default function DesignWheel() {
 
   return <section className="design-carousel" aria-label="Design work carousel">
     <div className="design-carousel-stage" ref={stage} style={{ height: shape.height }}>
-      {!mobile && <>
       {layout.cards.map((card) => <CarouselCard key={`${card.index}-${images[card.index]}`} card={card} span={layout.span}
         phase={phase} shape={shape} onOpen={setSelected} title={titles[card.index]} image={images[card.index]} />)}
       {!reduced && <motion.img className="design-carousel-cat" src={runningCat} alt="" aria-hidden="true"
         style={{ width: catSize, height: catSize * 0.8, x: catX, y: catY, rotate: catRotate }} />}
-      </>}
     </div>
-    {mobile && <MobileCarousel images={images} titles={titles} onOpen={setSelected} reduced={reduced} />}
-    <dialog ref={dialog} className="design-carousel-dialog" aria-label="Design preview" onClose={() => setSelected(null)}
+    <dialog ref={dialog} className="design-carousel-dialog" onClose={() => setSelected(null)}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") changeSelection(1);
         if (e.key === "ArrowLeft") changeSelection(-1);
