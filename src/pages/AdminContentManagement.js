@@ -96,6 +96,23 @@ function readRows() {
 }
 function ImageEditor({ value = [], onChange, single = false }) {
   const images = Array.isArray(value) ? value : [];
+  const dragIndex = useRef(null);
+  const [dropIndex, setDropIndex] = useState(null);
+  const sortable = !single && images.length > 1;
+
+  function move(from, to) {
+    if (from === null || from === to || !images[from] || !images[to]) return;
+    const next = [...images];
+    const [image] = next.splice(from, 1);
+    next.splice(to, 0, image);
+    onChange(next);
+  }
+
+  function finishDrag() {
+    dragIndex.current = null;
+    setDropIndex(null);
+  }
+
   const replace = (index, url, filename) => {
     const next = [...images];
     next[index] = { ...next[index], url, filename: filename || next[index]?.filename || 'Image' };
@@ -116,8 +133,37 @@ function ImageEditor({ value = [], onChange, single = false }) {
     event.target.value = '';
   }
   return <div className="admin-images">
-    {images.map((image, index) => <article className="admin-media-tile" key={index}>
-      <div className="admin-media-preview">{image?.url ? <img src={image.url} alt={image.filename || `Content image ${index + 1}`} /> : <span>No preview</span>}
+    {images.map((image, index) => <article key={index}
+      className={`admin-media-tile${dropIndex === index ? ' admin-media-drop-target' : ''}`}
+      onDragOver={event => {
+        if (dragIndex.current === null) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        setDropIndex(dragIndex.current === index ? null : index);
+      }}
+      onDragLeave={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setDropIndex(previous => previous === index ? null : previous);
+        }
+      }}
+      onDrop={event => {
+        if (dragIndex.current === null) return;
+        event.preventDefault();
+        move(dragIndex.current, index);
+        finishDrag();
+      }}>
+      <div className={`admin-media-preview${sortable ? ' admin-media-draggable' : ''}`}
+        draggable={sortable}
+        title={sortable ? 'Drag to reorder' : undefined}
+        onDragStart={event => {
+          if (!sortable) return;
+          dragIndex.current = index;
+          event.dataTransfer.effectAllowed = 'move';
+          event.dataTransfer.setData('text/plain', String(index));
+        }}
+        onDragEnd={finishDrag}>
+        {image?.url ? <img draggable={false} src={image.url} alt={image.filename || `Content image ${index + 1}`} /> : <span>No preview</span>}
+        {sortable && <span className="admin-media-grip" aria-hidden="true">⠿</span>}
         <button type="button" className="admin-media-delete" aria-label={`Delete image ${index + 1}`}
           onClick={() => onChange(images.filter((_, i) => i !== index))}>×</button>
       </div>
@@ -125,11 +171,12 @@ function ImageEditor({ value = [], onChange, single = false }) {
         onChange={event => replace(index, event.target.value)} />
       <div className="admin-media-tools">
         <label className="admin-upload">Replace<input type="file" accept="image/*" onChange={event => upload(event, index)} /></label>
-        {!single && <div className="admin-media-order"><button type="button" aria-label="Move image left" disabled={index === 0} onClick={() => {
-          const next = [...images]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChange(next);
-        }}>←</button><button type="button" aria-label="Move image right" disabled={index === images.length - 1} onClick={() => {
-          const next = [...images]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; onChange(next);
-        }}>→</button></div>}
+        {!single && <div className="admin-media-order">
+          <button type="button" aria-label="Move image left" disabled={index === 0}
+            onClick={() => move(index, index - 1)}>←</button>
+          <button type="button" aria-label="Move image right" disabled={index === images.length - 1}
+            onClick={() => move(index, index + 1)}>→</button>
+        </div>}
       </div>
     </article>)}
     {(!single || !images.length) && <div className="admin-media-add">

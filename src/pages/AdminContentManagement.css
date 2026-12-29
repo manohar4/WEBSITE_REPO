@@ -270,3 +270,17 @@
     flex-wrap: wrap;
   }
 }
+
+.admin-media-draggable, .admin-media-draggable img { cursor: grab !important; }
+.admin-media-draggable:active, .admin-media-draggable:active img { cursor: grabbing !important; }
+.admin-media-drop-target { outline: 2px solid #ff7040; outline-offset: 3px; }
+.admin-media-grip {
+  position: absolute;
+  inset: .4rem auto auto .4rem;
+  padding: .1rem .35rem;
+  border-radius: .3rem;
+  background: #171717e6;
+  color: white;
+  line-height: 1.25;
+  pointer-events: none;
+}
