@@ -9,7 +9,7 @@ import { defaultHeroCarouselImages } from '../components/heroCarouselAssets';
 import { createSupabaseSource, usesSupabase } from '../helper/portfolioSource';
 import { readPageContent, savePageContent } from '../helper/pageContent';
 import {
-  checkPublishingSetup, getAdminSession, removePortfolioRecord, savePortfolioRecord, saveSitePage,
+  checkPublishingSetup, getAdminSession, getFreshAdminSession, isAdminSessionExpired, removePortfolioRecord, savePortfolioRecord, saveSitePage,
   finishGitHubOAuth, signInAdmin, signOutAdmin, startGitHubOAuth, supabaseAdminConfigured, publishAssets, readSitePage,
 } from '../helper/supabaseAdmin';
 import './AdminContentManagement.css';
@@ -331,6 +331,7 @@ export default function AdminContentManagement() {
   const [password, setPassword] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
   const [publishBusy, setPublishBusy] = useState(false);
+  const refreshBeforeRetry = useRef(false);
   const [publishingSetup, setPublishingSetup] = useState(null);
   const [query, setQuery] = useState('');
   const [aboutPanel, setAboutPanel] = useState('Introduction');
@@ -554,9 +555,13 @@ export default function AdminContentManagement() {
     setPublishBusy(true);
     setMessage('');
     try {
+      const publishSession = await getFreshAdminSession(refreshBeforeRetry.current);
+      refreshBeforeRetry.current = false;
+      setSession(publishSession);
+      const token = publishSession.access_token;
       if (section.page) {
-        const uploaded = await publishAssets(editedPage, session.access_token);
-        await saveSitePage(section.page, uploaded, session.access_token);
+        const uploaded = await publishAssets(editedPage, token);
+        await saveSitePage(section.page, uploaded, token);
         setLivePages(previous => ({ ...previous, [section.page]: uploaded }));
         const nextPage = { ...pageContent, [section.page]: uploaded };
         savePageContent(nextPage);
@@ -569,8 +574,8 @@ export default function AdminContentManagement() {
       } else {
         const published = new Map();
         for (const row of pendingRows) {
-          const uploaded = await publishAssets(row.fields, session.access_token);
-          await savePortfolioRecord(section.table, row.id, uploaded, session.access_token);
+          const uploaded = await publishAssets(row.fields, token);
+          await savePortfolioRecord(section.table, row.id, uploaded, token);
           const saved = { ...row, fields: uploaded };
           published.set(row.id, saved);
           setLiveRows(previous => [...previous.filter(item => item.table_name !== row.table_name || item.id !== row.id), saved]);
@@ -578,7 +583,7 @@ export default function AdminContentManagement() {
         const removed = new Set();
         for (const row of removals) {
           const matches = item => item.table_name === row.table_name && item.id === row.id;
-          if (liveRows.some(matches)) await removePortfolioRecord(row.table_name, row.id, session.access_token);
+          if (liveRows.some(matches)) await removePortfolioRecord(row.table_name, row.id, token);
           removed.add(row.id);
           setLiveRows(previous => previous.filter(item => !matches(item)));
           setRows(previous => previous.filter(item => !matches(item)));
@@ -592,7 +597,12 @@ export default function AdminContentManagement() {
       }
       setMessage('Published. The live site now has these changes.');
     } catch (error) {
-      setMessage('Publish failed. ' + (error.message || 'Check Supabase login, table policies and the portfolio-media bucket.'));
+      if (isAdminSessionExpired(error)) {
+        refreshBeforeRetry.current = true;
+        setMessage('Your admin session expired. Save draft before signing out, then sign back in and publish again.');
+      } else {
+        setMessage('Publish failed. ' + (error.message || 'Please try again.'));
+      }
     } finally { setPublishBusy(false); }
   }
   async function handleGitHubSignIn() {
@@ -609,7 +619,7 @@ export default function AdminContentManagement() {
     setAuthBusy(true); setMessage('');
     try {
       const next = await signInAdmin(email.trim(), password);
-      setSession(next); setPassword(''); setMessage('Signed in.');
+      refreshBeforeRetry.current = false; setSession(next); setPassword(''); setMessage('Signed in.');
     } catch (error) { setMessage(error.message || 'Email sign-in failed.'); }
     finally { setAuthBusy(false); }
   }

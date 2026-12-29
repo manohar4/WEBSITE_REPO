@@ -5,6 +5,15 @@ const ownerEmail = 'manoharmanu4444@gmail.com';
 
 export const supabaseAdminConfigured = Boolean(url && key);
 
+export function isAdminSessionExpired(error) {
+  return error?.code === 'admin_session_expired' ||
+    /jwt expired|token (?:has )?expired|["']exp["'] claim|refresh token (?:not found|already used)/i.test(error?.message || '');
+}
+
+function expiredSessionError() {
+  return Object.assign(new Error('Your admin session expired.'), { code: 'admin_session_expired' });
+}
+
 function headers(token) {
   return { apikey: key, Authorization: `Bearer ${token || key}`, 'Content-Type': 'application/json' };
 }
@@ -14,8 +23,9 @@ async function request(path, options = {}, token) {
   if (!response.ok) {
     let message = `Supabase request failed (${response.status}).`;
     try { const body = await response.json(); message = body.message || body.msg || body.error_description || body.error || message; } catch (_) { /* keep status */ }
+    if (token && isAdminSessionExpired({ message })) throw expiredSessionError();
     if (response.status === 401 || response.status === 403) message += ' Check the signed-in account and Supabase access policies.';
-    throw new Error(message);
+    throw Object.assign(new Error(message), { status: response.status });
   }
   if (response.status === 204) return null;
   const contentType = response.headers.get('content-type') || '';
@@ -26,6 +36,48 @@ export function getAdminSession() {
     const session = JSON.parse(localStorage.getItem(sessionKey));
     return session?.access_token && session?.user ? session : null;
   } catch (_) { return null; }
+}
+function sessionExpiry(session) {
+  // This timestamp only schedules a refresh. Supabase still authenticates every write.
+  if (Number(session.expires_at) > 0) return Number(session.expires_at);
+  try {
+    const claims = session.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return Number(JSON.parse(atob(claims)).exp) || 0;
+  } catch (_) { return 0; }
+}
+
+let refreshInFlight;
+export async function getFreshAdminSession(forceRefresh = false) {
+  const session = getAdminSession();
+  if (!session) throw expiredSessionError();
+  if (!forceRefresh && sessionExpiry(session) > Date.now() / 1000 + 60) return session;
+  if (!session.refresh_token) throw expiredSessionError();
+  if (refreshInFlight?.token === session.refresh_token) return refreshInFlight.promise;
+
+  const pending = { token: session.refresh_token };
+  pending.promise = (async () => {
+    let result;
+    try {
+      result = await request('/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST', body: JSON.stringify({ refresh_token: session.refresh_token }),
+      });
+    } catch (error) {
+      const current = getAdminSession();
+      if (current && current.access_token !== session.access_token &&
+          current.user?.id === session.user?.id && sessionExpiry(current) > Date.now() / 1000 + 60) return current;
+      if ([400, 401, 403].includes(error.status)) throw expiredSessionError();
+      throw error;
+    }
+    const current = getAdminSession();
+    if (!current || current.user?.id !== session.user?.id) throw expiredSessionError();
+    if (current.access_token !== session.access_token) return current;
+    if (!result?.access_token || !result.refresh_token ||
+        result.user?.email?.toLowerCase() !== ownerEmail) throw expiredSessionError();
+    localStorage.setItem(sessionKey, JSON.stringify(result));
+    return result;
+  })().finally(() => { if (refreshInFlight === pending) refreshInFlight = undefined; });
+  refreshInFlight = pending;
+  return pending.promise;
 }
 export async function signInAdmin(email, password) {
   let result;
@@ -131,7 +183,10 @@ export async function uploadPortfolioAsset(dataUrl, filename, token) {
   if (!response.ok) {
     let message = `Image upload failed (${response.status}).`;
     try { const body = await response.json(); message = body.message || body.error || message; } catch (_) { /* keep status */ }
-    throw new Error(message + ' Check that the public portfolio-media bucket and upload policy are set up.');
+    if (isAdminSessionExpired({ message })) throw expiredSessionError();
+    const hint = response.status === 401 || response.status === 403 || response.status === 404
+      ? ' Check that the public portfolio-media bucket and upload policy are set up.' : '';
+    throw new Error(message + hint);
   }
   return `${url}/storage/v1/object/public/portfolio-media/${objectPath.split('/').map(encodeURIComponent).join('/')}`;
 }
